@@ -20,4 +20,4 @@ Less formal documentation for investigations into specific technical implementat
 
 |Name|Purpose|
 |-------------|------------|
-[UX Prototype](dft-street-manager-chore-0000-ux-prototype)
+[UX Prototype](dft-street-manager-chore-0000-ux-prototype)|UX prototype for sharing and demonstrating designs
