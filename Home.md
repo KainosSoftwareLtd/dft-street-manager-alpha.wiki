@@ -2,7 +2,7 @@
 
 ## Open Design Proposals
 
-[Table of contents](odp)
+[Table of contents](dft-street-manager-odp)
 
 **Purpose**
 
