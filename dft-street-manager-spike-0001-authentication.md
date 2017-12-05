@@ -17,6 +17,7 @@ Street Manager will require authenticating and restricting access to users for t
     * admin
     * planner
     * undertaker
+    * inspector
 * Utilities/Promoters (e.g. Thames Water, National Grid, BT)
     * admin (only own details, users etc.)
     * planner
