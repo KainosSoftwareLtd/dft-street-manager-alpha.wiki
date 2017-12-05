@@ -12,6 +12,7 @@ Street Manager will require authenticating and restricting access to users for t
     * admin
     * planner
     * undertaker
+    * inspector
 * Special users (e.g. TfL civil servants)
     * admin
     * planner
