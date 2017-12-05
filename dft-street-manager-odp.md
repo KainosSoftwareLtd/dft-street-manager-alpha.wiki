@@ -17,6 +17,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0002|[Reporting](dft-street-manager-spike-0002-reporting)|TODO|How we provide reporting access to the various users|
 |0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
 |0004|[Data model and standards](dft-street-manager-spike-0004-data-model)|TODO|High level data model and basic data standards and conventions|
+|0005|[Auditing](dft-street-manager-spike-0005-auditing)|TODO|Auditing NFRs and basic approach|
 
 ## Technical chores
 
@@ -25,3 +26,16 @@ Less formal documentation for investigations into specific technical implementat
 |Name|Purpose|
 |-------------|------------|
 [UX Prototype](dft-street-manager-chore-0000-ux-prototype)|UX prototype for sharing and demonstrating designs
+
+## Documentation
+
+Formal documentation produced for project compliance and assessment.
+
+|Name|
+|-------------|
+[Test Strategy](dft-street-manager-doc-0000-test-strategy)|
+[Code review process](dft-street-manager-doc-0001-code-review-process)|
+[Code conventions and development approach](dft-street-manager-doc-0002-code-conventions)|
+
+
+
