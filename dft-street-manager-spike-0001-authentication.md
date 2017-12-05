@@ -1,6 +1,6 @@
 # Authentication
 
-Street Manager will require 
+Street Manager will require authenticating and restricting access to users for the main functions of the application, including authorisation for certain functions (RBAC). This spike will cover what form of authentication and authorisation is required for the various users involved.
 
 ## Types of users and roles
 
