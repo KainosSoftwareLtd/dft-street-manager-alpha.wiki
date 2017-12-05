@@ -27,3 +27,9 @@ Street Manager will require authenticating and restricting access to users for t
 * Public
     * App developers (may need special case by case access to APIs to retrieve real time data)
     * Public data (not in scope for alpha)
+
+## Authentication options
+
+* Verify
+* Gov Gateway (?)
+* Custom authentication
