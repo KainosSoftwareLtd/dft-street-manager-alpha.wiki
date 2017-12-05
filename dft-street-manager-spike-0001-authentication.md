@@ -1,5 +1,7 @@
 # Authentication
 
+Street Manager will require 
+
 ## Types of users and roles
 
 * DfT (civil servants)
@@ -20,3 +22,6 @@
     * undertaker
 * Contractors (working for Utilities/Promoters, need to submit start/stop dates)
     * undertaker
+* Public
+    * App developers (may need special case by case access to APIs to retrieve real time data)
+    * Public data (not in scope for alpha)
