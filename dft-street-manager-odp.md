@@ -39,7 +39,7 @@ Formal documentation produced for project compliance and assessment.
 
 |Name|
 |-------------|
-|[Test Strategy](dft-street-manager-doc-0000-test-strategy)|
+|[Development approach and test strategy](dft-street-manager-doc-0000-test-strategy)|
 |[Code review process](dft-street-manager-doc-0001-code-review-process)|
 |[Code conventions and development approach](dft-street-manager-doc-0002-code-conventions)|
 
