@@ -18,6 +18,8 @@ This table lists the project technical discussions and decisions during Alpha:
 |0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
 |0004|[Data model and standards](dft-street-manager-spike-0004-data-model)|TODO|High level data model and basic data standards and conventions|
 |0005|[Auditing](dft-street-manager-spike-0005-auditing)|TODO|Auditing NFRs and basic approach|
+|0006|[Leaflet vs OpenLayers](dft-street-manager-spike-0006-leaflet-openlayers)|TODO|Spike comparing Leaflet and OpenLayers for mapping|
+|0007|[Data retention and archiving](dft-street-manager-spike-0007-archiving)|TODO|Covers the general approach for what data we will keep and how we will archive data|
 
 ## Technical chores
 
