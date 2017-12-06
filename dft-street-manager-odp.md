@@ -20,6 +20,10 @@ This table lists the project technical discussions and decisions during Alpha:
 |0005|[Auditing](dft-street-manager-spike-0005-auditing)|TODO|Auditing NFRs and basic approach|
 |0006|[Leaflet vs OpenLayers](dft-street-manager-spike-0006-leaflet-openlayers)|TODO|Spike comparing Leaflet and OpenLayers for mapping|
 |0007|[Data retention and archiving](dft-street-manager-spike-0007-archiving)|TODO|Covers the general approach for what data we will keep and how we will archive data|
+|0008|[Continuous deployment approach](dft-street-manager-spike-0008-ci)|TODO|CI pipeline and environment deployment approach|
+
+
+
 
 ## Technical chores
 
@@ -35,9 +39,7 @@ Formal documentation produced for project compliance and assessment.
 
 |Name|
 |-------------|
-[Test Strategy](dft-street-manager-doc-0000-test-strategy)|
-[Code review process](dft-street-manager-doc-0001-code-review-process)|
-[Code conventions and development approach](dft-street-manager-doc-0002-code-conventions)|
-
-
+|[Test Strategy](dft-street-manager-doc-0000-test-strategy)|
+|[Code review process](dft-street-manager-doc-0001-code-review-process)|
+|[Code conventions and development approach](dft-street-manager-doc-0002-code-conventions)|
 
