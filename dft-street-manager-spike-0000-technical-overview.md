@@ -16,7 +16,7 @@ See [here](dft-street-manager-chore-0000-ux-prototype).
 
 ![ux prototype diagram](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/ux-prototype-technical-overview.png)
 
-Developers will work with designers to create and update the UX prototype (Node JS Express, forked from [govuk_prototype_kit](https://github.com/alphagov/govuk_prototype_kit) to assist in user research and iterating over the proposed screens for the user journeys. The UX prototype will also be used to test variations on complex controls and design patterns like mapping displays. This will provide a guide for implementation in beta using the GDS styles and patterns, avoiding additional effort to meet service manual standards.
+Developers will work with designers to create and update the UX prototype (Node JS Express, forked from [govuk_prototype_kit](https://github.com/alphagov/govuk_prototype_kit)) to assist in user research and iterating over the proposed screens for the user journeys. The UX prototype will also be used to test variations on complex controls and design patterns like mapping displays. This will provide a guide for implementation in beta using the GDS styles and patterns, avoiding additional effort to meet service manual standards.
 
 ## Technical spikes
 
