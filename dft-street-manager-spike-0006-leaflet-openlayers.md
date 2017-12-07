@@ -25,7 +25,7 @@ Browser support:
     * Firefox
     * Safari 5+
     * Opera 12+
-    * IE 7–11
+    * IE 7–11 / Edge
 * Mobile
     * Safari for iOS 7+
     * Android browser 2.2+, 3.1+, 4+
@@ -44,6 +44,17 @@ Browser support:
 Mature mapping library with a very large feature set.
 
 Used by Land Registry LLC service project.
+
+Browser support (all HTML5 and ECMAScript 5+):
+* Desktop
+    * Chrome
+    * Firefox
+    * Safari
+    * IE 11 / Edge
+* Mobile
+    * Unknown, issues with older Android
+
+IE 9/10 and Android 4.x requires polyfil to function, no support for IE 7-8. 
 
 #### Advantages
 
