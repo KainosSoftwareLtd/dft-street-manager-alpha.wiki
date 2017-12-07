@@ -12,25 +12,44 @@ Expected Beta requirements are:
 * Possible complex controls such as "snap to", to work with Vector street data
 * Work with a reasonable set of browsers (Land Registry supports IE 11+ and Webkit)
 
-## Leaflet
+## [Leaflet](http://leafletjs.com/)
 
-[Leaflet](http://leafletjs.com/)
+Small and fast mapping library, with a focus on performance and mobile-friendly maps.
 
-### Advantages
+Leaflet is used by [City of Gottenburg works project](https://gotmap.trafikkontoret.goteborg.se/API/Version?version=2.2.0).
 
-### Disadvantages
+Browser support:
 
-### PoC
+* Desktop
+    * Chrome
+    * Firefox
+    * Safari 5+
+    * Opera 12+
+    * IE 7–11
+* Mobile
+    * Safari for iOS 7+
+    * Android browser 2.2+, 3.1+, 4+
+    * Chrome for mobile
+    * Firefox for mobile
+    * IE10+ for Win8 devices
 
-## OpenLayers
+#### Advantages
 
-[OpenLayers](https://openlayers.org/)
+#### Disadvantages
 
-### Advantages
+#### PoC
 
-### Disadvantages
+## [OpenLayers](https://openlayers.org/)
 
-### PoC
+Mature mapping library with a very large feature set.
+
+Used by Land Registry LLC service project.
+
+#### Advantages
+
+#### Disadvantages
+
+#### PoC
 
 ## Conclusion
 
