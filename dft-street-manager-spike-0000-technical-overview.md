@@ -12,7 +12,12 @@ See [here](dft-street-manager-chore-0000-ux-prototype).
 
 TODO Diagram of prototype pipeline
 
+Developers will work with designers to create and update the UX prototype to assist in user research and iterating over the proposed screens for the user journeys. The UX prototype will also be used to test variations on complex controls and design patterns like mapping displays. This will provide a guide for implementation in beta using the GDS styles and patterns, avoiding additional effort to meet service manual standards.
+
 ## Technical spikes
 
-All technical spikes should be documented and end with a conclusion that can be used to support decisions for Beta.
+All technical spikes should be documented and end with a conclusion that can be used to support decisions for Beta which is reviewed by another technical source. Any proof of concept code (PoC) should be kept in the alpha repo for future reference.
 
+The standards and conventions for Alpha code do not need to meet production quality but developers should always note and consider how they would be implemented later, e.g. don't need full unit test coverage but should document how components would be tested.
+
+All technical spikes should be recorded in JIRA as tasks and included in sprint records.
