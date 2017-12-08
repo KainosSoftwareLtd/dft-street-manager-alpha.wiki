@@ -64,6 +64,12 @@ IE 9/10 and Android 4.x requires polyfil to function, no support for IE 7-8.
 
 ## Conclusion
 
+## Useful links and references
+
+* [MapBox](https://www.mapbox.com) - free TMS service with sign up for auth tokens
+* [OS Mastermap highways network](https://www.ordnancesurvey.co.uk/business-and-government/products/os-mastermap-highways-network.html) - OS map data on streets (free sample available)
+* [QGIS](https://www.qgis.org/en/site/index.html) - application to browse/view/edit WMS layer data
+
 ## Comments
 
 TODO
