@@ -35,9 +35,20 @@ Browser support:
 
 #### Advantages
 
+* Good browser and mobile support
+* Fast and lightweight
+* Drawing plugins available
+* Modern and simple API
+* City of Gothenburg have [example implementation](https://gotmap.trafikkontoret.goteborg.se/) of leaflet including plugins fully documented
+
 #### Disadvantages
 
+* Less commonly used compared to OpenLayers
+* Plugins not always available or mature 
+
 #### PoC
+
+TODO
 
 ## [OpenLayers](https://openlayers.org/)
 
@@ -54,15 +65,43 @@ Browser support (all HTML5 and ECMAScript 5+):
 * Mobile
     * Unknown, issues with older Android
 
-IE 9/10 and Android 4.x requires polyfil to function, no support for IE 7-8. 
+IE 9/10 and Android 4.x requires pollyfill to function, no support for IE 7-8. 
 
 #### Advantages
 
+* Mature and commonly used
+* Land Registry used for mapping tools and passed Alpha assessment
+
 #### Disadvantages
+
+* Less browser support (if IE 9 or lower is required this could be a problem)
+* Larger library, potentially worse performance, especially on mobile
+
 
 #### PoC
 
 ## Conclusion
+
+I believe we have three main options:
+* OpenLayers implementation based around Land Registry design patterns
+* Leaflet implementation forked or using City of Gothenburg implementation
+* Leaflet implementation using plugins mirroring Land Registry design patterns
+
+The fact that Land Registry have passed Alpha assessment using OpenLayers is a large factor in it's favour, as we could either copy or base the implementation of the mapping controls on theirs. This would reduce effort and risk in the mapping screens, particularly around new design patterns for displaying/editing dynamic map information.
+
+Leaflet seems like the more modern library, but seems a riskier option. City of Gothenburg works project (Nystart) is potentially an example of what we are trying to do but is smaller scale and may not meet GDS standards.
+
+Browser and mobile support is most likely not a large factor, as the main mapping users will be planners/utility workers using desktops.
+
+### Outstanding questions
+
+* Can we re-use Land Registry mapping code or base around their implementation? (currently closed source but was originally open)
+    * **OPEN**
+* What would the effort be in adapting the City of Gothenburg approach to GDS standards?
+    * **OPEN**
+* Can we fork/use City of Gothenburg implementation?
+    * **OPEN**
+* Can we rule out IE <=9 use in Local Authorities
 
 ## Useful links and references
 
