@@ -102,6 +102,7 @@ Browser and mobile support is most likely not a large factor, as the main mappin
 * Can we fork/use City of Gothenburg implementation?
     * **OPEN**
 * Can we rule out IE <=9 use in Local Authorities
+    * **OPEN**
 
 ## Useful links and references
 
@@ -109,6 +110,7 @@ Browser and mobile support is most likely not a large factor, as the main mappin
 * [OS Mastermap highways network](https://www.ordnancesurvey.co.uk/business-and-government/products/os-mastermap-highways-network.html) - OS map data on streets (free sample available)
 * [QGIS](https://www.qgis.org/en/site/index.html) - application to browse/view/edit WMS layer data
 * [Docker container for PostGIS](https://github.com/kartoza/docker-postgis) - run with `docker run --name "postgis" -p 5432:5432 -d -t kartoza/postgis` and connect via localhost:5432 docker/docker postgres
+* [Docker container for GeoServer](https://hub.docker.com/r/kartoza/geoserver) - link to PostGIS
 ## Comments
 
 TODO
