@@ -82,6 +82,8 @@ IE 9/10 and Android 4.x requires pollyfill to function, no support for IE 7-8.
 
 ## Conclusion
 
+Both Leaflet and OpenLayers offer functionality that could meet Beta requirements.
+
 I believe we have three main options:
 * OpenLayers implementation based around Land Registry design patterns
 * Leaflet implementation forked or using City of Gothenburg implementation
