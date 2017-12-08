@@ -15,3 +15,5 @@
 ### Performance testing
 
 ## Questions
+
+* Do we need to host/serve Local Authority boundaries for maps? (Land Registry do this via their own GeoServer)
