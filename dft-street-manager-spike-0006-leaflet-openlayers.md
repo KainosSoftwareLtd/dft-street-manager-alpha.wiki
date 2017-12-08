@@ -69,7 +69,7 @@ IE 9/10 and Android 4.x requires polyfil to function, no support for IE 7-8.
 * [MapBox](https://www.mapbox.com) - free TMS service with sign up for auth tokens
 * [OS Mastermap highways network](https://www.ordnancesurvey.co.uk/business-and-government/products/os-mastermap-highways-network.html) - OS map data on streets (free sample available)
 * [QGIS](https://www.qgis.org/en/site/index.html) - application to browse/view/edit WMS layer data
-
+* [Docker container for PostGIS](https://github.com/kartoza/docker-postgis) - run with `docker run --name "postgis" -p 5432:5432 -d -t kartoza/postgis` and connect via localhost:5432 docker/docker postgres
 ## Comments
 
 TODO
