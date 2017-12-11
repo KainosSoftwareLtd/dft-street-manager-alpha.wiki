@@ -6,7 +6,19 @@
 
 ## Data model
 
+## Integration points
+
+Possible integrations required
+
+* Authentication
+* Email (Notify?)
+* SMS (Notify?)
+* Payments (gov payment)
+* gov.uk performance platform
+
 ## Proposed infrastructure
+
+### Monitoring
 
 ## Test strategy
 
