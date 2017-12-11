@@ -21,7 +21,7 @@ to be merged to master so that the rebasing overhead falls on them rather than o
 
 See [here for a tutorial](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow).
 
-This model is based of the "DVSA MOT Code Workflow - 27/02/2017", available on request.
+This model is based of the "DVSA MOT Code Workflow - 27/02/2017" whitepaper.
 
 ## Data model
 
