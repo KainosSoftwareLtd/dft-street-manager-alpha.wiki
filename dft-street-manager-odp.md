@@ -21,6 +21,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0006|[Leaflet vs OpenLayers](dft-street-manager-spike-0006-leaflet-openlayers)|DRAFT|Spike comparing Leaflet and OpenLayers for mapping|
 |0007|[Data retention and archiving](dft-street-manager-spike-0007-archiving)|TODO|Covers the general approach for what data we will keep and how we will archive data|
 |0008|[Continuous deployment approach](dft-street-manager-spike-0008-ci)|TODO|CI pipeline and environment deployment approach|
+|0009|[Attachments](dft-street-manager-spike-0009-attachments)|TODO|Attachments and images|
 
 
 
