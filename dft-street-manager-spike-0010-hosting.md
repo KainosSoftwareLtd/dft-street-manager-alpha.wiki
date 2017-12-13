@@ -110,8 +110,8 @@ Azure PaaS offering.
 Azure serverless on demand computing.
 
 ##### Language support
-.NET C#,F#
-Node.js
+* .NET C#,F#
+* Node.js
 
 ### Other
 
