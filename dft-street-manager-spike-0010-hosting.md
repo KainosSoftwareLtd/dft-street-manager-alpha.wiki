@@ -42,9 +42,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 
 Offers a Standard environment and a Flexible Environment, Standard offers better scalability but more constraints (more detail [here](https://cloud.google.com/appengine/docs/the-appengine-environments)).
 
-##### Language support
-
-Flexible Environment
+##### Language support (Flexible Environment)
 * Python 2.7, 3.6
 * Java 8
 * Node.js
@@ -54,7 +52,7 @@ Flexible Environment
 * .NET
 * Custom runtimes 
 
-Standard Environment
+##### Language support (Standard Environment)
 * Python 2.7
 * Java 7,8
 * PHP 5.5
