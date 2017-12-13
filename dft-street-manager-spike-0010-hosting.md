@@ -104,6 +104,15 @@ Azure PaaS offering.
 * Python
 * Static HTML
 
+
+#### [Azure Functions](https://docs.microsoft.com/en-gb/azure/azure-functions/)
+
+Azure serverless on demand computing.
+
+##### Language support
+.NET C#,F#
+Node.js
+
 ### Other
 
 #### [GOV.UK PaaS](https://www.cloud.service.gov.uk/)
