@@ -36,9 +36,29 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 
 ## Providers
 
-### GCP
+### Google Cloud Platform
 
-#### GCP AppEngine
+#### [Google AppEngine](https://cloud.google.com/appengine/docs/)
+
+Offers a Standard environment and a Flexible Environment, Standard offers better scalability but more constraints (more detail [here](https://cloud.google.com/appengine/docs/the-appengine-environments)).
+
+##### Language support
+
+Flexible Environment
+* Python 2.7, 3.6
+* Java 8
+* Node.js
+* Go 1.8
+* Ruby
+* PHP 5.6,7
+* .NET
+* Custom runtimes 
+
+Standard Environment
+* Python 2.7
+* Java 7,8
+* PHP 5.5
+* Go 1.6
 
 ##### Costings
 
