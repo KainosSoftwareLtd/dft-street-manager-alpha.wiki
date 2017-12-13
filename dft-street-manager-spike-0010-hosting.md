@@ -70,6 +70,8 @@ Offers a Standard environment and a Flexible Environment, Standard offers better
 
 #### [AWS Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/)
 
+Amazon PaaS service.
+
 ##### Language support
 * PHP
 * Java
@@ -80,9 +82,35 @@ Offers a Standard environment and a Flexible Environment, Standard offers better
 * Go
 * Docker
 
+#### [AWS Lambda](https://aws.amazon.com/lambda/)
+
+Amazons serverless computing offering for on demand usage.
+
+##### Language support
+* Node.js
+* Java
+* .NET C#
+* Python
+
 ### Azure
 
-### [GOV.UK PaaS](https://www.cloud.service.gov.uk/)
+#### [Azure App Service](https://azure.microsoft.com/en-gb/services/app-service/)
+
+Azure PaaS offering.
+
+##### Language support
+* .NET
+* Node.js
+* PHP
+* Java
+* Python
+* Static HTML
+
+### Other
+
+#### [GOV.UK PaaS](https://www.cloud.service.gov.uk/)
+
+GDS managed PaaS using CloudFoundry.
 
 ##### Language support
 * Go
