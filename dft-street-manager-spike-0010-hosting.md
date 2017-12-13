@@ -1,0 +1,58 @@
+# Hosting
+
+#### Authors: Phil Allen, Alistair Cowan, Steven Alexander
+
+The purpose of this spike is to compare hosting providers based on our knowledge of project requirements and DfT preferences to draw a conclusion we can present to DfT for Beta hosting. It does not cover Alpha.
+
+## Assumptions
+
+* DfT Preferences:
+    * PaaS/SaaS offerings (want less VMs to manage)
+    * Mainstream tech choices
+
+* Costings are for provider comparison only, NOT proposed project costing (may feed into this later)
+* Costings should be based on an assumed solution (_SA: rough draft_) consisting of:
+    * Load balancer/Firewall with redundancy (equivalent )
+    * Single web application with multiple instances
+    * Single API application with multiple instances
+    * WMS server for serving application layer data (_SA: VM hosted? Based on land registry experience?_)
+    * DB instance with redundancy/replication (PostGres preference or closest)
+    * File storage of 1 terrabyte (_SA: only for estimate_) with medium tier access speed and redundancy (e.g. not AWS Glacier)
+    * assuming single region
+
+* Not including costing for WMTS server (ViaEuropa etc.)
+
+## Considerations
+
+* PaaS offerings (should be costed separately if appropriate)
+* Language support
+* Tooling/skills required
+* Costing
+* NFRs (for consideration only):
+   * Monitoring
+   * Firewall options
+   * Encryption at rest options (file storage/DB etc.) 
+   * Network security (e.g. how we isolate internal components)
+
+## Providers
+
+### GCP
+
+#### GCP AppEngine
+
+##### Costings
+
+##### Language support
+
+##### NFR support
+
+#### Notes
+
+### AWS
+
+### Azure
+
+
+## Conclusion
+
+TODO
