@@ -13,6 +13,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |Ref|Name|Status|Purpose|
 |-------------|------------|-------------|------------|
 |0000|[Technical Overview](dft-street-manager-spike-0000-technical-overview)|DRAFT|Technical overview for Alpha|
+|0010|[Hosting](dft-street-manager-spike-0010-hosting)|DRAFT|Hosting comparison for Beta|
 |0001|[Authentication](dft-street-manager-spike-0001-authentication)|TODO|How the different types of users will authenticate with the service|
 |0002|[Reporting](dft-street-manager-spike-0002-reporting)|TODO|How we provide reporting access to the various users|
 |0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
