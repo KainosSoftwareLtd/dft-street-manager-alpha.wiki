@@ -60,8 +60,6 @@ Offers a Standard environment and a Flexible Environment, Standard offers better
 
 ##### Costings
 
-##### Language support
-
 ##### NFR support
 
 #### Notes
