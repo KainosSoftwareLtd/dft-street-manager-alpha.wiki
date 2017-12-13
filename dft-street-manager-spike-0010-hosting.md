@@ -50,6 +50,18 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 
 ### AWS
 
+#### [AWS Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/)
+
+##### Language support
+* PHP
+* Java
+* Python
+* Ruby
+* Node.js
+* .NET
+* Go
+* Docker
+
 ### Azure
 
 ### [GOV.UK PaaS](https://www.cloud.service.gov.uk/)
@@ -61,7 +73,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * PHP
 * Python
 * Ruby
-* A static HTML/CSS/Javascript site
+* Static HTML/CSS/Javascript site
 * A compiled binary
 * Docker images (limited support)
 
