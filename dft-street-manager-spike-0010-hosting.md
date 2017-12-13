@@ -52,6 +52,18 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 
 ### Azure
 
+### [GOV.UK PaaS](https://www.cloud.service.gov.uk/)
+
+##### Language support
+* Go
+* Node.js
+* Java (and other JVM-based languages such as Scala)
+* PHP
+* Python
+* Ruby
+* A static HTML/CSS/Javascript site
+* A compiled binary
+* Docker images (limited support)
 
 ## Conclusion
 
