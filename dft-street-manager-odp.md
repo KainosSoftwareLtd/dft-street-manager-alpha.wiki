@@ -2,9 +2,7 @@
 
 This is a DfT project with the vision:
 
-```
-To transform the planning, management and communication of street works	through open data and intelligent services to minimise disruption and improve journeys for the public.
-```
+#### To transform the planning, management and communication of street works	through open data and intelligent services to minimise disruption and improve journeys for the public.
 
 ## Technical spikes
 
