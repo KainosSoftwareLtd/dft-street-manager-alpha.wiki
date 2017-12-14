@@ -25,6 +25,7 @@ Useful links:
     * [Land Registry](https://github.com/LandRegistry/llc-prototype) - has mapping and internal function examples 
     * [APVS](https://github.com/ministryofjustice/apvs-alpha-ux) - has internal functions and complex user flows
     * [WMT](https://github.com/ministryofjustice/hmpps-wmt-ux) - has reporting/visualisation examples
+* [EToN Specification](https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/181675/eton-6-technical-specification.pdf) - EToN technical specification PDF
 
 ## Open Design Proposals
 
