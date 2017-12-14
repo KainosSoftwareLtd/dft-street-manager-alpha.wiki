@@ -1,5 +1,27 @@
 # DfT Street Manager Alpha wiki
 
+## Getting started
+
+See [Alpha technical overview](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-spike-0000-technical-overview) for approach.
+
+Project Links:
+* [JIRA]()
+* [Trello]()
+* UX Prototype - [Source](https://github.com/KainosSoftwareLtd/dft-street-manager-ux) - Site](https://dft-street-manager-ux.herokuapp.com/)
+
+Useful links:
+* [Government Digital Service Manual](https://www.gov.uk/service-manual) - GDS documentation and guide
+* [gov-elements](http://govuk-elements.herokuapp.com/) - source of GDS design patterns
+* [London works](http://public.londonworks.gov.uk/) - example of mapping works
+* [City of Gothenburg mapping API](https://gotmap.trafikkontoret.goteborg.se/Examples) - Mapping library documentation used in City of Gothenburg works
+* [OS Mastermaps](https://www.ordnancesurvey.co.uk/business-and-government/products/os-mastermap-highways-network.html) - mapping data source
+* UX Prototypes
+    * [Land Registry](https://github.com/LandRegistry/llc-prototype) - has mapping and internal function examples 
+    * [APVS](https://github.com/ministryofjustice/apvs-alpha-ux) - has internal functions and complex user flows
+    * [WMT](https://github.com/ministryofjustice/hmpps-wmt-ux) - has reporting/visualisation examples
+
+
+
 ## Open Design Proposals
 
 [Table of contents](dft-street-manager-odp)
