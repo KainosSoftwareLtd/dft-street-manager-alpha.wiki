@@ -1,4 +1,8 @@
-# DfT Street Manager Alpha wiki
+# Department of Transport - Street Manager
+
+This is a DfT project with the vision:
+
+#### To transform the planning, management and communication of street works	through open data and intelligent services to minimise disruption and improve journeys for the public.
 
 ## Getting started
 
