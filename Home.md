@@ -5,9 +5,11 @@
 See [Alpha technical overview](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-spike-0000-technical-overview) for approach.
 
 Project Links:
-* [JIRA]()
-* [Trello]()
-* UX Prototype - [Source](https://github.com/KainosSoftwareLtd/dft-street-manager-ux) - Site](https://dft-street-manager-ux.herokuapp.com/)
+* [JIRA](https://kainosstreetworks.atlassian.net/secure/Dashboard.jspa)
+* [Trello](https://trello.com/streetmanageralpha)
+* [Contacts](https://drive.google.com/open?id=1VjElL6yLZihNG5EVqmgEc4m0X4_kiZ_u)
+* [Documents](https://drive.google.com/drive/folders/0BzxS_YrSgbvMSTZwYTNjU1l2X1E)
+* UX Prototype - [Source](https://github.com/KainosSoftwareLtd/dft-street-manager-ux) - [Site](https://dft-street-manager-ux.herokuapp.com/)
 
 Useful links:
 * [Government Digital Service Manual](https://www.gov.uk/service-manual) - GDS documentation and guide
@@ -19,8 +21,6 @@ Useful links:
     * [Land Registry](https://github.com/LandRegistry/llc-prototype) - has mapping and internal function examples 
     * [APVS](https://github.com/ministryofjustice/apvs-alpha-ux) - has internal functions and complex user flows
     * [WMT](https://github.com/ministryofjustice/hmpps-wmt-ux) - has reporting/visualisation examples
-
-
 
 ## Open Design Proposals
 
