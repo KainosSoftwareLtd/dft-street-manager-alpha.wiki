@@ -26,6 +26,7 @@ Useful links:
     * [APVS](https://github.com/ministryofjustice/apvs-alpha-ux) - has internal functions and complex user flows
     * [WMT](https://github.com/ministryofjustice/hmpps-wmt-ux) - has reporting/visualisation examples
 * [EToN Specification](https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/181675/eton-6-technical-specification.pdf) - EToN technical specification PDF
+* [WebStorm Setup](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/WebStorm-Setup)
 
 ## Open Design Proposals
 
