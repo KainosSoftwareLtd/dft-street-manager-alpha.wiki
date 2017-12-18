@@ -10,7 +10,7 @@ This table lists the project technical discussions and decisions during Alpha:
 
 |Ref|Name|Status|Purpose|
 |-------------|------------|-------------|------------|
-|0000|[Technical Overview](dft-street-manager-spike-0000-technical-overview)|DRAFT|Technical overview for Alpha|
+|0000|[Technical Overview](dft-street-manager-spike-0000-technical-overview)|DONE|Technical overview for Alpha|
 |0010|[Hosting](dft-street-manager-spike-0010-hosting)|DRAFT|Hosting comparison for Beta|
 |0001|[Authentication](dft-street-manager-spike-0001-authentication)|TODO|How the different types of users will authenticate with the service|
 |0002|[Reporting](dft-street-manager-spike-0002-reporting)|TODO|How we provide reporting access to the various users|
@@ -41,5 +41,5 @@ Formal documentation produced for project compliance and assessment.
 |-------------|-------------|
 |[Definition of done](dft-street-manager-doc-0000-def-of-done)|TODO|
 |[Code review process](dft-street-manager-doc-0001-code-review-process)|TODO|
-|[Solution overview](dft-street-manager-doc-0002-solution-overview)|TODO|
+|[Solution overview](dft-street-manager-doc-0002-solution-overview)|DRAFT|
 
