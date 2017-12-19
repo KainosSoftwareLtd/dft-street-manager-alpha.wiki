@@ -27,7 +27,7 @@ Useful links:
     * [WMT](https://github.com/ministryofjustice/hmpps-wmt-ux) - has reporting/visualisation examples
 * [EToN Specification](https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/181675/eton-6-technical-specification.pdf) - EToN technical specification PDF
 * [WebStorm Setup](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/WebStorm-Setup)
-
+* [BS7666 Spacial guidelines](https://www.agi.org.uk/agi-groups/standards-committee/bs7666-guidelines)
 ## Open Design Proposals
 
 [Table of contents](dft-street-manager-odp)
