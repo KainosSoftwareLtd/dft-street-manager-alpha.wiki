@@ -36,6 +36,8 @@ The purpose of this spike is to compare hosting providers based on our knowledge
     * Single region, but multi-zone
     * Use on-demand monthly pricing for now - we'll also cost price reserved instances, but later
 
+[High level diagram](https://kainossoftwareltd-my.sharepoint.com/personal/michalsc_kainos_com1/_layouts/15/guestaccess.aspx?guestaccesstoken=Z2HQy%2FXXTRLSd02G7fOZr451SCSiFwoACv36dnBKITo%3D&docid=2_0dbcb7e15cb97458484764fca34515379&rev=1&e=923affe4d2bd481b91ef5f6272b64a13)
+
 ## Considerations
 
 * PaaS offerings (should be costed separately if appropriate) - Initially, we will avoid Lambda/Functions, as they represent a high amount of vendor lock-in.
