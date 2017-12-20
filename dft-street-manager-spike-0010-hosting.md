@@ -4,13 +4,14 @@
 
 The purpose of this spike is to compare hosting providers based on our knowledge of project requirements and DfT preferences to draw a conclusion we can present to DfT for Beta hosting. It does not cover Alpha.
 
-## Base Hosting Requirements - this will evolve over time
-* Portability is important
+## Base Hosting Requirements - will evolve over time
+* Service portability is an important consideration
 * Data residency - UK:london (or potentially EU:dublin) region
 * Single region, but multi-zone (eg eu-west-2a, eu-west-2b, eu-west-2c)
 * A persistent, managed relational datastore (preferably PostgreSQL)
 * Persistent, mid/high-tier block storage (eg EBS; assume 1TB)
 * Object storage (eg S3; assume 20TB)
+* Data transfer out (assume 500GB/month)
 * Atleast 1 external load-balancer, atleast 1 internal load-balancer
 * High/low network separation (eg a means to expose a frontend to the public, but ensure the API/DB stays private)
 
@@ -24,16 +25,16 @@ The purpose of this spike is to compare hosting providers based on our knowledge
     * Mainstream tech choices
 
 * Costings are for provider comparison only, NOT proposed project costing (may feed into this later)
-* Costings should be based on an assumed solution (_SA: rough draft_) consisting of:
-    * Load balancer/Firewall with redundancy (equivalent )
-    * Single web application with multiple instances
-    * Single API application with multiple instances
-    * WMS server for serving application layer data (_SA: VM hosted? Based on land registry experience?_)
-    * DB instance with redundancy/replication (PostGres preference or closest)
-    * File storage of 1 terrabyte (_SA: only for estimate_) with medium tier access speed and redundancy (e.g. not AWS Glacier)
-    * assuming single region
-
-* Not including costing for WMTS server (ViaEuropa etc.)
+* IaaS costings should be based on an assumed solution, consisting of:
+    * Two load-balancers (one external, one internal - probably makes no difference for costing purposes)
+    * Two instances of a single Web application (2core, 4GB RAM)
+    * Two instances of a single API application (2core, 4GB RAM)
+    * Two instances of a mapping application service (2core, 4GB RAM)
+    * Fully-managed DB instance with HA redundancy/replication (eg Postgres RDS)
+    * Block storage of 1TB, medium/high-tier (eg EBS)
+    * Object storage of 20TB (eg S3)
+    * 500GB/month data transfer out
+    * Single region, but multi-zone
 
 ## Considerations
 
