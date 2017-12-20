@@ -9,7 +9,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * Data residency - UK:london (or potentially EU:dublin) region
 * Single region, but multi-zone (eg eu-west-2a, eu-west-2b, eu-west-2c)
 * A persistent, managed relational datastore (preferably PostgreSQL; assume 3TB)
-* Persistent, mid/high-tier block storage (eg EBS; assume 1TB)
+* Persistent, mid/high-tier block storage (eg EBS; assume 600GB)
 * Object storage (eg S3; assume 20TB)
 * Data transfer out (assume 500GB/month)
 * Atleast 1 external load-balancer, atleast 2 internal load-balancers
