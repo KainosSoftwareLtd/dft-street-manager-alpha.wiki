@@ -8,7 +8,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * Service portability is an important consideration
 * Data residency - UK:london (or potentially EU:dublin) region
 * Single region, but multi-zone (eg eu-west-2a, eu-west-2b, eu-west-2c)
-* A persistent, managed relational datastore (preferably PostgreSQL)
+* A persistent, managed relational datastore (preferably PostgreSQL; assume 3TB)
 * Persistent, mid/high-tier block storage (eg EBS; assume 1TB)
 * Object storage (eg S3; assume 20TB)
 * Data transfer out (assume 500GB/month)
@@ -29,7 +29,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
     * Two instances of a single Web application (2core, 4GB RAM)
     * Two instances of a single API application (2core, 4GB RAM)
     * Two instances of a mapping application service (2core, 4GB RAM)
-    * Fully-managed DB instance with HA redundancy/replication (eg Postgres RDS)
+    * Fully-managed DB instance with HA redundancy/replication (eg Postgres RDS; 3TB)
     * Block storage of 1TB, medium/high-tier (eg EBS)
     * Object storage of 20TB (eg S3)
     * 500GB/month data transfer out
