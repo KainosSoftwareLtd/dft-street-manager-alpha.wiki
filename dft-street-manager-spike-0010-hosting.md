@@ -34,6 +34,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
     * Object storage of 20TB (eg S3)
     * 500GB/month data transfer out
     * Single region, but multi-zone
+    * Use on-demand monthly pricing for now - we'll also cost price reserved instances, but later
 
 ## Considerations
 
