@@ -21,6 +21,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * DfT Preferences:
     * DfT preference is SaaS over PaaS over IaaS (we should aim to avoid VMs) 
     * Mainstream tech choices
+    * Solution should be portable
 
 * Costings are for provider comparison only, NOT proposed project costing (may feed into this later)
 * IaaS costings should be based on an assumed solution, consisting of:
@@ -36,7 +37,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 
 ## Considerations
 
-* PaaS offerings (should be costed separately if appropriate)
+* PaaS offerings (should be costed separately if appropriate) - Initially, we will avoid Lambda/Functions, as they represent a high amount of vendor lock-in.
 * Language support
 * Tooling/skills required
 * Costing
