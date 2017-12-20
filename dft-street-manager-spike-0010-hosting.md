@@ -29,7 +29,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
     * Two instances of a single Web application (2core, 4GB RAM)
     * Two instances of a single API application (2core, 4GB RAM)
     * Two instances of a mapping application service (2core, 4GB RAM)
-    * Fully-managed DB instance with HA redundancy/replication (eg Postgres RDS; 3TB)
+    * Fully-managed DB instance with HA redundancy/replication (eg Postgres RDS; 2cores, 8GB RAM, 3TB storage)
     * Block storage of 1TB, medium/high-tier (eg EBS)
     * Object storage of 20TB (eg S3)
     * 500GB/month data transfer out
