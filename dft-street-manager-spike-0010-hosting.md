@@ -14,9 +14,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * Data transfer out (assume 500GB/month)
 * Atleast 1 external load-balancer, atleast 1 internal load-balancer
 * High/low network separation (eg a means to expose a frontend to the public, but ensure the API/DB stays private)
-
-
-
+* A robust-but-simple, fully automated CI/CD pipeline.
 
 ## Assumptions
 
