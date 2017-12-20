@@ -12,7 +12,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * Persistent, mid/high-tier block storage (eg EBS; assume 1TB)
 * Object storage (eg S3; assume 20TB)
 * Data transfer out (assume 500GB/month)
-* Atleast 1 external load-balancer, atleast 1 internal load-balancer
+* Atleast 1 external load-balancer, atleast 2 internal load-balancers
 * High/low network separation (eg a means to expose a frontend to the public, but ensure the API/DB stays private)
 * A robust-but-simple, fully automated CI/CD pipeline.
 
@@ -25,7 +25,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 
 * Costings are for provider comparison only, NOT proposed project costing (may feed into this later)
 * IaaS costings should be based on an assumed solution, consisting of:
-    * Two load-balancers (one external, one internal - probably makes no difference for costing purposes)
+    * Three load-balancers (one external, two internal - probably makes no difference for costing purposes)
     * Two instances of a single Web application (2core, 4GB RAM)
     * Two instances of a single API application (2core, 4GB RAM)
     * Two instances of a mapping application service (2core, 4GB RAM)
