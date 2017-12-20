@@ -4,10 +4,23 @@
 
 The purpose of this spike is to compare hosting providers based on our knowledge of project requirements and DfT preferences to draw a conclusion we can present to DfT for Beta hosting. It does not cover Alpha.
 
+## Base Hosting Requirements - this will evolve over time
+* Portability is important
+* Data residency - UK:london (or potentially EU:dublin) region
+* Single region, but multi-zone (eg eu-west-2a, eu-west-2b, eu-west-2c)
+* A persistent, managed relational datastore (preferably PostgreSQL)
+* Persistent, mid/high-tier block storage (eg EBS; assume 1TB)
+* Object storage (eg S3; assume 20TB)
+* >=1 external load-balancer, >=1 internal load-balancer
+* High/low network separation (eg a means to expose a frontend to the public, but ensure the API/DB stays private)
+
+
+
+
 ## Assumptions
 
 * DfT Preferences:
-    * PaaS/SaaS offerings (want less VMs to manage)
+    * DfT preference is SaaS over PaaS over IaaS (we should aim to avoid VMs) 
     * Mainstream tech choices
 
 * Costings are for provider comparison only, NOT proposed project costing (may feed into this later)
