@@ -11,7 +11,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * A persistent, managed relational datastore (preferably PostgreSQL)
 * Persistent, mid/high-tier block storage (eg EBS; assume 1TB)
 * Object storage (eg S3; assume 20TB)
-* >=1 external load-balancer, >=1 internal load-balancer
+* Atleast 1 external load-balancer, atleast 1 internal load-balancer
 * High/low network separation (eg a means to expose a frontend to the public, but ensure the API/DB stays private)
 
 
