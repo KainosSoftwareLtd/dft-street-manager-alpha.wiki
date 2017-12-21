@@ -10,7 +10,8 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 * Single region, but multi-zone (eg eu-west-2a, eu-west-2b, eu-west-2c)
 * A persistent, managed relational datastore (preferably PostgreSQL; assume 3TB)
 * Persistent, mid/high-tier block storage (eg EBS; assume 600GB)
-* Object storage (eg S3; assume 20TB)
+* Object storage (eg S3; assume 0.5TB)
+* Slow object (eg Glacier; assume 5TB)
 * Data transfer out (assume 500GB/month)
 * Atleast 1 external load-balancer, atleast 2 internal load-balancers
 * High/low network separation (eg a means to expose a frontend to the public, but ensure the API/DB stays private)
@@ -29,9 +30,10 @@ The purpose of this spike is to compare hosting providers based on our knowledge
     * Two instances of a single Web application (2core, 4GB RAM)
     * Two instances of a single API application (2core, 4GB RAM)
     * Two instances of a mapping application service (2core, 4GB RAM)
-    * Fully-managed DB instance with HA redundancy/replication (eg Postgres RDS; 2cores, 8GB RAM, 3TB storage)
+    * Fully-managed DB instance with HA redundancy/replication (eg Postgres RDS; 2cores, 8GB RAM, 2.5TB storage)
     * Block storage of 600GB, medium/high-tier (eg EBS)
-    * Object storage of 20TB (eg S3)
+    * Fast blob object storage of 0.5TB (eg S3)
+    * Slow blob object storage of 5TB (eg Glacier)
     * 500GB/month data transfer out
     * Single region, but multi-zone
     * Use on-demand monthly pricing for now - we'll also cost price reserved instances, but later
