@@ -40,15 +40,7 @@ The purpose of this spike is to compare hosting providers based on our knowledge
 
 ## Considerations
 
-* PaaS offerings (should be costed separately if appropriate) - Initially, we will avoid Lambda/Functions, as they represent a high amount of vendor lock-in.
-* Language support
-* Tooling/skills required
-* Costing
-* NFRs (for consideration only):
-   * Monitoring
-   * Firewall options
-   * Encryption at rest options (file storage/DB etc.) 
-   * Network security (e.g. how we isolate internal components)
+* See evaluation spreadsheet for evaluation criteria.
 
 ## Evaluation and Comparison
 The provider evaluation worksheet is available within the google shared drive: https://docs.google.com/spreadsheets/d/1KtiZccLLgMs9Bb1ozlITqvZGm9QdT-6KFpa6C1D6pTE/edit?usp=sharing 
