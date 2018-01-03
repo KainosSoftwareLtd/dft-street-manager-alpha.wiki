@@ -143,6 +143,39 @@ GDS managed PaaS using CloudFoundry.
 * A compiled binary
 * Docker images (limited support)
 
+## Language choice
+
+The programming languages we use in the application may be restricted by the hosting choice, affecting our decision. Ideally we want to use one or two languages maximum, and due to the client side mapping requirements we will need significant Javascript on the front end. DfT have not mandated a language choice.
+
+Main common languages supported by PaaS offerings are Java, Node.js and Python (excluding PHP).
+
+### Java
+
+Advantages:
+* Popular and well known
+* Many libraries (including Geo)
+* Static typed and pre-compiled, easy to test and automate finding issues/lint problems
+
+Disadvantages:
+* Heavy JVM, not good for FaaS
+
+### Node.js
+
+Advantages:
+* Quick and easy to pick up
+* Javascript, so would allow single language for client/web/api code across stack
+
+Disadvantages:
+* Dynamic typed and runtime compiled, errors only found at runtime
+
+### Python
+
+Advantages:
+* Used by Land Registry (note: code re-use may not be possible as they are not open source)
+
+Disadvantages:
+* Dynamic typed and runtime compiled, errors only found at runtime
+
 ## Conclusion
 
 TODO
