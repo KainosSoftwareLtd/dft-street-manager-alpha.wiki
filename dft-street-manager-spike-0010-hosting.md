@@ -149,7 +149,9 @@ The programming languages we use in the application may be restricted by the hos
 
 Main common languages supported by PaaS offerings are Java, Node.js and Python (excluding PHP).
 
-### Java
+#### Java
+
+Frameworks: Dropwizard, Spring boot, Play
 
 Advantages:
 * Popular and well known
@@ -159,7 +161,9 @@ Advantages:
 Disadvantages:
 * Heavy JVM, not good for FaaS
 
-### Node.js
+#### Node.js
+
+Frameworks: Express, Koa, Sails
 
 Advantages:
 * Quick and easy to pick up
@@ -168,7 +172,9 @@ Advantages:
 Disadvantages:
 * Dynamic typed and runtime compiled, errors only found at runtime
 
-### Python
+#### Python
+
+Frameworks: Flask
 
 Advantages:
 * Used by Land Registry (note: code re-use may not be possible as they are not open source)
@@ -176,6 +182,13 @@ Advantages:
 Disadvantages:
 * Dynamic typed and runtime compiled, errors only found at runtime
 
-## Conclusion
+### Options
+
+* *Node JS* - pure Javascript stack, using Express JS for both web and api applications. Has the advantage of easy integration with GDS resources and style guide, single language. Potential issues around the dynamically typed language and lack of OOB metrics offerings
+* *Node JS Web and Java Dropwizard API* - Javascript on the frontend, Java on the backend. Good access to GDS resources via Node, uses Java for the more complex logic with static typing and access to all Java libraries. Issues around using multiple main languages (complexity and deployment)
+* *Java play/dropwizard/spring boot* - pure Java stack, using one or more frameworks (e.g. Play for frontend, Dropwizard for API). Only Javascript for client side mapping. Good static typing, metrics, testing and library access, lots of experience in team and company in developing and deploying Java applications. Issues around using GDS resources (GDS templates for play out of date and dropwizard for UI is clunky).
+* *Python* - pure Python flask stack. Only Javascript for client side mapping. Advantage is this is the same stack as Land Registry. Potential issues around the dynamically typed language and lack of OOB metrics offerings
+
+### Conclusion
 
 TODO
