@@ -1,0 +1,10 @@
+# Security
+
+
+
+## Useful resources
+
+* [Practical Security Stories and Security Tasks for Agile Development Environments](http://safecode.org/publication/SAFECode_Agile_Dev_Security0712.pdf)
+* [NCSC - Secure development and deployment](https://www.ncsc.gov.uk/guidance/secure-development-and-deployment)
+* [Agile Development Using Microsoft Security Development Lifecycle](https://www.microsoft.com/en-us/SDL/discover/sdlagile-onetime.aspx)
+* [Protective Monitoring / post-GPG13 - google drive folder](https://drive.google.com/drive/folders/1B9YbMBp338iGbvb3xln5d4KbSbLmKvwT)
