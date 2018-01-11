@@ -1,5 +1,7 @@
 # Data model and standards
 
+Data for Street Manager can sometimes be called NSWRA (after New Roads and Street Works act, 1991, see [here](https://www.gov.uk/government/publications/street-works-co-ordination)).
+
 ## Alpha model
 
 ![Street Manager high level data model](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-high-level-data-model.png)
