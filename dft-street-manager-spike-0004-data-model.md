@@ -8,29 +8,42 @@
 
 This is a high level proposed data model, subject to change as our knowledge improves.
 
+Link to known work data fields [here](https://docs.google.com/spreadsheets/d/1v3RrhuzOLTSExg3YPpVy-EjGHWjy7jARjFloMIOsRms/edit#gid=0).
+
 ### Versioning
 
-TODO
+Works are subject to updates and changes by various parties (Planners/HAs/contractors etc.) through their lifetime. It is important that these changes are recorded so that all parties know who changed what and when. 
+
+It is important that the Work Reference Number is not updated as it is the common identifier that Promoters are legally required to display on site about the work.
+
+TODO Versioning approach
 
 ### Auditing
 
-TODO
+TODO Basic details on auditing
 
 ### Optimistic concurrency control
 
-TODO
+TODO how we lock records to prevent concurrent updates
 
 ## Archiving
 
-TODO
+TODO data archiving approach
 
 ## Database change control
 
-TODO
+TODO 
 
 ## Permissions and restrictions
 
 TODO
+
+## External data
+
+The system will require access to external data such as:
+
+* AddressBase (for postcode lookup)
+* OS Mastermap data (tiling service for maps)
 
 ## Standards
 
