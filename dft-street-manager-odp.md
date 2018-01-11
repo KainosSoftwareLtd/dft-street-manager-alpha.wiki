@@ -11,8 +11,6 @@ This table lists the project technical discussions and decisions during Alpha:
 |Ref|Name|Status|Purpose|
 |-------------|------------|-------------|------------|
 |0000|[Technical Overview](dft-street-manager-spike-0000-technical-overview)|DONE|Technical overview for Alpha|
-|0010|[Hosting](dft-street-manager-spike-0010-hosting)|DRAFT|Hosting comparison for Beta|
-|0011|[Data analytics and performance metrics](dft-street-manager-spike-0011-analytics-performance)|DRAFT|How we perform data analysis and capture performance metrics|
 |0001|[Authentication](dft-street-manager-spike-0001-authentication)|TODO|How the different types of users will authenticate with the service|
 |0002|[Reporting](dft-street-manager-spike-0002-reporting)|TODO|How we provide reporting access to the various users|
 |0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
@@ -22,9 +20,9 @@ This table lists the project technical discussions and decisions during Alpha:
 |0007|[Data retention and archiving](dft-street-manager-spike-0007-archiving)|TODO|Covers the general approach for what data we will keep and how we will archive data|
 |0008|[Continuous deployment approach](dft-street-manager-spike-0008-ci)|TODO|CI pipeline and environment deployment approach|
 |0009|[Attachments](dft-street-manager-spike-0009-attachments)|TODO|Attachments and images|
-
-
-
+|0010|[Hosting](dft-street-manager-spike-0010-hosting)|DRAFT|Hosting comparison for Beta|
+|0011|[Data analytics and performance metrics](dft-street-manager-spike-0011-analytics-performance)|DRAFT|How we perform data analysis and capture performance metrics|
+|0012|[Security](dft-street-manager-spike-0012-security)|DRAFT|Proposed approach for security testing and countermeasures in Beta|
 
 ## Technical chores
 
