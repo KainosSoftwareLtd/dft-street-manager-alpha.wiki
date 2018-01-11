@@ -2,7 +2,7 @@
 
 ## Alpha model
 
-TODO
+[DrawIO diagram](https://drive.google.com/open?id=1LNIYVqAluEsk0TVI_q3C6RbEw92U6eA7)
 
 This is a high level proposed data model, subject to change as our knowledge improves.
 
