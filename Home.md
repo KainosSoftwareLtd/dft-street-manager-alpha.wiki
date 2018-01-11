@@ -16,6 +16,7 @@ Project Links:
 * UX Prototype - [Source](https://github.com/KainosSoftwareLtd/dft-street-manager-ux) - [Site](https://dft-street-manager-ux.herokuapp.com/)
 
 Useful links:
+* [Street works co-ordination code of practice - New Roads and Street Works Act (1991)](https://www.gov.uk/government/publications/street-works-co-ordination)
 * [Government Digital Service Manual](https://www.gov.uk/service-manual) - GDS documentation and guide
 * [gov-elements](http://govuk-elements.herokuapp.com/) - source of GDS design patterns
 * [London works](http://public.londonworks.gov.uk/) - example of mapping works
