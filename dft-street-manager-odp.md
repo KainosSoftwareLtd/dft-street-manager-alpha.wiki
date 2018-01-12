@@ -23,7 +23,8 @@ This table lists the project technical discussions and decisions during Alpha:
 |0010|[Hosting](dft-street-manager-spike-0010-hosting)|DRAFT|Hosting comparison for Beta|
 |0011|[Data analytics and performance metrics](dft-street-manager-spike-0011-analytics-performance)|DRAFT|How we perform data analysis and capture performance metrics|
 |0012|[Security](dft-street-manager-spike-0012-security)|DRAFT|Proposed approach for security testing and countermeasures in Beta|
-
+|0013|[Kubernetes on AWS](dft-street-manager-spike-0013-k8s-aws)|TO-DO|Kubernetes on AWS PoC|
+|0014|[Kubernetes on GCP](dft-street-manager-spike-0014-k8s-gcp)|TO-DO|Kubernetes on GCP PoC|
 ## Technical chores
 
 Less formal documentation for investigations into specific technical implementations.
@@ -42,4 +43,3 @@ Formal documentation produced for project compliance and assessment.
 |[Definition of done](dft-street-manager-doc-0000-def-of-done)|DRAFT|
 |[Code review process](dft-street-manager-doc-0001-code-review-process)|TODO|
 |[Solution overview](dft-street-manager-doc-0002-solution-overview)|DRAFT|
-
