@@ -18,10 +18,12 @@ This is a high level proposed data model, subject to change as our knowledge imp
 * _Penalty_ - details about penalties and fines against works
 * _Party_ - links person/organisation details to works/other entities using the [Universal Person and Organization Data Model](http://tdan.com/a-universal-person-and-organization-data-model/5014)
 * _User_ - user details linked to permissions, entities and audit events
+* _Configuration_ - slow moving configuration data (date ranges for fines/inspections etc.)
+* _NSWRA Event_ - data captured on works in the Street Manager system should generate a series of events when they are published (e.g. a permit being sent by a planner), similar to EToN messages. This will record a series of published events related to works which will be an immutable record and may be used for auditing/analytics
 
 Link to known work data fields [here](https://docs.google.com/spreadsheets/d/1v3RrhuzOLTSExg3YPpVy-EjGHWjy7jARjFloMIOsRms/edit#gid=0).
 
-### Versioning
+## Versioning
 
 Works are subject to updates and changes by various parties (Planners/HAs/contractors etc.) through their lifetime. It is important that these changes are recorded so that all parties know who changed what and when. 
 
@@ -29,11 +31,11 @@ It is important that the Work Reference Number is not updated as it is the commo
 
 TODO Versioning approach
 
-### Auditing
+## Auditing
 
 TODO Basic details on auditing
 
-### Optimistic concurrency control
+## Optimistic concurrency control
 
 TODO how we lock records to prevent concurrent updates
 
@@ -53,8 +55,11 @@ TODO
 
 The system will require access to external data such as:
 
-* AddressBase (for postcode lookup)
-* OS Mastermap data (tiling service for maps)
+* AddressBase - for postcode lookup
+* OS Mastermap data - tiling service data for maps
+* National Street Gadgeteer (NSG) - Official records on streets and assets
+* Local Highway Authorities (LHAs) - Local authority records on noticing officers, road restrictions etc.
+* Legislative Reference data - a lot of reference data in the system is controlled by the NSWRA act 1991
 
 ## Standards
 
