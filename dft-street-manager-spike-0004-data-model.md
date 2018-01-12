@@ -2,6 +2,8 @@
 
 Data for Street Manager can sometimes be called NSWRA (after New Roads and Street Works act, 1991, see [here](https://www.gov.uk/government/publications/street-works-co-ordination)).
 
+The best data around volumes DfT have supplied suggest ~2.5 million works in England, for the purpose of NFRs we are assuming larger than that. Additionally this does not take variations (Promoter/HA changes) and phases (additional sites related to works) into account, which will increase the amount of data needed around a work.
+
 ## Alpha model
 
 ![Street Manager high level data model](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-high-level-data-model.png)
@@ -9,6 +11,13 @@ Data for Street Manager can sometimes be called NSWRA (after New Roads and Stree
 [draw.io diagram](https://drive.google.com/open?id=1LNIYVqAluEsk0TVI_q3C6RbEw92U6eA7)
 
 This is a high level proposed data model, subject to change as our knowledge improves.
+
+**Main entities:**
+* _Work_ - main data entity storing data about street works
+* _Inspection_ - details about inspections carried out against works
+* _Penalty_ - details about penalties and fines against works
+* _Party_ - links person/organisation details to works/other entities using the [Universal Person and Organization Data Model](http://tdan.com/a-universal-person-and-organization-data-model/5014)
+* _User_ - user details linked to permissions, entities and audit events
 
 Link to known work data fields [here](https://docs.google.com/spreadsheets/d/1v3RrhuzOLTSExg3YPpVy-EjGHWjy7jARjFloMIOsRms/edit#gid=0).
 
