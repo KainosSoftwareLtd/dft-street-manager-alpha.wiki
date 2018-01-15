@@ -40,12 +40,15 @@ Browser support:
 * Drawing plugins available
 * Modern and simple API
 * City of Gothenburg have [example implementation](https://gotmap.trafikkontoret.goteborg.se/) of leaflet including plugins fully documented
+* Coding patterns seem to be more concise than OpenLayers. Easy to understand and get up and running very rapidly
 
 #### Disadvantages
 
 * Less commonly used compared to OpenLayers
 * Plugins not always available or mature 
-* Doesn't have native support for changing marker colour - need to use third party libraries to achieve this
+* Doesn't have native support for changing marker/pin colour - need to use third party libraries to achieve this
+* WMS handling in Leaflet seems to be basic
+* Consensus is that Leaflet lacks features required for more complex mapping applications 
 
 #### PoC
 
@@ -78,6 +81,7 @@ IE 9/10 and Android 4.x requires pollyfill to function, no support for IE 7-8.
 
 * Less browser support (if IE 9 or lower is required this could be a problem)
 * Larger library, potentially worse performance, especially on mobile
+* Coding patterns verbose in comparison with Leaflet
 
 
 #### PoC
