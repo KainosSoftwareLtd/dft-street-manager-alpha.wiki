@@ -3,7 +3,7 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 
 
 ### High-Level PoC Design
-<quick diagram>
+- High-level diagram, including:
 - components
 - network(s)
 - denote public frontends and private backends (including sql) 
