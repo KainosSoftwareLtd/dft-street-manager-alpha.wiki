@@ -3,13 +3,16 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 
 
 ### High-Level PoC Design
-<quick diagram here>
+<quick diagram>
+- components
+- network(s)
+- denote public frontends and private backends (including sql) 
 
 
 ### Internet publishing approach
+- how are frontend services published to internet clients (dns, load-balancing, etc)
 
 ### Implementation Tooling
-
 
 ### K8s cluster reconfiguration approach
 
@@ -21,14 +24,15 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 ### Application scale-up & scale down approach
 
 
-### Required CICD tooling
+### Required CICD tooling, code
 
 
 ### Operational management approach
-- How are servers patched?
+- How are the servers patched?
 - How are the servers & services monitored?
 - How are admin user logins managed across the servers?
 - What is required to implement cluster self-healing?
+- What additional configuration code is required to operate a production-grade cluster?
 
 
 
