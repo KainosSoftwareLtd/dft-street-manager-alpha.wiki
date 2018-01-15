@@ -45,6 +45,7 @@ Browser support:
 
 * Less commonly used compared to OpenLayers
 * Plugins not always available or mature 
+* Doesn't have native support for changing marker colour - need to use third party libraries to achieve this
 
 #### PoC
 
@@ -71,6 +72,7 @@ IE 9/10 and Android 4.x requires pollyfill to function, no support for IE 7-8.
 
 * Mature and commonly used
 * Land Registry used for mapping tools and passed Alpha assessment
+* Well documented, with good examples and comprehensive API documentation
 
 #### Disadvantages
 
