@@ -30,6 +30,7 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 ### Production Operational management considerations
 - How are the servers patched?
 - How are the servers & services monitored?
+- What tools/approaches are available to detect and troubleshoot k8s cluster issues? Distributed system debugging can be extremely painful; does the abstraction provided by k8s potentially increase this pain?
 - How are admin user logins managed across the servers?
 - What is required to implement cluster self-healing?
 - What additional configuration code is required to operate a production-grade cluster?
