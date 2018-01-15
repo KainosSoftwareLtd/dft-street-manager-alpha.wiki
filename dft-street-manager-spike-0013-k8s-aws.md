@@ -34,6 +34,8 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 - How are admin user logins managed across the servers?
 - What is required to implement cluster self-healing?
 - What additional configuration code is required to operate a production-grade cluster?
+- How do you store and manage secrets within the solution? Are there any limitations of the inbuilt secrets management solution?
+- Certificates - what SSL certificates are deployed internally and externally.  How are these managed, replaced, when do they expire, what is the cert authority, etc?
 - Add any other consideration
 
 
