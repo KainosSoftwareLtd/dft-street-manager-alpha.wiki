@@ -27,7 +27,7 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 ### Required CICD tooling, code
 
 
-### Operational management approach
+### Production Operational management considerations
 - How are the servers patched?
 - How are the servers & services monitored?
 - How are admin user logins managed across the servers?
