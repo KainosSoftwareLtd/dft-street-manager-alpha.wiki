@@ -5,5 +5,8 @@ To meet service standards (point 17 - report performance data) we must supply da
 
 # Analysis of Street Manager data
 
+## Potential for data analytics
+* Use system data for intelligent traffic alerts/management
+
 # Links
 [GDS service manual - sharing your data with the performance platform](https://www.gov.uk/service-manual/measuring-success/sharing-your-data-with-the-performance-platform)
