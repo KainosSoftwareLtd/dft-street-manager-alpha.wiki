@@ -111,6 +111,12 @@ Browser and mobile support is most likely not a large factor, as the main mappin
     * **OPEN**
 * Can we fork/use City of Gothenburg implementation?
     * **OPEN**
+    * No indication to answer the above online - repo I found for Gotmap appears to be empty
+    * While City of Gothenburg implementation looks to be good, the documentation is not complete/comprehensive. 
+    Some areas are in Swedish
+    * City of Gothenburg also provides less examples than both Leaflet and OpenLayers
+    * Some features of City of Gothenburg implementation (e.g. WMS image export) don't work - would create 
+    additional overhead if we required these features
 * Can we rule out IE <=9 use in Local Authorities
     * **OPEN**
 
