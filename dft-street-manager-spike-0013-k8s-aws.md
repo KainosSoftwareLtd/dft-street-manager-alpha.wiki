@@ -33,6 +33,7 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 - How are admin user logins managed across the servers?
 - What is required to implement cluster self-healing?
 - What additional configuration code is required to operate a production-grade cluster?
+- Add any other consideration
 
 
 
