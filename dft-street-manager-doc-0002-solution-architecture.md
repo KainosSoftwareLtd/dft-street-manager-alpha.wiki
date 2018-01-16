@@ -16,7 +16,7 @@ Street Manager is a centralised system for collecting and processing street work
 
 The vision of the project is:
 
-#### To transform the planning, management and communication of street works through open data and intelligent services to minimise disruption and improve journeys for the public.
+_**To transform the planning, management and communication of street works through open data and intelligent services to minimise disruption and improve journeys for the public.**_
 
 ### Audience
 
