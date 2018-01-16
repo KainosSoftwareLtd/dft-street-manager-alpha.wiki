@@ -12,9 +12,23 @@
 
 ## Introduction
 
+Street Manager is a centralised system for collecting and processing street work information, used by Promoters (utility companies) and Local Authorities.
+
+The vision of the project is:
+
+#### To transform the planning, management and communication of street works through open data and intelligent services to minimise disruption and improve journeys for the public.
+
 ### Audience
 
+This document is aimed at Software Architectures, Delivery and Operations teams.
+
 ### Architectural design approach
+
+In this document, we will describe the system from different viewpoints so that each member of the delivery/operations team have a shared understanding of the system.
+
+We are using a cross functional agile approach to delivery, so all functions of the team are represented (dev/test/operations).
+
+We are taking a DevOps approach to implementation, including fully automated testing, deployment and security testing. Teams are responsible for pushing their code from development to live, taking all non-functional requirements into consideration when starting and completing a story.
 
 ## Functional view
 
