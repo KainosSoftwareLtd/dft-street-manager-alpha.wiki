@@ -4,8 +4,8 @@
 - [Introduction](#introduction)
 - [Functional view](#functional-view)
 - [Information view](#information-view)
-- [Development principles](#development-principles)
 - [Deployment View](#deployment-view)
+- [Development principles](#development-principles)
 - [Security overview](#security-overview)
 - [Testing strategy](#testing-strategy)
 - [Technical overview of Alpha](#technical-overview-of-alpha)
@@ -57,6 +57,11 @@ TODO
 
 TODO
 
+## Deployment View
+
+Overview of build pipeline, quality gates etc. will be outlined here, these will be standard across the project.
+
+
 ## Development principles
 
 ### Development architecture overview
@@ -73,9 +78,7 @@ TODO link
 
 ### Monitoring
 
-## Deployment View
-
-Overview of build pipeline, quality gates etc. will be outlined here, these will be standard across the project.
+TODO overview of how we will monitor the components
 
 ### CI/CD Principles
 
