@@ -54,6 +54,8 @@ Browser support:
 
 See [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/tree/master/proof-of-concepts/example-app-leaflet).
 
+For Leaflet PoC with layers implementation see [here](https://dft-street-manager-ux.herokuapp.com/alpha/v2-0/map-view-works-leaflet).
+
 ## [OpenLayers](https://openlayers.org/)
 
 Mature mapping library with a very large feature set.
@@ -89,6 +91,8 @@ IE 9/10 and Android 4.x requires pollyfill to function, no support for IE 7-8.
 #### PoC
 
 See [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/tree/master/proof-of-concepts/example-app-openlayers).
+
+For OpenLayers PoC with layers implementation see [here](https://dft-street-manager-ux.herokuapp.com/alpha/v2-0/map-search-results).
 
 ## Conclusion
 
