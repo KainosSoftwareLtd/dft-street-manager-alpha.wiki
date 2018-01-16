@@ -1,5 +1,7 @@
 # Solution Architecture
 
+###### Author(s) - Alistair Cowan, Phil Allen, Steven Alexander
+
 ## Table of contents
 - [Introduction](#introduction)
 - [Functional view](#functional-view)
