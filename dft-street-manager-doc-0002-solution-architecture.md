@@ -1,0 +1,142 @@
+# Solution Architecture
+
+## Functional view
+
+We use the [C4 approach](http://www.codingthearchitecture.com/2014/08/24/c4_model_poster.html) to illustrating the overall system architecture.
+See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B) for the source of diagrams below.
+
+### System context
+
+TODO diagram
+
+### System Containers
+
+TODO diagram
+
+### Services and Responsibilities
+
+TODO description of components from the diagram above
+
+e.g. 
+
+**Party Service**
+
+* “Details” for identity and contact
+* Roles, e.g. Fred Smith is an importer
+* Party Relationships, e.g. Fred works for Young’s Fish
+* Reference data for parties and location (contacts)
+
+Some parties have user accounts, which have credentials (identifiers, secrets). Identifiers are stored with Credentials are mastered in one or more external directories.
+
+### Scenarios
+
+Scenarios show how the components of the solution collaborate on key behaviours of the solution.
+
+** A planner enters forward planning details of a work **
+TODO
+
+## Information view
+
+### Information principles
+
+TODO
+
+## Development principles
+
+### Development architecture overview
+
+TODO diagram
+
+### Technology Stack
+
+TODO list
+
+### Definition of done
+
+TODO link
+
+### Monitoring
+
+## Deployment View
+
+Overview of build pipeline, quality gates etc. will be outlined here, these will be standard across the project.
+
+### CI/CD Principles
+
+TODO
+
+### Branching Strategy
+
+TODO Link/move content
+
+### Workflow
+
+TODO diagram
+
+TODO description of gates
+
+### Build pipeline
+
+TODO diagram
+
+## Security overview
+
+### Authentication and authorisation
+
+### Connection between components
+
+### Database user access
+
+Each component which accesses a database should do so with specific user credentials with permissions set following the [principle of least privilege](https://www.owasp.org/index.php/Least_privilege). Database changes/migrations should be performed using separate credentials as part of the deployment process, so not exposed in the running application. 
+
+
+
+
+## Introduction
+
+## Technology stack
+
+## Development approach
+
+### Code branching
+
+The project will use a feature branch workflow:
+
+* Developers work on feature branches until their work is thoroughly tested and is signed off by the
+product owner.
+* They produce a squashed commit that combines all the changes on that branch
+* Merging to master entails commitment to release order. The team tests merge commits and tags them
+as release candidates
+* Merging a feature to master means that other features that are in-flight will have to rebase their code
+* Fixes are treated as urgent features. That is, other in-flight features should wait on branch for the fix
+to be merged to master so that the rebasing overhead falls on them rather than on the urgent fix
+
+See [here for a tutorial](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow).
+
+This model is based of the "DVSA MOT Code Workflow - 27/02/2017" whitepaper.
+
+## Data model
+
+## Integration points
+
+Possible integrations required
+
+* Authentication
+* Email (Notify?)
+* SMS (Notify?)
+* Payments (gov payment)
+* gov.uk performance platform
+
+## Proposed infrastructure
+
+### Monitoring
+
+## Test strategy
+
+### Browser capability
+
+### Performance testing
+
+## Questions
+
+* Do we need to host/serve Local Authority boundaries for maps? (Land Registry do this via their own GeoServer)
