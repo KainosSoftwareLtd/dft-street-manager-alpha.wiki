@@ -33,9 +33,10 @@ ogr2ogr -t_srs WGS84 <<path_to_file>>\district_borough_unitary_region_output.shp
 * Do we need to display local authority boundary information?
 
 Overlaying of boundary info examples:
-![](images/boundary overlay.png)
+![boundary overlay]((https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/boundary overlay.png)
 
-![](images/boundary_zoomed.png)
+![Boundary zoomed]((https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/boundary_zoomed.png)
+
 
 
 * How do we serve large volumes of works data on maps without crowding?
