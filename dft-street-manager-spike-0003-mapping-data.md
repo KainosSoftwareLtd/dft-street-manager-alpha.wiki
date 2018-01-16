@@ -24,6 +24,7 @@ This shape file is in the projection ESPG:27700 and will need to be converted to
 The ms4w windows utility can be used to convert maps to different projections. (See: https://ms4w.com/)
 
 The following command with convert the shape file to the required projection:
+
 ogr2ogr -t_srs WGS84 <<path_to_file>>\district_borough_unitary_region_output.shp <<path_to_file>>\district_borough_unitary_region.shp
 
 
