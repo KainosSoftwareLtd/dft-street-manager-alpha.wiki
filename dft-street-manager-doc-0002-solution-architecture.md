@@ -22,7 +22,7 @@ _**To transform the planning, management and communication of street works throu
 
 ### Audience
 
-This document is aimed at Software Architectures, Delivery and Operations teams.
+This document is aimed at Product Delivery, Software Architects, Delivery and Operations teams.
 
 ### Architectural design approach
 
@@ -39,68 +39,42 @@ See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6X
 
 ### System context
 
-TODO diagram
+TODO diagram: Steven/Phil
 
 ### System Containers
 
-TODO diagram
+TODO diagram: Steven
 
 ### Services and Responsibilities
 
-TODO description of components from the diagram above
-
-e.g. 
-
-**Party Service**
-
-* “Details” for identity and contact
-* Roles, e.g. Fred Smith is an importer
-* Party Relationships, e.g. Fred works for Young’s Fish
-* Reference data for parties and location (contacts)
-
-Some parties have user accounts, which have credentials (identifiers, secrets). Identifiers are stored with Credentials are mastered in one or more external directories.
+TODO description of components from the diagram above: Steven
 
 ### Scenarios
 
 Scenarios show how the components of the solution collaborate on key behaviours of the solution.
 
 ** A planner enters forward planning details of a work **
-TODO
+TODO Steven
 
 ## Information view
 
 ### Information principles
 
-TODO
+TODO Phil/Steven
 
 ### Reporting
+
+TODO diagram of reporting setup Phil/Steven
+
+TODO description Phil/Steven
 
 ## Deployment View
 
 Overview of build pipeline, quality gates etc. will be outlined here, these will be standard across the project.
 
-
-## Development principles
-
-### Development architecture overview
-
-TODO diagram
-
-### Technology Stack
-
-TODO list
-
-### Definition of done
-
-TODO link
-
-### Monitoring
-
-TODO overview of how we will monitor the components
-
 ### CI/CD Principles
 
-TODO
+TODO Ali
 
 ### Branching Strategy
 
@@ -121,27 +95,45 @@ This model is based of the "DVSA MOT Code Workflow - 27/02/2017" whitepaper.
 
 ### Workflow
 
-TODO diagram
+TODO diagram Ali
 
-TODO description of gates
+TODO description of gates Ali
 
 ### Build pipeline
 
-TODO diagram
+TODO diagram Ali
+
+## Development principles
+
+### Development architecture overview
+
+TODO diagram Steven
+
+### Technology Stack
+
+TODO list Steven
+
+### Definition of done
+
+The definition of done is defined [here](dft-street-manager-doc-0000-def-of-done).
+
+### Monitoring
+
+TODO overview of how we will monitor the components: Steven
 
 ## Security overview
 
 ### Data flow
 
-TODO data flow diagram
+TODO data flow diagram Steven/Ali
 
 ### Authentication and authorisation
 
-TODO diagram
+TODO diagram Steven
 
 ### Connection between components
 
-TODO
+TODO Steven
 
 ### Database user access
 
@@ -151,18 +143,26 @@ Each component which accesses a database should do so with specific user credent
 
 The system should have prevention/countermeasures for attacks described in the [OWASP top 10](https://www.owasp.org/index.php/Top_10-2017_Top_10).
 
-TODO list specific countermeasures
+TODO list specific countermeasures: Steven
 
 ## Testing strategy
 
 ### Unit testing
 
+TODO Steven
+
 ### Browser capability and testing
+
+TODO Steven
 
 ### Performance testing
 
+TODO Steven/Ali
+
 ### Security testing
+
+TODO Steven/Ali
 
 ## Technical overview of Alpha
 
-TODO link
+The technical overview of Alpha is documented [here](dft-street-manager-spike-0000-technical-overview).
