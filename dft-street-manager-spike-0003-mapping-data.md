@@ -31,5 +31,10 @@ ogr2ogr -t_srs WGS84 <<path_to_file>>\district_borough_unitary_region_output.shp
 
 * WMTS provider (ourselves/provider)
 * Do we need to display local authority boundary information?
+
+Overlaying of boundary info examples:
+
+
+
 * How do we serve large volumes of works data on maps without crowding?
 * How do we filter works data by date?
