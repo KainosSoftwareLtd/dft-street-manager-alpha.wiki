@@ -142,4 +142,4 @@ Considering all the information we currently have I believe the best solution is
 * [Docker container for GeoServer](https://hub.docker.com/r/kartoza/geoserver) - link to PostGIS
 ## Comments
 
-TODO
+* [SA 16/1/2018] - reviewed, will update with comments from City of Gothenburg after meeting for outstanding questions
