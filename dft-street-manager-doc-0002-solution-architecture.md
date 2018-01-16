@@ -110,6 +110,10 @@ TODO diagram
 
 ## Security overview
 
+### Data flow
+
+TODO data flow diagram
+
 ### Authentication and authorisation
 
 TODO diagram
