@@ -53,7 +53,7 @@ TODO description of components from the diagram above: Steven
 
 Scenarios show how the components of the solution collaborate on key behaviours of the solution.
 
-** A planner enters forward planning details of a work **
+**A planner enters forward planning details of a work**
 TODO Steven
 
 ## Information view
