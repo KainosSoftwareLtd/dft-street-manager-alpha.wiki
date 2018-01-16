@@ -34,6 +34,8 @@ hosting solution:
     Integration and Continuous Deployment pipeline functionality through
     environments (build once; promote many approach)
 
+-   Must provide a means for developers to commit code, and have this code automatically built, deployed to the development environments and tested.  The whole team must have visibility and access required to review build/test status and resolve issues.  
+
 -   Should provide the ability to package bespoke applications, and
     third-party components, into container images
 
