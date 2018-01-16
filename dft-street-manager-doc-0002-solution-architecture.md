@@ -1,5 +1,11 @@
 # Solution Architecture
 
+## Introduction
+
+### Audience
+
+### Architectural design approach
+
 ## Functional view
 
 We use the [C4 approach](http://www.codingthearchitecture.com/2014/08/24/c4_model_poster.html) to illustrating the overall system architecture.
@@ -67,39 +73,6 @@ TODO
 
 ### Branching Strategy
 
-TODO Link/move content
-
-### Workflow
-
-TODO diagram
-
-TODO description of gates
-
-### Build pipeline
-
-TODO diagram
-
-## Security overview
-
-### Authentication and authorisation
-
-### Connection between components
-
-### Database user access
-
-Each component which accesses a database should do so with specific user credentials with permissions set following the [principle of least privilege](https://www.owasp.org/index.php/Least_privilege). Database changes/migrations should be performed using separate credentials as part of the deployment process, so not exposed in the running application. 
-
-
-
-
-## Introduction
-
-## Technology stack
-
-## Development approach
-
-### Code branching
-
 The project will use a feature branch workflow:
 
 * Developers work on feature branches until their work is thoroughly tested and is signed off by the
@@ -115,28 +88,46 @@ See [here for a tutorial](https://www.atlassian.com/git/tutorials/comparing-work
 
 This model is based of the "DVSA MOT Code Workflow - 27/02/2017" whitepaper.
 
-## Data model
+### Workflow
 
-## Integration points
+TODO diagram
 
-Possible integrations required
+TODO description of gates
 
-* Authentication
-* Email (Notify?)
-* SMS (Notify?)
-* Payments (gov payment)
-* gov.uk performance platform
+### Build pipeline
 
-## Proposed infrastructure
+TODO diagram
 
-### Monitoring
+## Security overview
 
-## Test strategy
+### Authentication and authorisation
 
-### Browser capability
+TODO diagram
+
+### Connection between components
+
+TODO
+
+### Database user access
+
+Each component which accesses a database should do so with specific user credentials with permissions set following the [principle of least privilege](https://www.owasp.org/index.php/Least_privilege). Database changes/migrations should be performed using separate credentials as part of the deployment process, so not exposed in the running application. 
+
+### Common types of attacks
+
+The system should have prevention/countermeasures for attacks described in the [OWASP top 10](https://www.owasp.org/index.php/Top_10-2017_Top_10).
+
+TODO list specific countermeasures
+
+## Testing strategy
+
+### Unit testing
+
+### Browser capability and testing
 
 ### Performance testing
 
-## Questions
+### Security testing
 
-* Do we need to host/serve Local Authority boundaries for maps? (Land Registry do this via their own GeoServer)
+## Technical overview of Alpha
+
+TODO link
