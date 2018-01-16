@@ -4,7 +4,9 @@
 
 The purpose of this spike is to compare hosting providers based on our knowledge of project requirements and DfT preferences to draw a conclusion we can present to DfT for Beta hosting. It does not cover Alpha.
 
-## Base Hosting Requirements - will evolve over time
+## Base Hosting Requirements
+See [Service Needs page](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-service-needs) for a more detailed list of currently-understood service needs.
+
 * Service portability is an important consideration
 * Data residency - UK:london (or potentially EU:dublin) region
 * Single region, but multi-zone (eg eu-west-2a, eu-west-2b, eu-west-2c)
