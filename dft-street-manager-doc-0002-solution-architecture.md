@@ -1,5 +1,15 @@
 # Solution Architecture
 
+## Table of contents
+- [Introduction](#introduction)
+- [Functional view](#functional-view)
+- [Information view](#information-view)
+- [Development principles](#development-principles)
+- [Deployment View](#deployment-view)
+- [Security overview](#security-overview)
+- [Testing strategy](#testing-strategy)
+- [Technical overview of Alpha](#technical-overview-of-alpha)
+
 ## Introduction
 
 ### Audience
