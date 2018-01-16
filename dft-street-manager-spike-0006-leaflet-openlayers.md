@@ -107,6 +107,7 @@ Browser and mobile support is most likely not a large factor, as the main mappin
 
 * Can we re-use Land Registry mapping code or base around their implementation? (currently closed source but was originally open)
     * **OPEN**
+    * Andrew Jackson to check this out with HMLC and get back to us
 * What would the effort be in adapting the City of Gothenburg approach to GDS standards?
     * **OPEN**
 * Can we fork/use City of Gothenburg implementation?
@@ -117,6 +118,8 @@ Browser and mobile support is most likely not a large factor, as the main mappin
     * City of Gothenburg also provides less examples than both Leaflet and OpenLayers
     * Some features of City of Gothenburg implementation (e.g. WMS image export) don't work - would create 
     additional overhead if we required these features
+    * I think with the effort required to understand/subsequently edit the City of Gothenburg implementation our 
+    time would be better invested in creating our own implementation in OpenLayers/Leaflet
 * Can we rule out IE <=9 use in Local Authorities
     * **OPEN**
 
