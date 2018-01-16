@@ -13,6 +13,7 @@
 ## Questions
 
 * Source of mapping information? (OS Mastermap etc.)
+
 The local authority boundaries are available from Ordnance Survey OpenData:
 https://www.ordnancesurvey.co.uk/opendatadownload/products.html#BDLINE
 
