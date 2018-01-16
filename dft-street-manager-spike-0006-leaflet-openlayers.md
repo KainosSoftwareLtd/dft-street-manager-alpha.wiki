@@ -1,5 +1,5 @@
 ## Technical spike - Leaflet vs OpenLayers
-###### Author(s) - Steven Alexander
+###### Author(s) - Steven Alexander, Síona Murray
 ## Introduction
 
 Comparison of frontend mapping frameworks used to create dynamic maps for users to interact with. 
@@ -103,6 +103,8 @@ Leaflet seems like the more modern library, but seems a riskier option. City of 
 
 Browser and mobile support is most likely not a large factor, as the main mapping users will be planners/utility workers using desktops.
 
+Considering all the information we currently have I believe the best solution is an OpenLayers implementation. It is well documented, mature and has been tried and tested in the GDS Alpha assessment.
+
 ### Outstanding questions
 
 * Can we re-use Land Registry mapping code or base around their implementation? (currently closed source but was originally open)
@@ -120,8 +122,10 @@ Browser and mobile support is most likely not a large factor, as the main mappin
     additional overhead if we required these features
     * I think with the effort required to understand/subsequently edit the City of Gothenburg implementation our 
     time would be better invested in creating our own implementation in OpenLayers/Leaflet
+    * Will likely have a more concrete answer on this following meeting with City of Gothenburg
 * Can we rule out IE <=9 use in Local Authorities
     * **OPEN**
+    * More information will be received when the NFR survey results become available 
 
 ## Useful links and references
 
