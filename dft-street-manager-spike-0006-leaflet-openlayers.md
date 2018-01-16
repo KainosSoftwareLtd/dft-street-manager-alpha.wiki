@@ -75,7 +75,9 @@ IE 9/10 and Android 4.x requires pollyfill to function, no support for IE 7-8.
 
 * Mature and commonly used
 * Land Registry used for mapping tools and passed Alpha assessment
+* More fully featured - so less need for additional plugins
 * Well documented, with good examples and comprehensive API documentation
+* Ability to change marker/pin colour OOTB
 
 #### Disadvantages
 
