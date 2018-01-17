@@ -25,6 +25,8 @@ This table lists the project technical discussions and decisions during Alpha:
 |0012|[Security](dft-street-manager-spike-0012-security)|DRAFT|Proposed approach for security testing and countermeasures in Beta|
 |0013|[Kubernetes on AWS](dft-street-manager-spike-0013-k8s-aws)|TODO|Kubernetes on AWS PoC|
 |0014|[Kubernetes on GCP](dft-street-manager-spike-0014-k8s-gcp)|TODO|Kubernetes on GCP PoC|
+|0015|[Google App Engine](dft-street-manager-spike-0015-google-app-engine)|TODO|Google App Engine PoC|
+
 ## Technical chores
 
 Less formal documentation for investigations into specific technical implementations.
