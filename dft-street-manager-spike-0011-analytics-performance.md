@@ -3,6 +3,10 @@ This spike has been created to investigate how we can perform analysis of Street
 # Performance metrics
 To meet service standards (point 17 - report performance data) we must supply data to the GDS performance platform team which is used to populate the GOV.UK performance dashboard for the service (see links). 
 
+## Suggested performance metrics
+* Number of transactions
+* Number of work records taken through the lifecycle
+
 # Analysis of Street Manager data
 
 ## Potential for data analytics
