@@ -10,4 +10,4 @@ I'm under impression, that this solution might be good if you wan't to build bus
 
 Application deployment process looks very easy - it is just a matter of writing proper `app.yaml`. Deployments are done invoking `gcloud app deploy` command.
 
-I had some troubles running (demo API service)[https://github.com/michalschott/go-restful-api-example]. It was very hard to debug, why it wasn't operational - gave up after a hour of investigation.
+I had some troubles running [demo API service](https://github.com/michalschott/go-restful-api-example). It was very hard to debug, why it wasn't operational - gave up after a hour of investigation.
