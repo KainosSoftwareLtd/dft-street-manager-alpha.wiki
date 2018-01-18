@@ -16,13 +16,16 @@ This table lists the project technical discussions and decisions during Alpha:
 |0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
 |0004|[Data model and standards](dft-street-manager-spike-0004-data-model)|TODO|High level data model and basic data standards and conventions|
 |0005|[Auditing](dft-street-manager-spike-0005-auditing)|TODO|Auditing NFRs and basic approach|
-|0006|[Leaflet vs OpenLayers](dft-street-manager-spike-0006-leaflet-openlayers)|DRAFT|Spike comparing Leaflet and OpenLayers for mapping|
+|0006|[Leaflet vs OpenLayers](dft-street-manager-spike-0006-leaflet-openlayers)|DONE|Spike comparing Leaflet and OpenLayers for mapping|
 |0007|[Data retention and archiving](dft-street-manager-spike-0007-archiving)|TODO|Covers the general approach for what data we will keep and how we will archive data|
 |0008|[Continuous deployment approach](dft-street-manager-spike-0008-ci)|TODO|CI pipeline and environment deployment approach|
 |0009|[Attachments](dft-street-manager-spike-0009-attachments)|TODO|Attachments and images|
 |0010|[Hosting](dft-street-manager-spike-0010-hosting)|DRAFT|Hosting comparison for Beta|
 |0011|[Data analytics and performance metrics](dft-street-manager-spike-0011-analytics-performance)|DRAFT|How we perform data analysis and capture performance metrics|
 |0012|[Security](dft-street-manager-spike-0012-security)|DRAFT|Proposed approach for security testing and countermeasures in Beta|
+|0013|[Kubernetes on AWS](dft-street-manager-spike-0013-k8s-aws)|TODO|Kubernetes on AWS PoC|
+|0014|[Kubernetes on GCP](dft-street-manager-spike-0014-k8s-gcp)|TODO|Kubernetes on GCP PoC|
+|0015|[Google App Engine](dft-street-manager-spike-0015-google-app-engine)|TODO|Google App Engine PoC|
 
 ## Technical chores
 
@@ -41,5 +44,4 @@ Formal documentation produced for project compliance and assessment.
 |-------------|-------------|
 |[Definition of done](dft-street-manager-doc-0000-def-of-done)|DRAFT|
 |[Code review process](dft-street-manager-doc-0001-code-review-process)|TODO|
-|[Solution overview](dft-street-manager-doc-0002-solution-overview)|DRAFT|
-
+|[Solution architecture](dft-street-manager-doc-0002-solution-architecture)|DRAFT|

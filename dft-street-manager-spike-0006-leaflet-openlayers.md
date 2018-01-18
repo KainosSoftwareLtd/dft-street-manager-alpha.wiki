@@ -1,5 +1,5 @@
 ## Technical spike - Leaflet vs OpenLayers
-###### Author(s) - Steven Alexander
+###### Author(s) - Steven Alexander, Síona Murray
 ## Introduction
 
 Comparison of frontend mapping frameworks used to create dynamic maps for users to interact with. 
@@ -40,15 +40,21 @@ Browser support:
 * Drawing plugins available
 * Modern and simple API
 * City of Gothenburg have [example implementation](https://gotmap.trafikkontoret.goteborg.se/) of leaflet including plugins fully documented
+* Coding patterns seem to be more concise than OpenLayers. Easy to understand and get up and running very rapidly
 
 #### Disadvantages
 
 * Less commonly used compared to OpenLayers
 * Plugins not always available or mature 
+* Doesn't have native support for changing marker/pin colour - need to use third party libraries to achieve this
+* WMS handling in Leaflet seems to be basic
+* Consensus is that Leaflet lacks features required for more complex mapping applications 
 
 #### PoC
 
 See [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/tree/master/proof-of-concepts/example-app-leaflet).
+
+For Leaflet UX PoC with layers implementation see [here](https://dft-street-manager-ux.herokuapp.com/alpha/v2-0/map-view-works-leaflet) and source [here](https://github.com/KainosSoftwareLtd/dft-street-manager-ux/blob/master/app/views/alpha/v2-0/map-view-works-leaflet.html).
 
 ## [OpenLayers](https://openlayers.org/)
 
@@ -71,16 +77,22 @@ IE 9/10 and Android 4.x requires pollyfill to function, no support for IE 7-8.
 
 * Mature and commonly used
 * Land Registry used for mapping tools and passed Alpha assessment
+* More fully featured - so less need for additional plugins
+* Well documented, with good examples and comprehensive API documentation
+* Ability to change marker/pin colour OOTB
 
 #### Disadvantages
 
 * Less browser support (if IE 9 or lower is required this could be a problem)
 * Larger library, potentially worse performance, especially on mobile
+* Coding patterns verbose in comparison with Leaflet
 
 
 #### PoC
 
 See [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/tree/master/proof-of-concepts/example-app-openlayers).
+
+For OpenLayers UX PoC with layers implementation see [here](https://dft-street-manager-ux.herokuapp.com/alpha/v2-0/map-search-results) and source [here](https://github.com/KainosSoftwareLtd/dft-street-manager-ux/blob/master/app/views/alpha/v2-0/map-search-results.html).
 
 ## Conclusion
 
@@ -97,16 +109,29 @@ Leaflet seems like the more modern library, but seems a riskier option. City of 
 
 Browser and mobile support is most likely not a large factor, as the main mapping users will be planners/utility workers using desktops.
 
+Considering all the information we currently have I believe the best solution is an OpenLayers implementation. It is well documented, mature and has been tried and tested in the GDS Alpha assessment.
+
 ### Outstanding questions
 
 * Can we re-use Land Registry mapping code or base around their implementation? (currently closed source but was originally open)
     * **OPEN**
+    * Andrew Jackson to check this out with HMLC and get back to us
 * What would the effort be in adapting the City of Gothenburg approach to GDS standards?
     * **OPEN**
 * Can we fork/use City of Gothenburg implementation?
     * **OPEN**
+    * No indication to answer the above online - repo I found for Gotmap appears to be empty
+    * While City of Gothenburg implementation looks to be good, the documentation is not complete/comprehensive. 
+    Some areas are in Swedish
+    * City of Gothenburg also provides less examples than both Leaflet and OpenLayers
+    * Some features of City of Gothenburg implementation (e.g. WMS image export) don't work - would create 
+    additional overhead if we required these features
+    * I think with the effort required to understand/subsequently edit the City of Gothenburg implementation our 
+    time would be better invested in creating our own implementation in OpenLayers/Leaflet
+    * Will likely have a more concrete answer on this following meeting with City of Gothenburg
 * Can we rule out IE <=9 use in Local Authorities
     * **OPEN**
+    * More information will be received when the NFR survey results become available 
 
 ## Useful links and references
 
@@ -117,4 +142,4 @@ Browser and mobile support is most likely not a large factor, as the main mappin
 * [Docker container for GeoServer](https://hub.docker.com/r/kartoza/geoserver) - link to PostGIS
 ## Comments
 
-TODO
+* [SA 16/1/2018] - reviewed, will update with comments from City of Gothenburg after meeting for outstanding questions
