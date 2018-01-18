@@ -76,7 +76,7 @@ A: Initially no TLS certificates are deployed. These can be managed using [kube-
 
 **Q: What documentation is available for KOPS for use on the Google Cloud Platform (GCE) platform.
 
-A: KOPS documentation for google is limited.  The forums provide more insight into configuring the product.  It is also still in Alpha. Some [KOPS on GCE](https://github.com/kubernetes/kops/blob/a9a7aff85616ecc5593ae3a7c145e0cb45cf5041/docs/cli/kops_create_cluster.md) example installation/configuration.  
+A: KOPS documentation for google is limited.  The forums provide more insight into configuring the product.  It is also still in Alpha. Some [KOPS on GCE](https://github.com/kubernetes/kops/blob/master/docs/tutorial/gce.md) example installation/configuration.  
 
 **Q: Further questions.
 
