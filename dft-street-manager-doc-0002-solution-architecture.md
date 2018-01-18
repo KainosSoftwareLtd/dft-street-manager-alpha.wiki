@@ -39,7 +39,9 @@ See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6X
 
 ### System context
 
-TODO diagram: Steven/Phil
+![System context](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-system-context.png)
+
+TODO DRAFT: Phil to review
 
 ### System Containers
 
