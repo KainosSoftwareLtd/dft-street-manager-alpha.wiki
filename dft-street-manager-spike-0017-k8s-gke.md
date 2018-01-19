@@ -1,5 +1,5 @@
-# GCE Kubernetes-as-a-Service
-This ODP describe the design, implementation and learnings from spike STREEWORK-199.
+# GKE (Kubernetes-as-a-Service)
+This ODP describe the design, implementation and learnings from spike STREEWORK-229.
 
 ### High-Level PoC Design
 
