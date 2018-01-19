@@ -6,19 +6,19 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 ### Internet publishing approach
 To expose service to public Kubernetes uses [Ingresses](https://kubernetes.io/docs/concepts/services-networking/ingress/). This approach uses single cloud-provided load balancer and [Nginx-as-reverse-proxy pods](https://github.com/kubernetes/ingress-nginx). In that scenario we're able to use Nginx in it's full potential (ie. TLS termination, header modifications, redirects etc.).
 
-Another approach is to publish service directly using cloud-provided load balancers. The downside is lack of controll over Layer7.
+Another approach is to publish service directly using cloud-provided load balancers. The downside is lack of control over Layer7.
 
 ### Implementation Tooling
 [Terraform](https://www.terraform.io) will be used to provide most necessary components. This is well proven tool, which allows to use Infrastracture-as-a-Code approach.  Some updates recently have been provided to allow Terraform to now create [Google Container Registry](https://github.com/terraform-providers/terraform-provider-google/pull/954/files/251397515336267a07db0f58576746210619563e#diff-733a723819d38efc8761b97f49a136b0) items using updated [Google provider for Terraform](https://github.com/terraform-providers/terraform-provider-google) using from updated GO package resources.  
 
 Other resources can also be controlled through the use of [Google Cloud SDK](https://cloud.google.com/sdk/docs/)
 
-Kubernetes cluster will be provided and maintaned using [KOPS](https://github.com/kubernetes/kops) tool. KOPS uses Google Storage Bucket as a backend to store configuration. It also allows to export/import cluster configuration in/from YAML format files [according to documentation](https://github.com/kubernetes/kops/blob/master/docs/manifests_and_customizing_via_api.md). All changes are being deployed partially using rolling deployment approach and verified afterwards.
+Kubernetes cluster will be provided and maintained using [KOPS](https://github.com/kubernetes/kops) tool. KOPS uses Google Storage Bucket as a backend to store configuration. It also allows to export/import cluster configuration in/from YAML format files [according to documentation](https://github.com/kubernetes/kops/blob/master/docs/manifests_and_customizing_via_api.md). All changes are being deployed partially using rolling deployment approach and verified afterwards.
 
 This approach allows us to do proper code reviews, test and promote changes, version configuration using source version control (ie. Git) and deploy small changes quickly while not having any service downtime.
 
 ### K8s cluster reconfiguration / scale-up / scale-down approach
-As configuration will be stored as a code in Git, WebOps engineer will create a branch, do neccessary changes, push local branch to origin server and open a Pull Request and assign it to senior team member. After code review and passing tests, senior team member will merge pull request to master branch. CI server will deploy the delta.
+As configuration will be stored as a code in Git, WebOps engineer will create a branch, do necessary changes, push local branch to origin server and open a Pull Request and assign it to senior team member. After code review and passing tests, senior team member will merge pull request to master branch. CI server will deploy the delta.
 
 ### Application rolling-update approach
 Until not specified otherwise, Kubernetes uses rolling update approach by default. Any update to deployment resource (ie. container image update) will be treated that way.
@@ -30,7 +30,7 @@ Application scaling can be done using [Horizontal Pod Autoscaler](https://kubern
 
 ### Required CICD tooling, code
 
-CircleCI/Travis is sufficient, as long as we can configure `kubectl` credentials for interraction with Kubernetes clusters. Both solutions are cloud based and well integrated with GitHub.
+CircleCI/Travis is sufficient, as long as we can configure `kubectl` credentials for interaction with Kubernetes clusters. Both solutions are cloud based and well integrated with GitHub.
 
 We might require to build and maintain small Jenkins instance to use Terraform more efficient.
 
@@ -38,7 +38,7 @@ We might require to build and maintain small Jenkins instance to use Terraform m
 
 **Q: How are the servers patched?**
 
-A: KOPS is using prebuild [Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) in GCE (VM images) to build AutoScalling Groups. This is known as Immutable-Infrastructure approach.
+A: KOPS is using prebuilt [Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) in GCE (VM images) to build AutoScaling Groups. This is known as Immutable-Infrastructure approach.
 
 [Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) provides the following benefits:
 
@@ -66,11 +66,11 @@ A: This will require a spike.
 
 A: Single SSH public key is deployed to servers when maintained by KOPS. Having our own base images will allow us for more customisation.
 
-By deafult `kubectl` uses certificates for API access, but additionally [RBAC](https://kubernetes.io/docs/admin/authorization/rbac/) can be enabled in Kubernetes for increased security. This will require a spike.
+By default `kubectl` uses certificates for API access, but additionally [RBAC](https://kubernetes.io/docs/admin/authorization/rbac/) can be enabled in Kubernetes for increased security. This will require a spike.
 
 **Q: What is required to implement cluster self-healing?**
 
-A: This is implemented by design. Additionally we can configure pod healtchecks.
+A: This is implemented by design. Additionally we can configure pod health checks.
 
 **Q: What additional configuration code is required to operate a production-grade cluster?**
 
