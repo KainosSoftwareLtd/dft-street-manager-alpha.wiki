@@ -27,7 +27,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0014|[Kubernetes on GCP](dft-street-manager-spike-0014-k8s-gcp)|TODO|Kubernetes on GCP PoC|
 |0015|[Google App Engine](dft-street-manager-spike-0015-google-app-engine)|TODO|Google App Engine PoC|
 |0016|[Google App Engine](dft-street-manager-spike-0016-azure-app-services)|TODO|Azure App Services PoC|
-|0017|[Kubernetes on GCP](dft-street-manager-spike-0017-k8s-gke)|TODO|GKE (Kubernetes-As-A-Service on Google) PoC|
+|0017|[Kubernetes on GKE](dft-street-manager-spike-0017-k8s-gke)|TODO|GKE (Kubernetes-As-A-Service on Google) PoC|
 
 ## Technical chores
 
