@@ -48,6 +48,19 @@ TODO DRAFT: Phil to review
 
 ### System Containers
 
+#### Street Manager system
+
+![Street Manager system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-street-manager-system-containers.png)
+
+**Questions:**
+* Mapping Server questions:
+    * Do we need one?
+    * Do we need to expose WMS layers publicly?
+    * How do we authenticate requests?
+    * GeoServer vs MapServer
+
+TODO DRAFT: Phil to review
+
 TODO diagram: Steven
 
 ### Services and Responsibilities
