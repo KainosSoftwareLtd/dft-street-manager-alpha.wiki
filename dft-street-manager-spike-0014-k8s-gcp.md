@@ -38,11 +38,21 @@ We might require to build and maintain small Jenkins instance to use Terraform m
 
 **Q: How are the servers patched?**
 
-A: KOPS is using prebuild AMIs (VM images) to build AutoScalling Groups. This is known as Immutable-Infrastructure approach.
+A: KOPS is using prebuild [Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) in GCE (VM images) to build AutoScalling Groups. This is known as Immutable-Infrastructure approach.
 
-Altho there will be SSH access enabled in case of immediate intervention needed, but generally we should use KOPS to use newer AMIs (if any released) and do rolling-update.
+[Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) provides the following benefits:
 
-We can build our own base images based on official ones.
+> Run Containers Out of the Box: 
+Container-Optimized OS instances come pre-installed with the Docker runtime and cloud-init. With a Container-Optimized OS instance, you can bring up your Docker container at the same time you create your VM, with no on-host setup required.
+Smaller attack surface: Container-Optimized OS has a smaller footprint, reducing your instance's potential attack surface.
+Locked-down by default: Container-Optimized OS instances include a locked-down firewall and other security settings by default.
+Automatic Updates: Container-Optimized OS instances are configured to automatically download weekly updates in the background; only a reboot is necessary to use the latest updates.
+
+> Container-Optimized OS is the default node OS Image in Kubernetes Engine and other Kubernetes deployments on Google Cloud Platform. See the Kubernetes Engine Quickstart for more information on using Container-Optimized OS with Kubernetes Engine.
+
+> Container-Optimized OS is the default node OS Image in Kubernetes Engine and other Kubernetes deployments on Google Cloud Platform. See the Kubernetes Engine Quickstart for more information on using Container-Optimized OS with Kubernetes Engine.
+
+We can build our own base [images](https://cloud.google.com/compute/docs/images) based on official ones.
 
 **Q: How are the servers & services monitored?**
 
@@ -76,7 +86,7 @@ A: Initially no TLS certificates are deployed. These can be managed using [kube-
 
 **Q: What documentation is available for KOPS for use on the Google Cloud Platform (GCE) platform.
 
-A: KOPS documentation for google is limited.  The forums provide more insight into configuring the product.  It is also still in Alpha. Some [KOPS on GCE](https://github.com/kubernetes/kops/blob/master/docs/tutorial/gce.md) example installation/configuration.  
+A: KOPS documentation for google is limited.  The forums provide more insight into configuring the product.  It is also still in Alpha. Some [KOPS on GCE](https://github.com/kubernetes/kops/blob/a9a7aff85616ecc5593ae3a7c145e0cb45cf5041/docs/cli/kops_create_cluster.md) example installation/configuration.  
 
 **Q: Further questions.
 
@@ -84,6 +94,8 @@ A: Placeholder.
 
 ### Issues/Challenges encountered
 
-Getting KOPS up and running from the limited documentation scattered on the internet made configuring KOPS on Google difficult.  Some features in Terraform for configuration have only recently been implemented such as the [Google Container Registry](https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform) Object.
+Getting KOPS up and running from the limited documentation scattered on the internet made configuring KOPS on Google difficult.  The product does have most of the equivalent features such as the more mature product on AWS but it harder to implement.  Google does have one ace up it's sleeve with the advanced development of Kubernetes back in 2014. [Cluster Autoscaler](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md#should-i-use-cpu-usage-based-node-autoscaler-with-kubernetes) works with GCE and GKE.  There is more maturity with the base product of Kubernetes running within the Google cloud. Some features in Terraform for configuration have only recently been implemented such as the [Google Container Registry](https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform) Object.
 
-There are some features which have only been implemented like security features like RBAC as default in version 1.8.0 of KOPS.  Whilst some issues like admins gaining access to all resources has been addressed in the latest update of KOPS.  An example of the previous security breach can be found [here](https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform).  Though this info is provided for AWS the same was true for Google.
+There are some features in KOPS which have only been implemented very recently.  Security features such as RBAC which is now default in version 1.8.0 of KOPS.  Whilst some issues like admins gaining access to all resources has been addressed in the latest update of KOPS.  An example of the previous security breach can be found [here](https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform).  Though this info is provided for AWS the same was true for Google.
+
+  
