@@ -100,12 +100,6 @@ Requires common elements: database change management, API documentation.
 
 TODO DRAFT: Phil to review
 
-TODO diagram: Steven
-
-
-
-
-
 ### Scenarios
 
 Scenarios show how the components of the solution collaborate on key behaviours of the solution.
