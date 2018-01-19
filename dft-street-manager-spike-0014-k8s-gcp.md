@@ -9,7 +9,7 @@ To expose service to public Kubernetes uses [Ingresses](https://kubernetes.io/do
 Another approach is to publish service directly using cloud-provided load balancers. The downside is lack of controll over Layer7.
 
 ### Implementation Tooling
-[Terraform](https://www.terraform.io) will be used to provide most necessary components. This is well proven tool, which allows to use Infrastracture-as-a-Code approach.  Some updates recently have been provided to allow Terraform to now create [Google Container Registry](https://github.com/terraform-providers/terraform-provider-google/pull/954/files/251397515336267a07db0f58576746210619563e#diff-733a723819d38efc8761b97f49a136b0) items using updated [Google provider for Terraform](https://github.com/terraform-providers/terraform-provider-google) using from updated GO package resources.  
+[Terraform](https://www.terraform.io) will be used to provide most necessary components. This is well proven tool, which allows to use Infrastracture-as-a-Code approach. Some updates recently have been provided to allow Terraform to now create [Google Container Registry](https://github.com/terraform-providers/terraform-provider-google/pull/954/files/251397515336267a07db0f58576746210619563e#diff-733a723819d38efc8761b97f49a136b0) items using updated [Google provider for Terraform](https://github.com/terraform-providers/terraform-provider-google) using from updated GO package resources.
 
 Other resources can also be controlled through the use of [Google Cloud SDK](https://cloud.google.com/sdk/docs/)
 
@@ -46,7 +46,7 @@ We can build our own base images based on official ones.
 
 **Q: How are the servers & services monitored?**
 
-A: [Google Cloud Monitoring](https://cloud.google.com/monitoring/) and [Google Cloud Logging](https://cloud.google.com/logging/) can be used through integration of [Heapster](https://github.com/kubernetes/kops/tree/master/vendor/k8s.io/heapster). Heapster supports a pluggable storage backend. It supports [InfluxDB](http://influxdb.com/) with [Grafana](http://grafana.org/docs/features/influxdb), [Google Cloud Monitoring](https://cloud.google.com/monitoring/), [Google Cloud Logging](https://cloud.google.com/logging/), [Hawkular](http://www.hawkular.org/), [Riemann](http://riemann.io/) and [Kafka](http://kafka.apache.org/). 
+A: [Google Cloud Monitoring](https://cloud.google.com/monitoring/) and [Google Cloud Logging](https://cloud.google.com/logging/) can be used through integration of [Heapster](https://github.com/kubernetes/kops/tree/master/vendor/k8s.io/heapster). Heapster supports a pluggable storage backend. It supports [InfluxDB](http://influxdb.com/) with [Grafana](http://grafana.org/docs/features/influxdb), [Google Cloud Monitoring](https://cloud.google.com/monitoring/), [Google Cloud Logging](https://cloud.google.com/logging/), [Hawkular](http://www.hawkular.org/), [Riemann](http://riemann.io/) and [Kafka](http://kafka.apache.org/).
 
 **Q: What tools/approaches are available to detect and troubleshoot k8s cluster issues? Distributed system debugging can be extremely painful; does the abstraction provided by k8s potentially increase this pain?**
 
@@ -76,9 +76,9 @@ A: Initially no TLS certificates are deployed. These can be managed using [kube-
 
 **Q: What documentation is available for KOPS for use on the Google Cloud Platform (GCE) platform.
 
-A: KOPS documentation for google is limited.  The forums provide more insight into configuring the product.  It is also still in Alpha. Some [KOPS on GCE](https://github.com/kubernetes/kops/blob/master/docs/tutorial/gce.md) example installation/configuration.  
+A: KOPS documentation for google is limited.  The forums provide more insight into configuring the product.  It is also still in Alpha. Some [KOPS on GCE](https://github.com/kubernetes/kops/blob/master/docs/tutorial/gce.md) example installation/configuration.
 
-**Q: Further questions.
+**Q: Further questions.**
 
 A: Placeholder.
 
