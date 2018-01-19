@@ -41,6 +41,9 @@ See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6X
 
 ![System context](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-system-context.png)
 
+**Questions:**
+- Do we need AddressBase? ([Code-Point® Open](https://www.ordnancesurvey.co.uk/opendatadownload/products.html))
+
 TODO DRAFT: Phil to review
 
 ### System Containers
