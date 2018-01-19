@@ -149,21 +149,7 @@ TODO list specific countermeasures: Steven
 
 ## Testing strategy
 
-### Unit testing
-
-TODO Steven
-
-### Browser capability and testing
-
-TODO Steven
-
-### Performance testing
-
-TODO Steven/Ali
-
-### Security testing
-
-TODO Steven/Ali
+The test strategy is documented [here](dft-street-manager-doc-0004-test-strategy).
 
 ## Technical overview of Alpha
 
