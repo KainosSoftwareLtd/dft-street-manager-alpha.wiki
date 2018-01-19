@@ -11,7 +11,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |Ref|Name|Status|Purpose|
 |-------------|------------|-------------|------------|
 |0000|[Technical Overview](dft-street-manager-spike-0000-technical-overview)|DONE|Technical overview for Alpha|
-|0001|[Authentication](dft-street-manager-spike-0001-authentication)|TODO|How the different types of users will authenticate with the service|
+|0001|[Registration and Authentication](dft-street-manager-spike-0001-authentication)|DRAFT|How we will verify the identity of our users and which user we are really talking to|
 |0002|[Reporting](dft-street-manager-spike-0002-reporting)|TODO|How we provide reporting access to the various users|
 |0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
 |0004|[Data model and standards](dft-street-manager-spike-0004-data-model)|TODO|High level data model and basic data standards and conventions|
@@ -28,6 +28,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0015|[Google App Engine](dft-street-manager-spike-0015-google-app-engine)|TODO|Google App Engine PoC|
 |0016|[Google App Engine](dft-street-manager-spike-0016-azure-app-services)|TODO|Azure App Services PoC|
 |0017|[Kubernetes on GKE](dft-street-manager-spike-0017-k8s-gke)|TODO|GKE (Kubernetes-As-A-Service on Google) PoC|
+|0018|[Authorisation](dft-street-manager-spike-0018-authorisation)|DRAFT|Access policies and their enforcement|
 
 ## Technical chores
 
