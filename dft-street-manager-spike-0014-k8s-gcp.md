@@ -34,65 +34,63 @@ CircleCI/Travis is sufficient, as long as we can configure `kubectl` credentials
 
 We might require to build and maintain small Jenkins instance to use Terraform more efficient.
 
-### Production Operational management considerations
+### FAQ
 
-**Q: How are the servers patched?**
+**Q: How would we automate the testing & deployment of our apps - ie what are the industry/community-recommended approaches for CICD within this domain?**
 
-A: KOPS is using prebuilt [Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) in GCE (VM images) to build AutoScaling Groups. This is known as Immutable-Infrastructure approach.
+The easiest way to accomplish the goal would be to use containers. Docker suite contains `docker compose` tool, which can be used to run whole applications (with mocks if required) or some part of it.
 
-[Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits) provides the following benefits:
+It is much easier to implement proper development process and setup pipelines withing any CDCD tool, because once app is contenerised you can use the same container in every environment.
 
-> Run Containers Out of the Box:
-Container-Optimized OS instances come pre-installed with the Docker runtime and cloud-init. With a Container-Optimized OS instance, you can bring up your Docker container at the same time you create your VM, with no on-host setup required.
-Smaller attack surface: Container-Optimized OS has a smaller footprint, reducing your instance's potential attack surface.
-Locked-down by default: Container-Optimized OS instances include a locked-down firewall and other security settings by default.
-Automatic Updates: Container-Optimized OS instances are configured to automatically download weekly updates in the background; only a reboot is necessary to use the latest updates.
+**Q: What might the developer experience and workflow look like? Will developers be able to have full access to investigate and resolve CICD pipeline issues, for example? Will they be able to define and deploy apps to dev environments with zero ops involvement?**
 
-> Container-Optimized OS is the default node OS Image in Kubernetes Engine and other Kubernetes deployments on Google Cloud Platform. See the Kubernetes Engine Quickstart for more information on using Container-Optimized OS with Kubernetes Engine.
+Developers will be able to build and run containerers locally.
 
-> Container-Optimized OS is the default node OS Image in Kubernetes Engine and other Kubernetes deployments on Google Cloud Platform. See the Kubernetes Engine Quickstart for more information on using Container-Optimized OS with Kubernetes Engine.
+Once their code is pushed to remote repo / merged to proper branch, CICD will build and publish (upload to private repo) container.
 
-We can build our own base [images](https://cloud.google.com/compute/docs/images) based on official ones.
+CICD will take care for development deployments. For any other deployments (qa, demo, stage, production, ....) we will be using `Helm`.
 
-**Q: How are the servers & services monitored?**
+**Q: How much of the solution can be covered by IaaC tooling? What gaps are there? What tools/approaches are available to plug those gaps?**
 
-A: [Google Cloud Monitoring](https://cloud.google.com/monitoring/) and [Google Cloud Logging](https://cloud.google.com/logging/) can be used through integration of [Heapster](https://github.com/kubernetes/kops/tree/master/vendor/k8s.io/heapster). Heapster supports a pluggable storage backend. It supports [InfluxDB](http://influxdb.com/) with [Grafana](http://grafana.org/docs/features/influxdb), [Google Cloud Monitoring](https://cloud.google.com/monitoring/), [Google Cloud Logging](https://cloud.google.com/logging/), [Hawkular](http://www.hawkular.org/), [Riemann](http://riemann.io/) and [Kafka](http://kafka.apache.org/).
+Google API very open and Terraform coverage is low (ie. cluster reconfiguration is equal to rebuild whole cluster). Community tends to not use any IaaC tool - they rather use `gcloud` CLI.
 
-**Q: What tools/approaches are available to detect and troubleshoot k8s cluster issues? Distributed system debugging can be extremely painful; does the abstraction provided by k8s potentially increase this pain?**
+Because of that, we also tried to setup self-managed cluster using `KOPS`.
 
-A: This will require a spike.
+**Q: What would the patching process look like? How could this be achieved without impacting service?**
 
-**Q: How are admin user logins managed across the servers?**
+Application patching process is no different than any usual release.
 
-A: Single SSH public key is deployed to servers when maintained by KOPS. Having our own base images will allow us for more customisation.
+Kubernetes-As-A-Service - provider takes care about infrastructure patches.
 
-By default `kubectl` uses certificates for API access, but additionally [RBAC](https://kubernetes.io/docs/admin/authorization/rbac/) can be enabled in Kubernetes for increased security. This will require a spike.
+KOPS only - Server patching is possible via rolling update approach. Ad-hoc patching can also be done via SSH.
 
-**Q: What is required to implement cluster self-healing?**
+**Q: Are internal services deployed with TLS enabled? If not, is it an option?**
 
-A: This is implemented by design. Additionally we can configure pod health checks.
+Initially no TLS certificates are deployed.
 
-**Q: What additional configuration code is required to operate a production-grade cluster?**
+Enabling TLS for internal services might require to also deploy internal-nginx-rev-proxy containers. Certificates can be proivided via build-in secret storage.
 
-A: None.
+For external-exposed services TLS can be managed using `kube-lego` or provided via build-in secret storage.
 
-**Q: How do you store and manage secrets within the solution? Are there any limitations of the inbuilt secrets management solution?**
+**Q: Is it possible to use acls/security groups to whitelist trusted IPs/ports at the perimeter? eg locking down cluster/apps in dev environments to Kainos IPs only**
 
-A: Kubernetes provides [build-in object for secret storage](https://kubernetes.io/docs/concepts/configuration/secret/#built-in-secrets). These can be used to store sensitive data like passwords, certificates, docker repository credentials etc.
+Kubernetes API and SSH access can be restricted to certain CIDRs.
 
-**Q: Certificates - what TLS certificates are deployed internally and externally.  How are these managed, replaced, when do they expire, what is the cert authority, etc?**
+ACLs can be sets inside Kubernetes.
 
-A: Initially no TLS certificates are deployed. These can be managed using [kube-lego](https://github.com/jetstack/kube-lego) or provided via build-in secret storage.
+**Q: Can the service provide fully automatic auto-scaling (and auto-healing)?**
 
-**Q: What documentation is available for KOPS for use on the Google Cloud Platform (GCE) platform.
+Auto-healing is implemented by design. Additionally pod healtchecks will be implemented.
 
-A: KOPS documentation for google is limited.  The forums provide more insight into configuring the product.  It is also still in Alpha. Some [KOPS on GCE1](https://github.com/kubernetes/kops/blob/master/docs/tutorial/gce.md) [KOPS on GCE2](https://github.com/kubernetes/kops/blob/a9a7aff85616ecc5593ae3a7c145e0cb45cf5041/docs/cli/kops_create_cluster.md) example installation/configuration.
+Application auto-scaling can be implemented using `Horizontal Pod Autoscaler`.
 
-**Q: Further questions.**
+Cluster auto-scaling can be implemented using `Cluster Autoscaler`.
 
-A: Placeholder.
+**Q: How does outbound internet access work, eg for third party API calls? Do outbound calls originate from a fixed IP, to allow IP whitelisting on the remote side?**
 
-### Issues/Challenges encountered
+By default everything is public. It might be possible to create custom managed and maintained VM, which will act as a NAT Gateway.
+
+**Q: What technical gaps, limitations or technical challenges were encountered with the technology, tooling or process, during the spike?**
 
 Getting KOPS up and running from the limited documentation scattered on the internet made configuring KOPS on Google difficult.  The product does have most of the equivalent features such as the more mature product on AWS but it harder to implement.  Google does have one ace up it's sleeve with the advanced development of Kubernetes back in 2014. [Cluster Autoscaler](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md#should-i-use-cpu-usage-based-node-autoscaler-with-kubernetes) works with GCE and GKE.  There is more maturity with the base product of Kubernetes running within the Google cloud. Some features in Terraform for configuration have only recently been implemented such as the [Google Container Registry](https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform) Object.
 
