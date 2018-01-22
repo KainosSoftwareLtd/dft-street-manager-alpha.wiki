@@ -96,6 +96,8 @@ hosting solution:
 -   Must support inbuilt application auto-recovery and auto-scaling
     functionality
 
+**Matrix**
+
 |   | AWS IaaS (Kubernetes) | AWS PaaS (Elastic Beanstalk) | Google SaaS (Kubernetes Engine) | Google PaaS (App Engine) | Azure PaaS (App Services) |
 | - | :-------------------: | :--------------------------: | :----------------------: | :---------------: | :----------------: |
 | Must provide service and data residency within the UK region | :white_check_mark: | :white_check_mark: |
