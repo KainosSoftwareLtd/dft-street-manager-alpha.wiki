@@ -34,50 +34,66 @@ CircleCI/Travis is sufficient, as long as we can configure `kubectl` credentials
 
 We might require to build and maintain small Jenkins instance to use Terraform more efficient.
 
-### Production Operational management considerations
+### FAQ
 
-**Q: How are the servers patched?**
+**Q: How would we automate the testing & deployment of our apps - ie what are the industry/community-recommended approaches for CICD within this domain?**
 
-A: KOPS is using prebuild AMIs (VM images) to build AutoScalling Groups. This is known as Immutable-Infrastructure approach.
+The easiest way to accomplish the goal would be to use containers. Docker suite contains `docker compose` tool, which can be used to run whole applications (with mocks if required) or some part of it.
 
-Altho there will be SSH access enabled in case of immediate intervention needed, but generally we should use KOPS to use newer AMIs (if any released) and do rolling-update.
+It is much easier to implement proper development process and setup pipelines withing any CDCD tool, because once app is contenerised you can use the same container in every environment.
 
-We can build our own base images based on official ones.
+**Q: What might the developer experience and workflow look like? Will developers be able to have full access to investigate and resolve CICD pipeline issues, for example? Will they be able to define and deploy apps to dev environments with zero ops involvement?**
 
-**Q: How are the servers & services monitored?**
+Developers will be able to build and run containerers locally.
 
-A: By default CloudWatch is used, but comunity tends to use Prometheus/Grafana for in-depth cluster monitoring and alerting.
+Once their code is pushed to remote repo / merged to proper branch, CICD will build and publish (upload to private repo) container.
 
-**Q: What tools/approaches are available to detect and troubleshoot k8s cluster issues? Distributed system debugging can be extremely painful; does the abstraction provided by k8s potentially increase this pain?**
+CICD will take care for development deployments. For any other deployments (qa, demo, stage, production, ....) we will be using `Helm`.
 
-A: This will require a spike.
+**Q: How much of the solution can be covered by IaaC tooling? What gaps are there? What tools/approaches are available to plug those gaps?**
 
-**Q: How are admin user logins managed across the servers?**
+AWS API is coveraged in 100% by `Terraform`. For Kubernetes cluster management we will initiallu use `KOPS` (with an option to use only Terraform later on).
 
-A: Single SSH public key is deployed to servers when maintained by KOPS. Having our own base images will allow us for more customisation.
+**Q: What would the patching process look like? How could this be achieved without impacting service?**
 
-By deafult `kubectl` uses certificates for API access, but additionally [RBAC](https://kubernetes.io/docs/admin/authorization/rbac/) can be enabled in Kubernetes for increased security. This will require a spike.
+Application patching process is no different than any usual release.
 
-**Q: What is required to implement cluster self-healing?**
+Server patching is possible via rolling update approach either with `Terraform` or `KOPS`. It is also possible to build own customized images using `packer`. Ad-hoc patching can also be done via SSH.
 
-A: This is implemented by design. Additionally we can configure pod healtchecks.
+**Q: Are internal services deployed with TLS enabled? If not, is it an option?**
 
-**Q: What additional configuration code is required to operate a production-grade cluster?**
+Initially no TLS certificates are deployed.
 
-A: None.
+Enabling TLS for internal services might require to also deploy internal-nginx-rev-proxy containers. Certificates can be proivided via build-in secret storage.
 
-**Q: How do you store and manage secrets within the solution? Are there any limitations of the inbuilt secrets management solution?**
+For external-exposed services TLS can be managed using `kube-lego` or provided via build-in secret storage.
 
-A: Kubernetes provides [build-in object for secret storage](https://kubernetes.io/docs/concepts/configuration/secret/#built-in-secrets). These can be used to store sensitive data like passwords, certificates, docker repository credentials etc.
+**Q: Is it possible to use acls/security groups to whitelist trusted IPs/ports at the perimeter? eg locking down cluster/apps in dev environments to Kainos IPs only**
 
-**Q: Certificates - what TLS certificates are deployed internally and externally.  How are these managed, replaced, when do they expire, what is the cert authority, etc?**
+Kubernetes API and SSH access can be restricted to certain CIDRs.
 
-A: Initially no TLS certificates are deployed. These can be managed using [kube-lego](https://github.com/jetstack/kube-lego) or provided via build-in secret storage.
+Additional security groups can be attached, as well as ACL sets using non-default CNI.
 
-**Q: Add any other consideration**
+**Q: Can the service provide fully automatic auto-scaling (and auto-healing)?**
 
-A: Placeholder.
+Auto-healing is implemented by design. Additionally pod healtchecks will be implemented.
 
-### Issues/Challenges encountered
+Application auto-scaling can be implemented using `Horizontal Pod Autoscaler`.
 
-None so far.
+Cluster auto-scaling can be implemented using `Cluster Autoscaler`.
+
+**Q: Will the 'frontend' and 'backend', connected via a 'Service' object, allow us to deploy apps in a multi-tier, public frontend /private backend fashion?**
+
+Yes. Until defined otherwise, every deployed app is private.
+
+**Q: Will the private-via-bastion network layout cause us issues when publishing services to the internet?**
+
+No. This is implemented only for better control over SSH access. Additionally we will get NAT Gateways with Elastic IP addresses attached.
+
+**Q: How does outbound internet access work, eg for third party API calls? Do outbound calls originate from a fixed IP, to allow IP whitelisting on the remote side?**
+
+See above.
+
+**Q: What technical gaps, limitations or technical challenges were encountered with the technology, tooling or process, during the spike?**
+
+None.

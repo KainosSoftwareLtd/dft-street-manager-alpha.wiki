@@ -41,15 +41,68 @@ See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6X
 
 ![System context](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-system-context.png)
 
+[draw.io diagram](https://drive.google.com/open?id=1X8JxE21VdPmF2-HhZ6ALaFzzsFMU4-Ez)
+
+**Questions:**
+- Do we need AddressBase? ([Code-Point® Open](https://www.ordnancesurvey.co.uk/opendatadownload/products.html))
+
 TODO DRAFT: Phil to review
 
 ### System Containers
 
-TODO diagram: Steven
+#### Street Manager system
 
-### Services and Responsibilities
+![Street Manager system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-street-manager-system-containers.png)
 
-TODO description of components from the diagram above: Steven
+[draw.io diagram](https://drive.google.com/open?id=1HzfZriFniPqLRIaPYjRacn5Fst8ppHp5)
+
+##### Services and responsibilities
+
+**Undertaker web**
+
+Separate front end for serving undertaker HTML requests so that it can handle load and scale independently.
+
+Requires common elements: GDS styles, mapping Javascript, security filters.
+
+**Local Highways Authority web**
+
+Separate front end for serving undertaker HTML requests so that it can handle load and scale independently.
+
+Requires common elements: GDS styles, mapping Javascript, security filters.
+
+**Mapping Server**
+
+TODO
+
+**Work API**
+
+API for handling all updates to works data, persisting into database. Works data will use an event data model approach, so all updates to the works will be recorded as events.
+
+Requires common elements: database change management, security filters, API documentation.
+
+**Party API**
+
+API for handling all updates to Person and Organisation data, persisting into database. Data will be modelled based on the [Universal Person and Organization Data Model](http://tdan.com/a-universal-person-and-organization-data-model/5014) approach. Separate to scale and manage independently as other systems may require party details, such as authentication and registration.
+
+Requires common elements: database change management, security filters, API documentation.
+
+**Task API**
+
+API for adding/checking tasks. Tasks are regularly scheduled, fragile external calls to integration points or long running jobs required by the system. They should record their status (created, in progress, completed, failed) and capable of re-running in case of failure. Only internal components should call the Task API.
+
+Requires common elements: database change management, API documentation.
+
+**Questions:**
+* Mapping Server questions:
+    * Do we need one?
+    * Do we need to expose WMS layers publicly?
+    * How do we authenticate requests?
+    * GeoServer vs MapServer
+* Do we need to expose the Work API?
+* Should we design for handling EToN messages now?
+* Do we need a Task queue or can we just use DB with worker approach?
+
+TODO DRAFT: Phil to review
 
 ### Scenarios
 

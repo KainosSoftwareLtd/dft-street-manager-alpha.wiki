@@ -36,7 +36,7 @@ Cons:
 
 **Q: How much of the solution can be covered by IaaC tooling? What gaps are there? What tools/approaches are available to plug those gaps?**
 
-Most of the soution might be covered by Terraform. This is well proven tool, which uses DSL. Easy to edit, test and deploy.
+Most of the solution might be covered by Terraform. This is well proven tool, which uses DSL. Easy to edit, test and deploy.
 
 Unfortunatelly Azure is not covered by 100%. Ie. deploying application using App Engine will require to use ARM templates (fortunatelly you can do that with TF).
 
@@ -66,7 +66,8 @@ Auto-healing is [builded in](https://blogs.msdn.microsoft.com/appserviceteam/201
 
 Each application got their own Outbound IP Addresses (ie. 52.176.149.197,52.176.151.243,52.176.149.67,52.173.18.146,52.176.146.120) - but you can't preserve them.
 
-### Issues/Challenges encountered
+**Q: What technical gaps, limitations or technical challenges were encountered with the technology, tooling or process, during the spike?**
+
 * No 100% Terraform coverage for Azure
 * ARM templates are hard to generate, maintain and debug
 * Limited configure options when using Linux-based stack (ie. can't use private networking)
