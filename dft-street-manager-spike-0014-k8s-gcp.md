@@ -70,7 +70,8 @@ Initially no TLS certificates are deployed.
 
 Enabling TLS for internal services might require to also deploy internal-nginx-rev-proxy containers. 
 
-SNI functionality is now supported for TLS for ingress controllers such as [heptio/contour]( https://github.com/heptio/contour ) and [Envoy]( https://blog.heptio.com/making-it-easy-to-use-envoy-as-a-kubernetes-load-balancer-dde82959f171).  In short Kubernetes now supports multiple certificates through the use of kubernetes.io/ingress.class.
+SNI functionality is now supported for TLS for ingress controllers such as [heptio/contour]( https://github.com/heptio/contour ) and [Envoy]( https://blog.heptio.com/making-it-easy-to-use-envoy-as-a-kubernetes-load-balancer-dde82959f171).  In short Kubernetes now supports multiple certificates through the use of kubernetes.io/ingress.class without having to use nginx.
+
 Certificates can be provided via built-in secret storage.
 
 For external-exposed services TLS can be managed using kube-lego or provided via build-in secret storage.
