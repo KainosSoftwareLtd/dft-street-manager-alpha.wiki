@@ -4,28 +4,44 @@ This ODP describe the design, implementation and learnings from spike STREEWORK-
 ### FAQ
 **Q: How would we automate the testing & deployment of our apps - ie what are the industry/community-recommended approaches for CICD within this domain?**
 
+Application deployment process looks very easy - it is just a matter of writing proper `app.yaml`. Deployments are done invoking `gcloud app deploy` command. Theres no easy way to separate applications via environments.
+
+Not beeing able to launch docker containers makes testing much harder and build process is less consistent.
+
 **Q: What might the developer experience and workflow look like? Will developers be able to have full access to investigate and resolve CICD pipeline issues, for example? Will they be able to define and deploy apps to dev environments with zero ops involvement?**
+
+Probably not, because the idea of PaaS is that you upload you application source code as a bundle and the cloud does everything for you (build and deploy).
 
 **Q: How much of the solution can be covered by IaaC tooling? What gaps are there? What tools/approaches are available to plug those gaps?**
 
+Due to other limitations we skipped this step.
+
 **Q: What would the patching process look like? How could this be achieved without impacting service?**
+
+Consider patch as a regular deployment.
 
 **Q: Are internal services deployed with TLS enabled? If not, is it an option?**
 
+Every service is publicly exposed and available under *appspot.com* domain with TLS enabled by default.
+
 **Q: Is it possible to use acls/security groups to whitelist trusted IPs/ports at the perimeter? eg locking down cluster/apps in dev environments to Kainos IPs only**
+
+Due to other limitations we skipped this step.
 
 **Q: Can the service provide fully automatic auto-scaling (and auto-healing)?**
 
+Yes, that's builded in.
+
 **Q: How does outbound internet access work, eg for third party API calls? Do outbound calls originate from a fixed IP, to allow IP whitelisting on the remote side?**
+
+You will have to provide and maintain your own NAT instance and adjust routing.
 
 **Q: What technical gaps, limitations or technical challenges were encountered with the technology, tooling or process, during the spike?**
 
 During my research, I found out that Google App Engine might not be designed for soultions we aim to build.
 
-In Two-Tier application approach you have publicly available part, and private part (which is not exposed to public). GAE doesn't support the latter - eveything is public by design and available under *appspot.com* domain. TLS is supported by default, but that doesn't reflect private application components *at all*. I couldn't also find a way to *not assign* public IP address to the service. This is not as flexible as ie. AWS ElasticBeanstalk solution, where you can ie. decide in which network app should reside.
+In Two-Tier application approach you have publicly available part, and private part (which is not exposed to public) - this kind of application can not be build using this service.
 
 I'm under impression, that this solution might be good if you wan't to build busines card for company or event. Or the one that doesn't require private backend.
-
-Application deployment process looks very easy - it is just a matter of writing proper `app.yaml`. Deployments are done invoking `gcloud app deploy` command.
 
 I had some troubles running [demo API service](https://github.com/michalschott/go-restful-api-example). It was very hard to debug, why it wasn't operational - gave up after a hour of investigation.
