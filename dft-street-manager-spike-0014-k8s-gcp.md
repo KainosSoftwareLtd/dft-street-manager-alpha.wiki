@@ -40,11 +40,11 @@ We might require to build and maintain small Jenkins instance to use Terraform m
 
 The easiest way to accomplish the goal would be to use containers. Docker suite contains `docker compose` tool, which can be used to run whole applications (with mocks if required) or some part of it.
 
-It is much easier to implement proper development process and setup pipelines withing any CDCD tool, because once app is contenerised you can use the same container in every environment.
+It is much easier to implement proper development process and setup pipelines within any CDCD tool, because once app is containerised you can use the same container in every environment.
 
 **Q: What might the developer experience and workflow look like? Will developers be able to have full access to investigate and resolve CICD pipeline issues, for example? Will they be able to define and deploy apps to dev environments with zero ops involvement?**
 
-Developers will be able to build and run containerers locally.
+Developers will be able to build and run containers locally.
 
 Once their code is pushed to remote repo / merged to proper branch, CICD will build and publish (upload to private repo) container.
 
@@ -68,9 +68,13 @@ KOPS only - Server patching is possible via rolling update approach. Ad-hoc patc
 
 Initially no TLS certificates are deployed.
 
-Enabling TLS for internal services might require to also deploy internal-nginx-rev-proxy containers. Certificates can be proivided via build-in secret storage.
+Enabling TLS for internal services might require to also deploy internal-nginx-rev-proxy containers. 
 
-For external-exposed services TLS can be managed using `kube-lego` or provided via build-in secret storage.
+SNI functionality is now supported for TLS for ingress controllers such as [heptio/contour]( https://github.com/heptio/contour ) and [Envoy]( https://blog.heptio.com/making-it-easy-to-use-envoy-as-a-kubernetes-load-balancer-dde82959f171).  In short Kubernetes now supports multiple certificates through the use of kubernetes.io/ingress.class.
+Certificates can be provided via built-in secret storage.
+
+For external-exposed services TLS can be managed using kube-lego or provided via build-in secret storage.
+
 
 **Q: Is it possible to use acls/security groups to whitelist trusted IPs/ports at the perimeter? eg locking down cluster/apps in dev environments to Kainos IPs only**
 
@@ -80,7 +84,7 @@ ACLs can be sets inside Kubernetes.
 
 **Q: Can the service provide fully automatic auto-scaling (and auto-healing)?**
 
-Auto-healing is implemented by design. Additionally pod healtchecks will be implemented.
+Auto-healing is implemented by design. Additionally pod health checks will be implemented.
 
 Application auto-scaling can be implemented using `Horizontal Pod Autoscaler`.
 
