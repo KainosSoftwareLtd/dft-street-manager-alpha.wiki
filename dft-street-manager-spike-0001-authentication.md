@@ -71,19 +71,35 @@ In all cases, the options generate credentials, capture credentials, check crede
 
 We examine these options in more detail, below.
 
-## Validating organisation identity
+## Validating organisation identity and inviting users
 
-PHIL
+Leaving aside open data, the legitimate users of Street Manager work for one of a small number of organisations: Local Highway Authorities and Statutory Undertakers.
 
-## Credentials for systems integration
+There is already an offline process for maintaining a register of these organisations, which is used as part of the EToN protocol. It is supervised by GeoPlace. GeoPlace also maintains contact details for a responsible person in each such organisation.
 
-For API integrations with e.g. works planning systems, we need to check that the server calling us does represent the organisation that it claims to.
+We can use those people to bootstrap the registration of users within their organisations. For each organisation,
 
-ALI
+1.  DfT delivers single-use, time-limited credentials to the responsible person. (Details TBC. Security case may call for use of two factors delivered to separate contact points, or one factor but with face-to-face handover.)
+2.  Responsible person authenticated using single-use credentials and creates new credentials online. (Details TBC. Security case may call for one or two factors.)
+3.  Responsible person invites other users using internal e-mail containing single-use, time-limited credentials. Responsible person also grants roles to those others.
+4.  Each additional logs in with single-use credentials, and creates a new password, subject to minimum complexity requirements. Their username will be the e-mail address used to invite them.
+5.  Subsequently, the responsible person will be able to change permissions for users within the same organisation, up to and including revocation of all credentials. For robustness, we expect the responsible person will give user management rights to at least one other person in the same organisation.
+
+## Authentication service features
+
+The authentication service used by SM must support:
+
+1.  Support e-mail address as account ID. Support basic attributes per account: a unique for all time opaque ID, current state of the account.
+2.  Generate and validate single-use, time-limited credentials for initial account creation
+3.  Check password policy and register a password. (Validate and register a smartphone with a suitable app as a second factor.)
+4.  Locking account after N failed authentication attempts.
+5.  Locking or deleting account on admin action.
+6.  Generate and validate single-use, time-limited credentials for initial account retrieval.
+7.  Create audit trail of all the above, such that it is possible to protect the audit trail from tampering.
 
 ## Options for implementing Street Manager's own user authentication scheme
 
-STEVEN / ALI?
+STEVEN / ALI? Add whatever you like. Feel free to delete ForgeRock.
 
 ### AaaS that Comes with Cloud
 
@@ -97,4 +113,12 @@ Should we let this influence our choice of cloud?
 
 ### Custom from parts
 
-Hard to say much until chosen dev platform. Apart from use cache as a service for session
+Hard to say much until chosen dev platform. Apart from using cache as a service for session.
+
+## Credentials for systems integration
+
+For API integrations with e.g. works planning systems, we need to check that the server calling us does represent the organisation that it claims to.
+
+Certs.
+
+ALI
