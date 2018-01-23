@@ -38,7 +38,7 @@ You will have to provide and maintain your own NAT instance and adjust routing.
 
 **Q: What technical gaps, limitations or technical challenges were encountered with the technology, tooling or process, during the spike?**
 
-During my research, I found out that Google App Engine might not be designed for soultions we aim to build.
+During our research, we received the impression that Google App Engine may not be designed for Enterprise-grade solution we aim to build.
 
 In Two-Tier application approach you have publicly available part, and private part (which is not exposed to public) - this kind of application can not be build using this service.
 
