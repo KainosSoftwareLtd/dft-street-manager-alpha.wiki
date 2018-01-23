@@ -42,6 +42,6 @@ During my research, I found out that Google App Engine might not be designed for
 
 In Two-Tier application approach you have publicly available part, and private part (which is not exposed to public) - this kind of application can not be build using this service.
 
-I'm under impression, that this solution might be good if you wan't to build busines card for company or event. Or the one that doesn't require private backend.
+I'm under impression, that this solution might be good if you're a small agile startup, and don't need/want to care about having flexibility around security and deployment approaches - for instance, if you're fine deploying all your apps/services as public facing, then GAE might be an ideal fit.  
 
 I had some troubles running [demo API service](https://github.com/michalschott/go-restful-api-example). It was very hard to debug, why it wasn't operational - gave up after a hour of investigation.
