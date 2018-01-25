@@ -29,7 +29,12 @@ This table lists the project technical discussions and decisions during Alpha:
 |0016|[Azure App Services](dft-street-manager-spike-0016-azure-app-services)|TODO|Azure App Services PoC|
 |0017|[Kubernetes on GKE](dft-street-manager-spike-0017-k8s-gke)|TODO|GKE (Kubernetes-As-A-Service on Google) PoC|
 |0018|[Authorisation](dft-street-manager-spike-0018-authorisation)|DRAFT|Access policies and their enforcement|
-|0018|[Transition suppport](dft-street-manager-spike-0019-transition)|DRAFT|Options for supporting transition to SM|
+|0019|[Transition suppport](dft-street-manager-spike-0019-transition)|DRAFT|Options for supporting transition to SM|
+|0020|[Mapping - WMS/WFS data](dft-street-manager-spike-0020-wms-wfs)|DRAFT|Investigation of serving work data as WMS/WFS|
+|0021|[Subscriptions](dft-street-manager-spike-0021-subscriptions)|DRAFT|Spike into how to provide subscriptions for notifications|
+|0022|[Localisation](dft-street-manager-spike-0022-localisation)|DRAFT|Spike into how we localise the service for  Welsh language support|
+
+
 
 ## Technical chores
 
