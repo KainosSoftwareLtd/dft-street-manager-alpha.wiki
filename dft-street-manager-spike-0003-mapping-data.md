@@ -4,7 +4,7 @@
 
 ### [GeoServer](http://geoserver.org/display/GEOS/Welcome)
 
-* Used by Land Registry to draw LA boundary lines, performance issues when scaling
+* Used by Land Registry to draw LA boundary lines, deployment and configuration issues
 
 ### [MapServer](http://mapserver.org/)
 
@@ -12,6 +12,7 @@
 
 ## Questions
 
+* How do we serve works mapping information so that external tools can access it? 
 * Source of mapping information? (OS Mastermap etc.)
 
 The local authority boundaries are available from Ordnance Survey OpenData:
