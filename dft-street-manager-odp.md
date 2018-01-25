@@ -32,7 +32,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0019|[Transition suppport](dft-street-manager-spike-0019-transition)|DRAFT|Options for supporting transition to SM|
 |0020|[Mapping - WMS/WFS data](dft-street-manager-spike-0020-wms-wfs)|DRAFT|Investigation of serving work data as WMS/WFS|
 |0021|[Subscriptions](dft-street-manager-spike-0021-subscriptions)|DRAFT|Spike into how to provide subscriptions for notifications|
-|0021|[Localisation](dft-street-manager-spike-0022-localisation)|DRAFT|Spike into how we localise the service for  Welsh language support|
+|0022|[Localisation](dft-street-manager-spike-0022-localisation)|DRAFT|Spike into how we localise the service for  Welsh language support|
 
 
 
