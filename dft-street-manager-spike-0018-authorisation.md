@@ -85,7 +85,7 @@ Most application service frameworks offer simple RBAC that is decoupled from the
 
 ### Proxies
 
-Most reverse proxies and API gateways can implement simple RBAC models. Owing to the techniques used to engineer them and their widespread use, it can be argued they are part of the "trusted kernel" and are less vulnerable to attack than the services they protect.
+Most reverse proxies and API gateways can implement simple RBAC models. Owing to the techniques used to engineer them and their widespread use, it can be argued they are part of the "trusted kernel" and are less vulnerable to attack than the services they protect. 
 
 ### Peer authorization services
 
