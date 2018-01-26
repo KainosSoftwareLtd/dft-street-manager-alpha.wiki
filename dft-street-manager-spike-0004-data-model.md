@@ -4,7 +4,21 @@ Data for Street Manager can sometimes be called NSWRA (after New Roads and Stree
 
 The best data around volumes DfT have supplied suggest ~2.5 million works in England, for the purpose of NFRs we are assuming larger than that. Additionally this does not take variations (Promoter/HA changes) and phases (additional sites related to works) into account, which will increase the amount of data needed around a work.
 
-## Alpha model
+Due to the transactional nature of the data being captured and the need to audit/report/notify about events that take place for works, we will be using an Event Model approach (see [here](https://snowplowanalytics.com/blog/2016/03/16/introduction-to-event-data-modeling/)). This means our data will be split into two main types; modelled application data which is opinionated and mutable, atomic event data which is unopinionated and immutable.
+
+## Database naming standards and conventions
+
+All database schema should follow the same naming convention based on common PostGres standards. See [here](https://dba.stackexchange.com/questions/68264/official-postgresql-capitalization-conventions) for more detail and [here](https://www.postgresql.org/docs/current/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for official documentation on identifiers.
+
+Rough overview
+
+* Table and column names should lowercase and `_` word separation, e.g. `person`, `person_id`
+* Table names should be singular
+* Id columns should include table name (e.g. `work_id` **not** `id`), so when included as foreign keys or queries are unique and identifiable
+
+## Modelled data model
+
+This is the draft data model which will capture changes to the moving application data, which will feed the event data. 
 
 ![Street Manager high level data model](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-high-level-data-model.png)
 
@@ -23,21 +37,30 @@ This is a high level proposed data model, subject to change as our knowledge imp
 
 Link to known work data fields [here](https://docs.google.com/spreadsheets/d/1v3RrhuzOLTSExg3YPpVy-EjGHWjy7jARjFloMIOsRms/edit#gid=0).
 
-## Versioning
+**NOTE:** It is important that the Work Reference Number is not updated as it is the common identifier that Promoters are legally required to display on site about the work.
 
-Works are subject to updates and changes by various parties (Planners/HAs/contractors etc.) through their lifetime. It is important that these changes are recorded so that all parties know who changed what and when. 
+### Optimistic concurrency control
 
-It is important that the Work Reference Number is not updated as it is the common identifier that Promoters are legally required to display on site about the work.
+See [here](https://en.wikipedia.org/wiki/Optimistic_concurrency_control).
 
-TODO Versioning approach
+To prevent users from accidentally overwriting each others changes when viewing the same work record, all updates to moving data tables should be performed in a transaction which first validates that the row hasn't been updated since it was retrieved by the user. 
 
-## Auditing
+This requires that all moving data tables include columns:
+
+* date_created - timestamp row was created
+* date_modified - timestamp used to validate update
+* modified_by_user_id - user id of last user to update/create
+
+## Event data model
+
+Works are subject to updates and changes by various parties (Planners/HAs/contractors etc.) through their lifetime. It is important that these changes are recorded so that all parties know who changed what and when. To record these 
+
+
+### Auditing
 
 TODO Basic details on auditing
 
-## Optimistic concurrency control
 
-TODO how we lock records to prevent concurrent updates
 
 ## Archiving
 
