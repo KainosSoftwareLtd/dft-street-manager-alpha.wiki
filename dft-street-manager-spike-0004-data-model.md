@@ -113,5 +113,6 @@ This information will be supplied by third parties as dumps (e.g. csv, or SQL) a
 
 ## Outstanding questions
 
+* TODO DRAFT: Phil to review
 * Should we put commercially sensitive works data in event data?
 * Do we need to create and maintain a semantic layer for reporting users or is the flattened event data enough?
