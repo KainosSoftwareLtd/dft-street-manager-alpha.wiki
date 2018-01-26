@@ -117,6 +117,8 @@ TODO Steven
 
 [draw.io diagram](https://www.draw.io/?state=%7B%22ids%22:%5B%221deKbmAgCZP1_ApuqRlb5vVbmrT5G1bDu%22%5D,%22action%22:%22open%22,%22userId%22:%22117262583997069728649%22%7D)
 
+TODO DRAFT: Phil to review
+
 #### Authentication and Registration system
 
 TODO Steven - need detail on managed authentication solutions available
