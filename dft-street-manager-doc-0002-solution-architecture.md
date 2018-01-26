@@ -125,7 +125,7 @@ TODO Steven - need detail on managed authentication solutions available
 
 ### Information principles
 
-TODO Phil/Steven
+Full details on the Data model and standards approach are documented [here](dft-street-manager-spike-0004-data-model).
 
 * SM will enforce organisation-level access policies on a single DB instance.
 * SM will support messages (e.g. permit requests) in draft state and potentially not passing all validation rules, for UI access, only. The API made available to promoters will support only messages in their final state, fully valid.
@@ -134,9 +134,7 @@ TODO Phil/Steven
 
 ### Reporting and Analysis
 
-TODO diagram of reporting setup Phil/Steven
-
-TODO description Phil/Steven
+See the [Reporting and archive system containers diagram](#reporting-and-archive-system) for details and [here](dft-street-manager-spike-0004-data-model) for implementation details.
 
 In Street Works industry parlance, reporting includes any operational queries where the user needs to export results for wider distribution.
 
