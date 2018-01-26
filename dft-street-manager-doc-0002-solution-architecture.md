@@ -117,11 +117,22 @@ TODO Steven
 
 TODO Phil/Steven
 
-### Reporting
+* SM will enforce organisation-level access policies on a single DB instance.
+* SM will support messages (e.g. permit requests) in draft state and potentially not passing all validation rules, for UI access, only. The API made available to promoters will support only messages in their final state, fully valid.
+* SM will preserve all successfully created messages between promoters and authorities immutably: requests, refusals, variations, and so on. Shared entities with mutable state will be summaries of these primitive messages. To that extent, the SM information model will be event-orientated.
+* SM will support occurence times that precede insertion (capture) times, allowing SM to "catch up" during DR without losing time information.
+
+### Reporting and Analysis
 
 TODO diagram of reporting setup Phil/Steven
 
 TODO description Phil/Steven
+
+In Street Works industry parlance, reporting includes any operational queries where the user needs to export results for wider distribution.
+
+Analysis includes aggregate queries, whether for wider distribution.
+
+Intially, SM will provide a SQL endpoint to a read replica for DfT analytical use. DfT statisticians will access this via VPN from their office network.
 
 ## Deployment View
 
@@ -192,7 +203,7 @@ TODO Steven
 
 ### Database user access
 
-Each component which accesses a database should do so with specific user credentials with permissions set following the [principle of least privilege](https://www.owasp.org/index.php/Least_privilege). Database changes/migrations should be performed using separate credentials as part of the deployment process, so not exposed in the running application. 
+Each component which accesses a database should do so with specific user credentials with permissions set following the [principle of least privilege](https://www.owasp.org/index.php/Least_privilege). Database changes/migrations should be performed using separate credentials as part of the deployment process, so not exposed in the running application.
 
 ### Common types of attacks
 
