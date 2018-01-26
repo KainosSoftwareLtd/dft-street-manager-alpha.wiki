@@ -66,6 +66,8 @@ As works are the primary item of interest, we will store event data for works se
 
 ## Architecture
 
+**Street Manager C4 reporting archive system containers**
+
 ![Street Manager C4 reporting archive system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-reporting-archive-system-containers.png)
 
 ### Reporting
