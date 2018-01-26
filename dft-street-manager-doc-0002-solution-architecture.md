@@ -111,6 +111,12 @@ Scenarios show how the components of the solution collaborate on key behaviours 
 **A planner enters forward planning details of a work**
 TODO Steven
 
+#### Street Manager system
+
+![Street Manager reporting and archive system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-reporting-archive-system-containers.png)
+
+[draw.io diagram](https://www.draw.io/?state=%7B%22ids%22:%5B%221deKbmAgCZP1_ApuqRlb5vVbmrT5G1bDu%22%5D,%22action%22:%22open%22,%22userId%22:%22117262583997069728649%22%7D)
+
 ## Information view
 
 ### Information principles
