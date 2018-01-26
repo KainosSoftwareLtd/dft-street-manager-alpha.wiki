@@ -54,14 +54,15 @@ This requires that all moving data tables include columns:
 
 ## Event data model
 
-Works are subject to updates and changes by various parties (Planners/HAs/contractors etc.) through their lifetime. It is important that these changes are recorded so that all parties know who changed what and when. To record these 
+Works are subject to updates and changes by various parties (Planners/HAs/contractors etc.) through their lifetime. It is important that these changes are recorded so that all parties know who changed what and when. This data will be used in history/audit trail, reporting and notifications.
 
+Every significant change to a work, major entity or auditable event should cause an immutable event row to be inserted. For example, creating a new work or modifying an existing work. These events should be inserted at the same time as the update in a single transaction. The event should record the event type, timestamp, id of the entity updated, reference, user name/id and any extra important relevant data. The schema of the event tables should be designed for ease of understanding and querying by external parties for reporting, with the full data included in JSON columns to allow more complex queries and avoid issues with modelled data schema changes.
 
-### Auditing
+As works are the primary item of interest, we will store event data for works separately from other events. This will allow us to include more work specific columns in the event schema with indexes to make it easier to query, such as geospacial data.
 
-TODO Basic details on auditing
-
-
+* **work_event** - all work changes and updates, flattened with full current works data stored in a JSON column and also important works columns as indexed columns (TBD)
+* **party_event** - all party changes and updates
+* **audit_event** - all other audit events, such as audited page views or changes
 
 ## Archiving
 
