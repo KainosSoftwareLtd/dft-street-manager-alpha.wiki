@@ -66,13 +66,23 @@ As works are the primary item of interest, we will store event data for works se
 
 ## Architecture
 
-TODO Diagram
-
-### Archiving
+![Street Manager C4 reporting archive system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-reporting-archive-system-containers.png)
 
 ### Reporting
 
+By replicating the main street manager system database into a separate database we can allow reporting users direct read only access to the event data (restricted to appropriate tables via permissions) via SQL.
+
+Using a separate database means that reporting load cannot affect the live system.
+
 ### Subscription
+
+To allow LHAs and Utilities to monitor specific works or locations, we will expose a simple [atom feed](https://en.wikipedia.org/wiki/Atom_(Web_standard)) API publicly, so they can poll for updates against specific criteria, such as works reference.
+
+Currently assuming this can be carried out against the Reporting database, but if this causes too much load we may need a separate subscriptions database.
+
+### Archiving
+
+To reduce the amount of data exposed in the system, event data should be archived to a separate database after a set period of time (set by DfT, e.g. 6 years). Modelled data should be deleted as event data should capture all relevant details. This should applied to both the main Street Manager database and reporting database. A file archiving process should also apply to file attachments.
 
 ## Database change management
 
@@ -102,3 +112,4 @@ This information will be supplied by third parties as dumps (e.g. csv, or SQL) a
 ## Outstanding questions
 
 * Should we put commercially sensitive works data in event data?
+* Do we need to create and maintain a semantic layer for reporting users or is the flattened event data enough?
