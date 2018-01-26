@@ -10,11 +10,12 @@ Due to the transactional nature of the data being captured and the need to audit
 
 All database schema should follow the same naming convention based on common PostGres standards. See [here](https://dba.stackexchange.com/questions/68264/official-postgresql-capitalization-conventions) for more detail and [here](https://www.postgresql.org/docs/current/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for official documentation on identifiers.
 
-Rough overview
+Overview:
 
 * Table and column names should lowercase and `_` word separation, e.g. `person`, `person_id`
 * Table names should be singular
 * Id columns should include table name (e.g. `work_id` **not** `id`), so when included as foreign keys or queries are unique and identifiable
+* In queries SQL key words should be capitalised for easy reading, e.g. `SELECT * from person`
 
 ## Modelled data model
 
