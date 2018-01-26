@@ -16,6 +16,7 @@ Overview:
 * Table names should be singular
 * Id columns should include table name (e.g. `work_id` **not** `id`), so when included as foreign keys or queries are unique and identifiable
 * In queries SQL key words should be capitalised for easy reading, e.g. `SELECT * from person`
+* Reference tables should follow a consistent pattern of columns, e.g. `party_type_id`, `name`, `enabled`
 
 ## Modelled data model
 
@@ -34,7 +35,6 @@ This is a high level proposed data model, subject to change as our knowledge imp
 * _Party_ - links person/organisation details to works/other entities using the [Universal Person and Organization Data Model](http://tdan.com/a-universal-person-and-organization-data-model/5014)
 * _User_ - user details linked to permissions, entities and audit events
 * _Configuration_ - slow moving configuration data (date ranges for fines/inspections etc.)
-* _NSWRA Event_ - data captured on works in the Street Manager system should generate a series of events when they are published (e.g. a permit being sent by a planner), similar to EToN messages. This will record a series of published events related to works which will be an immutable record and may be used for auditing/analytics
 
 Link to known work data fields [here](https://docs.google.com/spreadsheets/d/1v3RrhuzOLTSExg3YPpVy-EjGHWjy7jARjFloMIOsRms/edit#gid=0).
 
@@ -56,25 +56,36 @@ This requires that all moving data tables include columns:
 
 Works are subject to updates and changes by various parties (Planners/HAs/contractors etc.) through their lifetime. It is important that these changes are recorded so that all parties know who changed what and when. This data will be used in history/audit trail, reporting and notifications.
 
-Every significant change to a work, major entity or auditable event should cause an immutable event row to be inserted. For example, creating a new work or modifying an existing work. These events should be inserted at the same time as the update in a single transaction. The event should record the event type, timestamp, id of the entity updated, reference, user name/id and any extra important relevant data. The schema of the event tables should be designed for ease of understanding and querying by external parties for reporting, with the full data included in JSON columns to allow more complex queries and avoid issues with modelled data schema changes.
+Every significant change to a work, major entity or auditable event should cause an immutable event row to be inserted. For example, creating a new work or modifying an existing work. These events should be inserted at the same time as the update in a single transaction. The event should record the event type, timestamp, id of the entity updated, reference, user name/id and any extra important relevant data. The schema of the event tables should be designed for ease of understanding and querying by external parties for reporting, with the full data included in JSON columns ([jsonb](https://www.postgresql.org/docs/10/static/datatype-json.html) for indexing) to allow more complex queries and avoid issues with modelled data schema changes.
 
-As works are the primary item of interest, we will store event data for works separately from other events. This will allow us to include more work specific columns in the event schema with indexes to make it easier to query, such as geospacial data.
+As works are the primary item of interest, we will store event data for works separately from other events. This will allow us to include more work specific columns in the event schema with indexes to make it easier to query, such as geospacial data. Works marked as commercially sensitive or secure may be redacted so the full event data is not exposed. 
 
 * **work_event** - all work changes and updates, flattened with full current works data stored in a JSON column and also important works columns as indexed columns (TBD)
 * **party_event** - all party changes and updates
 * **audit_event** - all other audit events, such as audited page views or changes
 
-## Archiving
+## Architecture
 
-TODO data archiving approach
+TODO Diagram
 
-## Database change control
+### Archiving
 
-TODO 
+### Reporting
+
+### Subscription
+
+## Database change management
+
+To apply schema changes to databases during production and live support we will use a change management framework. This will allow databases to be maintained without destroying live data.
+
+Main options for change management frameworks are:
+
+* Java - [Flyway](https://flywaydb.org/) and [Liquibase](http://www.liquibase.org/)
+* Node - [Knex](http://knexjs.org/#Migrations)
 
 ## Permissions and restrictions
 
-TODO
+Database access will be controlled by creating a series of users specific to each application or external party, with permissions limited to the minimum necessary for them to function, following the [Principle of least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege). This includes change management, so only the CI performing the release has permissions to modify database schema.
 
 ## External data
 
@@ -86,6 +97,8 @@ The system will require access to external data such as:
 * Local Highway Authorities (LHAs) - Local authority records on noticing officers, road restrictions etc.
 * Legislative Reference data - a lot of reference data in the system is controlled by the NSWRA act 1991
 
-## Standards
+This information will be supplied by third parties as dumps (e.g. csv, or SQL) and will need to be included in our database for use in mapping and backend logic. Scripts and transformations will need to be created to manage the regular updates of this data.
 
-TODO - Database standards and approach will be based on implementation choice, we should declare we will follow best practises and conventions upfront, as well as standard approach for common structures like reference data tables.
+## Outstanding questions
+
+* Should we put commercially sensitive works data in event data?
