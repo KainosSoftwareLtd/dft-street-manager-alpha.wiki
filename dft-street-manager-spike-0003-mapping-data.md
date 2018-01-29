@@ -36,7 +36,7 @@ docker run --name map -d -p 8182:80 -v <<volume_path>>/map:/map mapserver
 
 The converted shape files should be placed in a directory under <<volume_oath>>/map
 
-An example map file used to to serve the boundaries can be seen here:
+An example map file used to to serve the boundaries can be seen ([here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties.map).
 
 ## Questions
 
