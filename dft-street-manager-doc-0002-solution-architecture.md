@@ -197,6 +197,22 @@ The definition of done is defined [here](dft-street-manager-doc-0000-def-of-done
 
 TODO overview of how we will monitor the components: Steven
 
+#### User analytics
+
+TODO - Steven
+
+#### Integrating with GOV.UK performance platform
+
+TODO - Steven
+
+#### System monitoring
+
+TODO - Alistair
+
+#### Application monitoring
+
+TODO - Alistair/Steven
+
 ## Security overview
 
 ### Data flow
