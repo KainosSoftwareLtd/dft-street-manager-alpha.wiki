@@ -38,19 +38,23 @@ The converted shape files should be placed in a directory under <<volume_path>>/
 
 An example map file used to to serve the boundaries can be seen [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties.map).
 
+When this is added as a layer to OpenLayersMap the result looks like the below:
+
+![boundary overlay](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/boundary-overlay.png)
+
+![Boundary zoomed](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/boundary-zoomed.png)
+
+## Integration with Postgis
+
+### Displaying map info from postgis
+
+### Writing map information to Postgis
+
 ## Questions
 
 * How do we serve works mapping information so that external tools can access it? 
 * Source of mapping information? (OS Mastermap etc.
 * WMTS provider (ourselves/provider)
 * Do we need to display local authority boundary information?
-
-Overlaying of boundary info examples:
-![boundary overlay](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/boundary-overlay.png)
-
-![Boundary zoomed](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/boundary-zoomed.png)
-
-
-
 * How do we serve large volumes of works data on maps without crowding?
 * How do we filter works data by date?
