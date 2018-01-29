@@ -10,10 +10,7 @@
 
 ### [Mapnik](http://mapnik.org/)
 
-## Questions
-
-* How do we serve works mapping information so that external tools can access it? 
-* Source of mapping information? (OS Mastermap etc.)
+## Source of Mapping Information
 
 The local authority boundaries are available from Ordnance Survey OpenData:
 https://www.ordnancesurvey.co.uk/opendatadownload/products.html#BDLINE
@@ -28,8 +25,23 @@ The following command with convert the shape file to the required projection:
 
 ogr2ogr -t_srs WGS84 <<path_to_file>>\district_borough_unitary_region_output.shp <<path_to_file>>\district_borough_unitary_region.shp
 
+**The displaying of local boundaries was discussed in the Show & Tell for Sprint 2 and decided that it was not required to be displayed on the map.**
 
+## Using Mapserver to display external data
 
+The following investigation was completed using mapserver as a docker container. (See. https://github.com/kartoza/docker-mapserver)
+
+The following docker command was used to run the server:
+docker run --name map -d -p 8182:80 -v <<volume_path>>/map:/map mapserver
+
+The converted shape files should be placed in a directory under <<volume_oath>>/map
+
+An example map file used to to serve the boundaries can be seen here:
+
+## Questions
+
+* How do we serve works mapping information so that external tools can access it? 
+* Source of mapping information? (OS Mastermap etc.
 * WMTS provider (ourselves/provider)
 * Do we need to display local authority boundary information?
 
