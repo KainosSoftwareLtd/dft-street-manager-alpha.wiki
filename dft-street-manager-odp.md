@@ -54,4 +54,4 @@ Formal documentation produced for project compliance and assessment.
 |[Definition of done](dft-street-manager-doc-0000-def-of-done)|DRAFT|
 |[Code review process](dft-street-manager-doc-0001-code-review-process)|TODO|
 |[Solution architecture](dft-street-manager-doc-0002-solution-architecture)|DRAFT|
-|[Test strategy](dft-street-manager-doc-0003-test-strategy)|DRAFT|
+|[Test strategy](dft-street-manager-doc-0004-test-strategy)|DRAFT|
