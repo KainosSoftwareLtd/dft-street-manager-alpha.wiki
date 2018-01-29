@@ -1,0 +1,59 @@
+MAP
+    CONFIG "MS_ERRORFILE" "/tmp/counties_map_error.txt"
+    DEBUG 5
+    NAME "COUNTIES_MAP"
+    SIZE 1600 1000
+    UNITS dd	
+    SHAPEPATH  "/map/"
+	
+	PROJECTION
+        'init=epsg:4326'
+    END #PROJECTION
+	
+	WEB
+		METADATA
+			"wms_title" "Counties Map"
+			"wms_onlineresource" "http://192.168.99.100:8182/cgi-bin/mapserv?map=counties.map&"
+			"wms_crs" "EPSG:4326"
+			"wms_enable_request" "*"
+		END
+	END
+	
+	EXTENT -8.650007 49.864636 1.768912 60.860766
+	
+    SYMBOLSET symbolset.txt
+	
+    IMAGECOLOR -1 -1 -1
+    IMAGEQUALITY 80
+    IMAGETYPE PNG
+	
+    LAYER
+      NAME "counties"
+      DATA 'counties/district_borough_unitary_region_osm.shp'
+      STATUS DEFAULT
+      TYPE POLYGON
+	  LABELITEM "NAME"
+      CLASS
+        STYLE
+           OUTLINECOLOR 45 188 54
+		   COLOR -1 -1 -1
+        END # STYLE
+		LABEL
+		  COLOR  255 0 0
+		  OUTLINECOLOR 255 255 255
+		  TYPE truetype
+		  SIZE 8
+		  POSITION AUTO
+		  PARTIALS FALSE
+		END
+      END # CLASS
+	  METADATA
+		"wms_title" "Boundaries"
+		"wms_crs" "EPSG:4326"
+	  END
+    END # LAYER
+
+
+END 
+
+
