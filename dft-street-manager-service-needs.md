@@ -6,7 +6,9 @@
 5. In the containerisation orchestration world, kubernetes is the clear industry favourite, and should therefore represent a worthy longterm investment 
 6. Solution design and build to strictly adhere to [12factor.net](https://12factor.net/) principles
 
+
 **Street Manager Service Needs**
+
 
 Based on today’s understanding of Street Manager’s service needs, the
 hosting solution:
