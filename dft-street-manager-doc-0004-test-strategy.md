@@ -197,6 +197,8 @@ The OWASP Top Ten is a useful awareness document which gives a broad overview of
 
 Using automated tools to receive continuous feedback on the security of our node applications is good practice which mitigates the risk of introducing security flaws early in delivery. Where possible, we should be scanning the different parts of our solution using a tool or service, such as [NSP](https://nodesecurity.io/), as part of the automated build process.
 
+TODO Steven - automated dep check
+
 ### Penetration Testing
 
 As with any other element of testing strategy - variety is good when it comes to security testing a running application.
