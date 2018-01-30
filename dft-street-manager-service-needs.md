@@ -1,3 +1,11 @@
+**Initial Kainos Solution Recommendations**
+1. Pure-IaaS approaches should be discounted due to build&management effort&complexity
+2. FaaS services should be discounted due to vendor lock-in
+3. PaaS or CaaS should represent appropriate levels of portability against ongoing maintenance/effort TCO
+4. End-to-end containerisation (atomic, immutable units of application deployment leveraged from developer laptop through to production) ensures maximum service portability, and should enable an increase in continuous deployment velocity
+5. In the containerisation orchestration world, kubernetes is the clear industry favourite, and should therefore represent a worthy longterm investment 
+6. Solution design and build to strictly adhere to [12factor.net](https://12factor.net/) principles
+
 **Street Manager Service Needs**
 
 Based on today’s understanding of Street Manager’s service needs, the
