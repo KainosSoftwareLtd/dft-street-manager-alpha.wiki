@@ -69,13 +69,16 @@ The above command creates a database called shape using the supplied postgis tem
 The shp2pgsql command is used to create the sql to insert a shape file into a new table called 'districts' using the given projection 4326. The output is then piped to a psql command to execute the updates. This can also be done with an intermediary sql file:
 
 `shp2pgsql -I -s 4326 /map/counties/dbur_84.shp districts > SHAPEFILE.sql'`
+
 `psql -h "$POSTGRES_PORT_5432_TCP_ADDR" -U postgres -p "$POSTGRES_PORT_5432_TCP_PORT" -d shape -f SHAPEFILE.sql`
 
 Mapserver can then be configured to read the shape file and render it as a map layer. The following lines in the map file indicate the data is being retrieved from postgis, configure the connection and set the data parameters:
 
 `CONNECTIONTYPE POSTGIS`
+
 `CONNECTION "host=192.168.99.100 dbname=shape user=postgres
             password=postgres port=5432"`
+
 `DATA "geom from districts"`
 
 An example of a map file connecting to postgis can be found here.
