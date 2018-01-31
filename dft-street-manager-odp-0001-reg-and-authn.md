@@ -87,15 +87,27 @@ We can use those people to bootstrap the registration of users within their orga
 
 ## Authentication service features
 
-The authentication service used by SM must support:
+Our mandatory requirements for the authentication service are all programmatic (API).
 
-1.  Support e-mail address as account ID. Support basic attributes per account: a unique for all time opaque ID, current state of the account.
-2.  Generate and validate single-use, time-limited credentials for initial account creation
+1.  Support e-mail address as account ID.
+2.  Support basic attributes per account: a unique for all time opaque ID, current state of the account.
+2.  Support generated account ID.
+3.  Support creation of accounts in advance of credentials.
+2.  Generate and validate single-use, time-limited credentials for initial account creation.
 3.  Check password policy and register a password. (Validate and register a smartphone with a suitable app as a second factor.)
 4.  Locking account after N failed authentication attempts.
 5.  Locking or deleting account on admin action.
 6.  Generate and validate single-use, time-limited credentials for initial account retrieval.
 7.  Create audit trail of all the above, such that it is possible to protect the audit trail from tampering.
+8.  Support 2FA.
+9.  Support configuring mandatory 2FA per account.
+
+The project could create its own presentation (pages, e-mails) for registration and authentication, or we could use an out-of-box implementation, subject to the following minimal conditions.
+
+1.  Must be able to style pages according to GDS.
+2.  Pages must function.
+3.  Invitation and account recovery mails must support split delivery of single-use credentials (so intercepting one e-mail does not allow account take-over).
+4.  Invitation and account recovery e-mails must be configurable _not_ to include links.
 
 ## Options for implementing Street Manager's own user authentication scheme
 

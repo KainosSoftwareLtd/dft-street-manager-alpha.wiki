@@ -4,14 +4,14 @@ This is a DfT project with the vision:
 
 #### To transform the planning, management and communication of street works	through open data and intelligent services to minimise disruption and improve journeys for the public.
 
-## Technical spikes
+## Spikes and ODPs
 
 This table lists the project technical discussions and decisions during Alpha:
 
 |Ref|Name|Status|Purpose|
 |-------------|------------|-------------|------------|
 |0000|[Technical Overview](dft-street-manager-spike-0000-technical-overview)|DONE|Technical overview for Alpha|
-|0001|[Registration and Authentication](dft-street-manager-spike-0001-authentication)|DRAFT|How we will verify the identity of our users and which user we are really talking to|
+|0001|[Registration and Authentication](dft-street-manager-odp-0001-reg-and-authn)|DRAFT|How we will verify the identity of our users and which user we are really talking to|
 |0002|[Reporting](dft-street-manager-spike-0002-reporting)|TODO|How we provide reporting access to the various users|
 |0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
 |0004|[Data model and standards](dft-street-manager-spike-0004-data-model)|TODO|High level data model and basic data standards and conventions|
@@ -28,7 +28,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0015|[Google App Engine](dft-street-manager-spike-0015-google-app-engine)|TODO|Google App Engine PoC|
 |0016|[Azure App Services](dft-street-manager-spike-0016-azure-app-services)|TODO|Azure App Services PoC|
 |0017|[Kubernetes on GKE](dft-street-manager-spike-0017-k8s-gke)|TODO|GKE (Kubernetes-As-A-Service on Google) PoC|
-|0018|[Authorisation](dft-street-manager-spike-0018-authorisation)|DRAFT|Access policies and their enforcement|
+|0018|[Authorisation](dft-street-manager-odp-0018-authorisation)|DRAFT|Access policies and their enforcement|
 |0019|[Transition suppport](dft-street-manager-spike-0019-transition)|DRAFT|Options for supporting transition to SM|
 |0020|[Mapping - WMS/WFS data](dft-street-manager-spike-0020-wms-wfs)|DRAFT|Investigation of serving work data as WMS/WFS|
 |0021|[Subscriptions](dft-street-manager-spike-0021-subscriptions)|DRAFT|Spike into how to provide subscriptions for notifications|
