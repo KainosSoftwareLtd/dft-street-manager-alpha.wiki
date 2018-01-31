@@ -81,7 +81,7 @@ Mapserver can then be configured to read the shape file and render it as a map l
 
 `DATA "geom from districts"`
 
-An example of a map file connecting to postgis can be found here.
+An example of a map file connecting to postgis can be found [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties.map).
 
 ### Writing map information to Postgis
 
