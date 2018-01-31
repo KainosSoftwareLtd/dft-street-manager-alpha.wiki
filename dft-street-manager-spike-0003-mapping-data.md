@@ -23,7 +23,7 @@ The ms4w windows utility can be used to convert maps to different projections. (
 
 The following command with convert the shape file to the required projection:
 
-ogr2ogr -t_srs WGS84 <<path_to_file>>\district_borough_unitary_region_output.shp <<path_to_file>>\district_borough_unitary_region.shp
+``ogr2ogr -t_srs WGS84 <<path_to_file>>\district_borough_unitary_region_output.shp <<path_to_file>>\district_borough_unitary_region.shp``
 
 **The displaying of local boundaries was discussed in the Show & Tell for Sprint 2 and decided that it was not required to be displayed on the map.**
 
@@ -32,7 +32,7 @@ ogr2ogr -t_srs WGS84 <<path_to_file>>\district_borough_unitary_region_output.shp
 The following investigation was completed using mapserver as a docker container. (See. https://github.com/kartoza/docker-mapserver)
 
 The following docker command was used to run the server:
-docker run --name map -d -p 8182:80 -v <<volume_path>>/map:/map mapserver
+``docker run --name map -d -p 8182:80 -v <<volume_path>>/map:/map mapserver``
 
 The converted shape files should be placed in a directory under <<volume_path>>/map
 
@@ -54,13 +54,17 @@ The following command is used to start the postgis instance:
 
 And the below command used to connect to the running instance:
 
-docker exec -i -t some-postgis /bin/bash
+``docker exec -i -t some-postgis /bin/bash``
 
 ### Displaying map info from postgis
 
 Geometry entries can be saved in postgis in order to be rendered by a mapping server. The below steps show how to insert a mapserver shape file so it can be read from postgis.
 
-createdb -h "$POSTGRES_PORT_5432_TCP_ADDR" -p "$POSTGRES_PORT_5432_TCP_PORT" -U postgres -T template_postgis shape
+``createdb -h "$POSTGRES_PORT_5432_TCP_ADDR" -p "$POSTGRES_PORT_5432_TCP_PORT" -U postgres -T template_postgis shape``
+
+The above command creates a database called shape using the supplied postgis template.
+
+`shp2pgsql -I -s 4326 <<shape_file>> districts | psql -h "$POSTGRES_PORT_5432_TCP_ADDR" -p "$POSTGRES_PORT_5432_TCP_PORT -U postgres -d postgres`
 
 ### Writing map information to Postgis
 
