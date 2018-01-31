@@ -41,7 +41,7 @@ See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6X
 
 ![System context](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-system-context.png)
 
-[draw.io diagram](https://drive.google.com/open?id=1X8JxE21VdPmF2-HhZ6ALaFzzsFMU4-Ez)
+[draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
 
 **Questions:**
 - Do we need AddressBase? ([Code-Point® Open](https://www.ordnancesurvey.co.uk/opendatadownload/products.html))
@@ -54,7 +54,7 @@ TODO DRAFT: Phil to review
 
 ![Street Manager system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-street-manager-system-containers.png)
 
-[draw.io diagram](https://drive.google.com/open?id=1HzfZriFniPqLRIaPYjRacn5Fst8ppHp5)
+[draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
 
 ##### Services and responsibilities
 
@@ -115,7 +115,7 @@ TODO Steven
 
 ![Street Manager reporting and archive system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-reporting-archive-system-containers.png)
 
-[draw.io diagram](https://www.draw.io/?state=%7B%22ids%22:%5B%221deKbmAgCZP1_ApuqRlb5vVbmrT5G1bDu%22%5D,%22action%22:%22open%22,%22userId%22:%22117262583997069728649%22%7D)
+[draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
 
 TODO DRAFT: Phil to review
 
