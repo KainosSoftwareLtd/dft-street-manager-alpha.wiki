@@ -217,15 +217,19 @@ TODO - Alistair/Steven
 
 ### Data flow
 
-TODO data flow diagram Steven/Ali
+TODO data flow diagram Steven/Ali/Phil
 
 ### Authentication and authorisation
 
-TODO diagram Steven
+TODO diagram Steven/Ali/Phil
+
+TODO Registration Phil
+
+TODO critical national infrastructure Phil 
 
 ### Connection between components
 
-TODO Steven
+TODO Steven/Phil
 
 ### Database user access
 
