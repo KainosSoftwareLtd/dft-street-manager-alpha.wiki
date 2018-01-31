@@ -46,7 +46,21 @@ When this is added as a layer to OpenLayersMap the result looks like the below:
 
 ## Integration with Postgis
 
+The following integration was completed using Postgres with Postgis extensions as a docker container. (See: https://hub.docker.com/r/mdillon/postgis/)
+
+The following command is used to start the postgis instance:
+
+``docker run --name some-postgis -e POSTGRES_PASSWORD=postgres -e ALLOW_IP_RANGE=0.0.0.0/0 -p 5432:5432 -v <<volume_path>>/map:/map -d mdillon/postgis``
+
+And the below command used to connect to the running instance:
+
+docker exec -i -t some-postgis /bin/bash
+
 ### Displaying map info from postgis
+
+Geometry entries can be saved in postgis in order to be rendered by a mapping server. The below steps show how to insert a mapserver shape file so it can be read from postgis.
+
+createdb -h "$POSTGRES_PORT_5432_TCP_ADDR" -p "$POSTGRES_PORT_5432_TCP_PORT" -U postgres -T template_postgis shape
 
 ### Writing map information to Postgis
 
