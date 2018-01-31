@@ -81,9 +81,47 @@ Mapserver can then be configured to read the shape file and render it as a map l
 
 `DATA "geom from districts"`
 
-An example of a map file connecting to postgis can be found [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties.map).
+An example of a map file connecting to postgis can be found [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis.map).
 
 ### Writing map information to Postgis
+
+Areas drawn on a map can be written back to postgis to be saved and rendered back through mapserver.
+
+The below sql command will create a table in the postgis database called drawn_polygon:
+
+`CREATE TABLE drawn_polygon (
+  p_id INTEGER PRIMARY KEY
+);`
+
+Postgis contains a command for adding a geometry column to the table:
+
+`SELECT AddGeometryColumn('drawn_polygon','the_geom','3857','POLYGON',2);`
+
+This command adds a new column to the drawn_polygon table indicating the type of shape (POLYGON) and the projection of the shape (3857).
+
+To insert a row into this table the following command:
+
+`INSERT INTO drawn_polygon(p_id, the_geom)
+VALUES(1, ST_GeomFromText(?, 3857));`
+
+This command will use convert a textual representation of a polygon into a postgis geometry column. The value of the text can be returned from open layers with the following commands:
+
+`var writer = new ol.format.WKT()`
+
+`var geomWKT = writer.writeGeometry(event.feature.getGeometry())`
+
+This will generate text in the format: POLYGON((19004.239492803947 6776142.885363474,19057.984278316962 6775892.076364413,19097.397121026508 6775902.825321515,19036.486364111755 6776154.828649143,19004.239492803947 6776142.885363474))
+
+This can be used as the parameter in the ST_GeomFromText command.
+
+To render this back on a map, another layer should be added in the map file:
+
+`CONNECTIONTYPE POSTGIS`
+`CONNECTION "host=192.168.99.100 dbname=shape user=postgres
+            password=postgres port=5432"`
+`DATA "the_geom from drawn_polygon"`
+
+The attached map file also contains this example [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis.map).
 
 ## Questions
 
