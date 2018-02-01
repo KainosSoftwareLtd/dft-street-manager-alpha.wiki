@@ -1,19 +1,30 @@
-**Initial Kainos Solution Recommendations**
-1. Pure-IaaS approaches should be discounted due to build&management effort&complexity
-2. FaaS services should be discounted due to vendor lock-in
-3. PaaS or CaaS should represent appropriate levels of portability against ongoing maintenance/effort TCO
+# DFT Street Manager Service Needs
+This document is intended to document the needs of the Street Manager service.  These needs will develop over the Alpha and early-beta period - this document will be updated as the evolution occurs, until settling on the final, definitive version.
+
+The initial steer received from DfT Technical Architects was:
+* The internal DfT Digitial Services function is still maturing, and at this point in time no strategic cloud provider had been selected
+* Recent internal DfT digital projects have begun leveraging Google Cloud, there are also some AWS projects already in progress/production, and there is a drive to migrate physical datacentres into Azure
+* Application portability is considered a key concern for all future digital services
+* DfT prefer SaaS over PaaS, and PaaS over IaaS – however portability should be prioritised above this preference
+* Street Manager is not considered as a DfT internal Digital Service, therefore the Kainos project team should investigate the options available, and propose the solution we think is best fit for the needs of the Street Manager service
+
+
+## Base Kainos Recommendations
+1. Pure Infrastructure-aaS approaches should be discounted due to build & management effort, complexity and cost
+2. Function-aaS (and to a certain extent, Platform-aaS) services represent the ultimate vendor lock-in, and should therefore be discounted 
+3. Containerisation-aaS represent levels of portability against ongoing maintenance/effort TCO
 4. End-to-end containerisation (atomic, immutable units of application deployment leveraged from developer laptop through to production) ensures maximum service portability, and should enable an increase in continuous deployment velocity
 5. In the containerisation orchestration world, kubernetes is the clear industry favourite, and should therefore represent a worthy longterm investment 
 6. Solution design and build to strictly adhere to [12factor.net](https://12factor.net/) principles
 
 
-**Street Manager Service Needs**
+## Street Manager Service Needs
 
 
 Based on today’s understanding of Street Manager’s service needs, the
 hosting solution:
 
-**General**
+### General
 
 1a.   Must provide service and data residency within the UK region
 
@@ -37,7 +48,7 @@ hosting solution:
 
 1g.   Must provide Enterprise-grade support for all provider services
 
-**Development workflow**
+### Development workflow
 
 2a.   Must support the ability to deploy and manage multiple
     segregated-but-identical service environments
@@ -53,7 +64,7 @@ hosting solution:
 2e.   Should provide the ability to package bespoke applications, and
     third-party components, into container images for runtime
 
-**Ops Management**
+### Ops Management
 
 3a.   Must provide the facility to fully provision and manage entire-stack
     infrastructure via infrastructure as code
@@ -77,7 +88,7 @@ hosting solution:
     to centralised secure storage location for indexing, storage,
     analysis and visualisation
 
-**Security**
+### Security
 
 4a.   Must provide a means to control inbound and outbound connectivity
     via IP:protocol whitelisting
@@ -96,7 +107,7 @@ hosting solution:
 
 4f.   Should provide security inspection services to alert to potentially insecure configurations
 
-**Connectivity**
+### Connectivity
 
 5a.   Must provide a means to publish web applications, and APIs, to the
     public internet via TLS
@@ -107,12 +118,12 @@ hosting solution:
 
 5c.   Should support private connectivity uplinks such as the PSN, or similar private leased line technology
 
-**Availability & Capacity**
+### Availability & Capacity
 
 6a.   Must provide single-region, multi-zone service resiliency
 
 6b.   Must support inbuilt application auto-recovery and auto-scaling functionality for all app components and dependencies
 
-**Matrix**
+## Matrix
 
 The matrix of needs against provider services is available on the 'Service Needs' tab within [this Google Sheets document.](https://docs.google.com/spreadsheets/d/1KtiZccLLgMs9Bb1ozlITqvZGm9QdT-6KFpa6C1D6pTE/edit?usp=sharing)
