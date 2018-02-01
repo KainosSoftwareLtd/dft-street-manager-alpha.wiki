@@ -95,9 +95,11 @@ Requires common elements: database change management, API documentation.
 
 **Questions:**
 * Mapping Server questions:
-    * Do we need one?
-    * Do we need to expose WMS layers publicly?
+    * Do we need one? 
+    * Do we need to expose WMS layers publicly? 
+_**Phil** - "Public net - yes. Call to WMS/WFS could be from client-side tool. Unlike for RESTful APIs, which will always be server with a cert (and TBD white-listed IP address). We need a scenario about securing calls to WMS/WFS."_
     * How do we authenticate requests?
+_**SA** - "GeoServer/MapServer supports using [authentication](http://docs.geoserver.org/stable/en/user/security/auth/providers.html) and if necessary we can put a whitelisting load balancer infront of it"_
     * GeoServer vs MapServer
 * Do we need to expose the Work API?
 * Should we design for handling EToN messages now?
