@@ -6,7 +6,8 @@
 - [Introduction](#introduction)
 - [Functional view](#functional-view)
 - [Information view](#information-view)
-- [Deployment View](#deployment-view)
+- [Deployment view](#deployment-view)
+- [Operations view](#operations-view)
 - [Development principles](#development-principles)
 - [Security overview](#security-overview)
 - [Testing strategy](#testing-strategy)
@@ -95,18 +96,18 @@ Requires common elements: database change management, API documentation.
 
 **Questions:**
 * Mapping Server questions:
-    * Do we need one? 
-_**SA** - "Assuming yes"_ 
-    * Do we need to expose WMS layers publicly? 
+    * Do we need one?
+_**SA** - "Assuming yes"_
+    * Do we need to expose WMS layers publicly?
 _**Phil** - "Public net - yes. Call to WMS/WFS could be from client-side tool. Unlike for RESTful APIs, which will always be server with a cert (and TBD white-listed IP address). We need a scenario about securing calls to WMS/WFS."_
     * How do we authenticate requests?
 _**SA** - "GeoServer/MapServer supports using [authentication](http://docs.geoserver.org/stable/en/user/security/auth/providers.html) and if necessary we can put a whitelisting load balancer infront of it"_
     * GeoServer vs MapServer
-_**SA** - "Assuming GeoServer"_ 
+_**SA** - "Assuming GeoServer"_
 * Do we need to expose the Work API?
-_**SA** - "Assuming all UI components need API"_ 
-* Should we design for handling EToN messages now? 
-_**SA** - "Assuming no"_ 
+_**SA** - "Assuming all UI components need API"_
+* Should we design for handling EToN messages now?
+_**SA** - "Assuming no"_
 * Do we need a Task queue or can we just use DB with worker approach?
 _**SA** - "Assuming simple solution for Solution Architecture, queue for estimation"_
 
@@ -116,7 +117,11 @@ TODO DRAFT: Phil to review
 
 Scenarios show how the components of the solution collaborate on key behaviours of the solution.
 
-**A planner enters forward planning details of a work**
+**A planner enters forward planning details of a work via works planning tool**
+TODO Steven
+
+
+**A planner enters forward planning details of a work in the UI**
 TODO Steven
 
 #### Reporting and archive system
@@ -187,6 +192,36 @@ TODO description of gates Ali
 
 TODO diagram Ali
 
+## Operations view
+
+### Web analytics
+
+SM will integrate with a web analytics service, and will not deploy a self-hosted solution. On grounds of cost-effectiveness, the most likely candidate is Google Analytics Pro. In that case, SM would be what is termed a _property_. It may sit within a DfT account, or another government account.
+
+The selected tool will conform to the W3C CEDDL standard and we will integrate with our web tier on that basis. This will mitigate lock-in and will keep open options for future tag management by DfT staff who do not have development skills.
+
+TODO - Steven review
+
+### Integrating with GOV.UK performance platform
+
+TODO - Steven
+
+### Monitoring and Logging
+
+TODO overview of how we will monitor the components: Steven
+
+#### System monitoring
+
+TODO - Alistair
+
+#### Application logging
+
+TODO - Alistair/Steven
+
+#### Application monitoring
+
+TODO - Alistair/Steven
+
 ## Development principles
 
 ### Development architecture overview
@@ -213,26 +248,6 @@ TODO Steven
 
 The definition of done is defined [here](dft-street-manager-doc-0000-def-of-done).
 
-### Monitoring
-
-TODO overview of how we will monitor the components: Steven
-
-#### User analytics
-
-TODO - Steven
-
-#### Integrating with GOV.UK performance platform
-
-TODO - Steven
-
-#### System monitoring
-
-TODO - Alistair
-
-#### Application monitoring
-
-TODO - Alistair/Steven
-
 ## Security overview
 
 ### Data flow
@@ -245,7 +260,7 @@ TODO diagram Steven/Ali/Phil
 
 TODO Registration Phil
 
-TODO critical national infrastructure Phil 
+TODO critical national infrastructure Phil
 
 ### Connection between components
 
