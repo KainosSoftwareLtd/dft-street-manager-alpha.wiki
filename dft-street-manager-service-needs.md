@@ -124,7 +124,7 @@ hosting solution:
 
 6b.   Must support inbuilt application auto-recovery and auto-scaling functionality for all app components and dependencies
 
-## Matrix
+## Needs vs Provider Comparison Matrix
 
 The matrix of needs against provider services is available on the `Service Needs` tab within [this Google Sheets document.](https://docs.google.com/spreadsheets/d/1KtiZccLLgMs9Bb1ozlITqvZGm9QdT-6KFpa6C1D6pTE/edit?usp=sharing)
 
