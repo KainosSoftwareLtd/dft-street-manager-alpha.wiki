@@ -44,6 +44,7 @@ See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6X
 [draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
 
 *NOTES:*
+* Assuming [GOV.UK Notify](https://www.notifications.service.gov.uk/) for email/sms/post notifications.
 * NSG data will be loaded from regular data dumps from GeoPlace which will be imported into the application database. The data will be used in mapping and business logic, initially directly as data but may be separated into another service later if necessary.
 
 TODO DRAFT: Phil to review
