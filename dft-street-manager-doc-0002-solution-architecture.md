@@ -102,8 +102,10 @@ _**Phil** - "Public net - yes. Call to WMS/WFS could be from client-side tool. U
 _**SA** - "GeoServer/MapServer supports using [authentication](http://docs.geoserver.org/stable/en/user/security/auth/providers.html) and if necessary we can put a whitelisting load balancer infront of it"_
     * GeoServer vs MapServer
 * Do we need to expose the Work API?
-* Should we design for handling EToN messages now?
+* Should we design for handling EToN messages now? 
+_**SA** - "Assuming no"_
 * Do we need a Task queue or can we just use DB with worker approach?
+_**SA** - "Assuming simple solution for Solution Architecture, queue for estimation"_
 
 TODO DRAFT: Phil to review
 
