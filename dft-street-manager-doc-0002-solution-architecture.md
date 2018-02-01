@@ -195,7 +195,15 @@ TODO diagram Steven
 
 ### Technology Stack
 
-TODO list Steven
+* Node (v8.x.x, latest LTS) - JavaScript language for server side web and api logic
+* Express - Node web framework
+* OpenLayers - JavaScript mapping framework
+* PostGres with PostGIS extensions - Relational database with GIS functions
+
+Useful links:
+* [Node with TypeScript](https://blog.risingstack.com/building-a-node-js-app-with-typescript-tutorial/)
+* [APVS ODP - GOV.UK node project](https://github.com/ministryofjustice/apvs/wiki) and [source](https://github.com/ministryofjustice/apvs-external-web)
+* [LoopBack - Node API framework](http://loopback.io/getting-started/)
 
 #### API design and documentation
 
