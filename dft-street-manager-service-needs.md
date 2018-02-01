@@ -150,5 +150,6 @@ The application will rely on multiple auxiliary components and services.  This s
 14. Secure secrets and parameter/config storage
 15. Key management services
 16. Certificate management services
+17. Managed internal & external DNS services
 
 A cloud provider should be selected which supports as many of the above services, off the shelf, as possible.
