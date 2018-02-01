@@ -128,7 +128,9 @@ hosting solution:
 
 The matrix of needs against provider services is available on the `Service Needs` tab within [this Google Sheets document.](https://docs.google.com/spreadsheets/d/1KtiZccLLgMs9Bb1ozlITqvZGm9QdT-6KFpa6C1D6pTE/edit?usp=sharing)
 
+
 ## Required Service Components
+
 
 The application will rely on multiple auxiliary components and services.  This section lists components which should be considered as a) definitely required, b) likely to be required in future.  As DfT has expressed a preference for SaaS > PaaS > IaaS, these components should be deployed using off-the-shelf services where feasible - paying careful attention to minimise non-open ports/protocols in order to minimise potential vendor lock-in.  Refer to the `Managed Services` tab of the [Google Sheets document.](https://docs.google.com/spreadsheets/d/1KtiZccLLgMs9Bb1ozlITqvZGm9QdT-6KFpa6C1D6pTE/edit?usp=sharing)
 
