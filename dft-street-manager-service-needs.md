@@ -151,5 +151,7 @@ The application will rely on multiple auxiliary components and services.  This s
 15. Key management services
 16. Certificate management services
 17. Managed internal & external DNS services
+18. Batch processing
+19. Managed Elasticsearch
 
 A cloud provider should be selected which supports as many of the above services, off the shelf, as possible.
