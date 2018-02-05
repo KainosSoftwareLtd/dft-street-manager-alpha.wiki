@@ -25,7 +25,7 @@ Useful links:
     * [OS Mastermaps](https://www.ordnancesurvey.co.uk/business-and-government/products/os-mastermap-highways-network.html) - mapping data source
     * [Public sector sharing agreement](https://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/licences.html#moduleAccordion117220145339-2)
     * [OS maps WMS/WFS sharing restrictions](https://www.ordnancesurvey.co.uk/business-and-government/public-sector/mapping-agreements/wms-and-wfs-guidance.html)
-    * [AddressBase - postcode geo data with BS7666 structured addresses](https://www.ordnancesurvey.co.uk/docs/user-guides/addressbase-products-getting-started-guide.pdf)
+    * [AddressBase - postcode geo data with BS7666 structured addresses](https://www.ordnancesurvey.co.uk/docs/user-guides/addressbase-products-getting-started-guide.pdf) - See [here](https://drive.google.com/file/d/1rk6vwzJOVIG3uqG7KlEpgBeUWIrIz3ov/view?usp=sharing) for approach on addresses
 * UX Prototypes
     * [Land Registry](https://github.com/LandRegistry/llc-prototype) - has mapping and internal function examples 
     * [APVS](https://github.com/ministryofjustice/apvs-alpha-ux) - has internal functions and complex user flows
