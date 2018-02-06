@@ -102,3 +102,5 @@ Getting KOPS up and running from the limited documentation scattered on the inte
 There are some features in KOPS which have only been implemented very recently.  Security features such as RBAC which is now default in version 1.8.0 of KOPS.  Whilst some issues like admins gaining access to all resources has been addressed in the latest update of KOPS.  An example of the previous security breach can be found [here](https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform).  Though this info is provided for AWS the same was true for Google.
 
 Please also see https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-spike-0017-k8s-gke.
+
+There is no possibility to use PostgreSQL database in private network, but you can authorise external network access.
