@@ -128,7 +128,7 @@ TODO Steven
 
 Street Manager provides two ways of accessing mapping data. Users may use either of the Street Manager websites. Or users may use their local mapping tools, accessing Street Manager via the standard WFS and WMS protocols. Street Manager uses separate resources to address these needs.
 
-[Street Manager GIS containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-gis-containers.png)
+![Street Manager GIS containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-gis-containers.png)
 
 [draw.io diagram](https://drive.google.com/file/d/12YJI8wefQXARj0Giu275gOM4WcN02LHg/view?usp=sharing)
 
