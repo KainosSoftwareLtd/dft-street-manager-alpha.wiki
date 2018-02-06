@@ -456,8 +456,6 @@ TODO list specific countermeasures: Steven
 9. *A9:2017-Using Components with Known Vulnerabilities* - 
 10. *A10:2017-Insufficient Logging & Monitoring* -  See [Monitoring and Logging details](#monitoring-and-logging).
 
-See [Monitoring and Logging details](#monitoring-and-logging).
-
 ## Testing strategy
 
 The test strategy is documented [here](dft-street-manager-doc-0004-test-strategy).
