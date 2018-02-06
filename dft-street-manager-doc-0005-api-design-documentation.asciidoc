@@ -1,4 +1,6 @@
-#### API design and documentation
+# API design and documentation
+
+###### Author(s) - Steven Alexander
 
 ### General guidelines for RESTful URLs
 * A URL identifies a resource. (A resource is a representation of some part of a business or problem domain)
