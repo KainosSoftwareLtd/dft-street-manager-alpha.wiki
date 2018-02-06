@@ -45,3 +45,5 @@ In Two-Tier application approach you have publicly available part, and private p
 I'm under impression, that this solution might be good if you're a small agile startup, and don't need/want to care about having flexibility around security and deployment approaches - for instance, if you're fine deploying all your apps/services as public facing, then GAE might be an ideal fit.  
 
 We had issues running [a sample API service](https://github.com/michalschott/go-restful-api-example). These issues proved to be extremely difficult to troubleshoot - we eventually ran out of time on this spike, so were forced to abandon troubleshooting and move onto another spike.
+
+There is no possibility to use PostgreSQL database in private network, but you can authorise external network access.
