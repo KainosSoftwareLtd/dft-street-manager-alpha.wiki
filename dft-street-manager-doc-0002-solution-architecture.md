@@ -72,10 +72,6 @@ Separate front end for serving undertaker HTML requests so that it can handle lo
 
 Requires common elements: GDS styles, mapping Javascript, security filters.
 
-**Mapping Server**
-
-TODO
-
 **Work API**
 
 API for handling all updates to works data, persisting into database. Works data will use an event data model approach, so all updates to the works will be recorded as events.
@@ -123,6 +119,26 @@ TODO Steven
 
 **A planner enters forward planning details of a work in the UI**
 TODO Steven
+
+#### External mapping system
+
+Street Manager provides two ways of accessing mapping data. Users may use either of the Street Manager websites. Or users may use their local mapping tools, accessing Street Manager via the standard WFS and WMS protocols. Street Manager uses separate resources to address these needs.
+
+![Street Manager GIS containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-gis-containers.png)
+
+[draw.io diagram](https://drive.google.com/file/d/12YJI8wefQXARj0Giu275gOM4WcN02LHg/view?usp=sharing)
+
+The left hand side of the figure shows the stack for users' own mapping tools. Note that the mapping tool's WFS and WMS requests include a valid basic authorisation header. *TBD*: management of basic auth credentials.
+
+* The Mapping Gateway intercepts WFS / WMS calls from the user mapping tool. It provides TLS termination and simple IP load balancing. *TBD*: it may also check authorisation headers. *TBD*: the gateway will either be implemented by nginx deployed as part of the application, or by a cloud service.
+* GeoServer is a standard component that is configured for particular data sources. It is a Java application. It will be containerised. *TBD*: GeoServer may additionally check for a valid basic auth header. *TBD*: monitoring; at very least, we have JMX support.
+* We use a read only replica to keep the GeoServer workload away from our master DB. For the same reason, replication will be asynchronous.
+
+The right hand side of the figure shows the stack for the SM web interface. Note that the browser already has a valid login session and has already loaded a Street Manager mapping page.
+
+* The browser triggers JavaScript according to user actions, such as panning the map and selecting / deselecting layers. The bespoke JavaScript makes calls to the RESTful Works API, including the session token in the header.
+* These calls are intercepted by the Gateway, which terminates TLS, validates the session token (redirecting if invalid) and passes the call through to Works API
+* Works API returns resources that include GeoJSON to represent works geometry.
 
 #### Reporting and archive system
 
