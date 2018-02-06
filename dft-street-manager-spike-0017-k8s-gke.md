@@ -78,3 +78,5 @@ A: Placeholder.
   * maintenance policy - rarely
   * most of the initial node pool configuration - you can assign extra node pools
 * NAT and routing must be manually created and maintaned
+
+There is no possibility to use PostgreSQL database in private network, but you can authorise external network access.
