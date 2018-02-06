@@ -1,6 +1,6 @@
 # Security overview
 
-
+###### Author(s) - Alistair Cowan, Phil Allen, Steven Alexander
 
 ### Data flow
 
@@ -37,4 +37,4 @@ TODO list specific countermeasures: Steven
 7. *A7:2017-Cross-Site Scripting (XSS)* - 
 8. *A8:2017-Insecure Deserialization* - 
 9. *A9:2017-Using Components with Known Vulnerabilities* - 
-10. *A10:2017-Insufficient Logging & Monitoring* -  See [Monitoring and Logging details](#monitoring-and-logging).
+10. *A10:2017-Insufficient Logging & Monitoring* -  See [Monitoring and Logging details](dft-street-manager-doc-0002-solution-architecture#monitoring-and-logging).
