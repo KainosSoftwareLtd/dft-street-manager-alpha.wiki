@@ -154,6 +154,12 @@ All web and api components should support a `/healthcheck` and `/status` endpoin
 
 See [here](https://stevenwilliamalexander.wordpress.com/2017/09/19/service-healthcheck-pattern/) for details.
 
+### Documentation
+
+As external users will be integrating their systems with our APIs we need to document all publicly exposed endpoints in a form which can be understood by other developers. 
+
+[Swagger](https://swagger.io/) will be used to generate documentation for the API using comments and class definitions in the API code. The Swagger documentation will either be published as static html or hosted directly on the APIs.
+
 ### Useful links
 
 * [Gov.UK - Using and creating Application Programming Interfaces](https://www.gov.uk/service-manual/making-software/apis.html)
