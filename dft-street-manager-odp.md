@@ -56,3 +56,5 @@ Formal documentation produced for project compliance and assessment.
 |[Code review process](dft-street-manager-doc-0001-code-review-process)|TODO|
 |[Solution architecture](dft-street-manager-doc-0002-solution-architecture)|DRAFT|
 |[Test strategy](dft-street-manager-doc-0004-test-strategy)|DRAFT|
+|[API design and documentation](dft-street-manager-doc-0005-api-design-documentation)|DRAFT|
+|[Security overview](dft-street-manager-doc-0006-security-overview)|DRAFT|
