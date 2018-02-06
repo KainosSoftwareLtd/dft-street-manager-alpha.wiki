@@ -109,16 +109,11 @@ _**SA** - "Assuming simple solution for Solution Architecture, queue for estimat
 
 TODO DRAFT: Phil to review
 
-### Scenarios
+##### Scenarios
 
 Scenarios show how the components of the solution collaborate on key behaviours of the solution.
 
-**A planner enters forward planning details of a work via works planning tool**
-TODO Steven
-
-
-**A planner enters forward planning details of a work in the UI**
-TODO Steven
+See [service design board](https://realtimeboard.com/app/board/o9J_k0YJdm4=/) for details on user scenarios and journeys.
 
 #### External mapping system
 
