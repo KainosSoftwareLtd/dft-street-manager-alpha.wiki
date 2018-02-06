@@ -46,72 +46,72 @@ See [draw.io](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6X
 
 *NOTES:*
 * Assuming [GOV.UK Notify](https://www.notifications.service.gov.uk/) for email/sms/post notifications.
-* NSG data will be loaded from regular data dumps from GeoPlace which will be imported into the application database. The data will be used in mapping and business logic, initially directly as data but may be separated into another service later if necessary.
+* NSG data will be loaded from regular data dumps from GeoPlace which will be imported into the application database. The data will be used in mapping and business logic, initially directly as data but may be separated into its own service later if necessary.
 
 TODO DRAFT: Phil to review
 
 ### System Containers
 
-#### Street Manager system
-
 ![Street Manager system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-street-manager-system-containers.png)
 
 [draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
 
-##### Services and responsibilities
 
-**Undertaker web**
-
-Separate front end for serving undertaker HTML requests so that it can handle load and scale independently.
-
-Requires common elements: GDS styles, mapping Javascript, security filters.
-
-**Local Highways Authority web**
+#### Undertaker web
 
 Separate front end for serving undertaker HTML requests so that it can handle load and scale independently.
 
 Requires common elements: GDS styles, mapping Javascript, security filters.
 
-**Mapping Server**
+#### Local Highways Authority web
 
-TODO
+Separate front end for serving undertaker HTML requests so that it can handle load and scale independently.
 
-**Work API**
+Requires common elements: GDS styles, mapping Javascript, security filters.
+
+#### Work API
 
 API for handling all updates to works data, persisting into database. Works data will use an event data model approach, so all updates to the works will be recorded as events.
 
 Requires common elements: database change management, security filters, API documentation.
 
-**Party API**
+#### Party API
 
 API for handling all updates to Person and Organisation data, persisting into database. Data will be modelled based on the [Universal Person and Organization Data Model](http://tdan.com/a-universal-person-and-organization-data-model/5014) approach. Separate to scale and manage independently as other systems may require party details, such as authentication and registration.
 
 Requires common elements: database change management, security filters, API documentation.
 
-**Task API**
+#### Task API
 
 API for adding/checking tasks. Tasks are regularly scheduled, fragile external calls to integration points or long running jobs required by the system. They should record their status (created, in progress, completed, failed) and capable of re-running in case of failure. Only internal components should call the Task API.
 
 Requires common elements: database change management, API documentation.
 
 **Questions:**
-* Mapping Server questions:
-    * Do we need one?
-_**SA** - "Assuming yes"_
-    * Do we need to expose WMS layers publicly?
-_**Phil** - "Public net - yes. Call to WMS/WFS could be from client-side tool. Unlike for RESTful APIs, which will always be server with a cert (and TBD white-listed IP address). We need a scenario about securing calls to WMS/WFS."_
-    * How do we authenticate requests?
-_**SA** - "GeoServer/MapServer supports using [authentication](http://docs.geoserver.org/stable/en/user/security/auth/providers.html) and if necessary we can put a whitelisting load balancer infront of it"_
-    * GeoServer vs MapServer
-_**SA** - "Assuming GeoServer"_
-* Do we need to expose the Work API?
-_**SA** - "Assuming all UI components need API"_
+* How do we authenticate WFS and WMS requests?
+_**SA** - "GeoServer/MapServer supports using [authentication](http://docs.geoserver.org/stable/en/user/security/auth/providers.html). Or if necessary we can have a reverse proxy or gateway check credentials as well as IP load balance._
 * Should we design for handling EToN messages now?
 _**SA** - "Assuming no"_
 * Do we need a Task queue or can we just use DB with worker approach?
 _**SA** - "Assuming simple solution for Solution Architecture, queue for estimation"_
 
-TODO DRAFT: Phil to review
+#### Mapping Containers
+
+Street Manager provides two ways of accessing mapping data. Users may use either of the Street Manager websites. Or users may use their local mapping tools, accessing Street Manager via the standard WFS and WMS protocols. Street Manager uses separate resources to address these needs.
+
+[Street Manager GIS containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-gis-containers.png)
+
+The left hand side of the figure shows the stack for users' own mapping tools. Note that the mapping tool's WFS and WMS requests include a valid basic authorisation header. *TBD*: management of basic auth credentials.
+
+* The Mapping Gateway intercepts WFS / WMS calls from the user mapping tool. It provides TLS termination and simple IP load balancing. *TBD*: it may also check authorisation headers. *TBD*: the gateway will either be implemented by nginx deployed as part of the application, or by a cloud service.
+* GeoServer is a standard component that is configured for particular data sources. It is a Java application. It will be containerised. *TBD*: GeoServer may additionally check for a valid basic auth header. *TBD*: monitoring; at very least, we have JMX support.
+* We use a read only replica to keep the GeoServer workload away from our master DB. For the same reason, replication will be asynchronous.
+
+The right hand side of the figure shows the stack for the SM web interface. Note that the browser already has a valid login session and has already loaded a Street Manager mapping page.
+
+* The browser triggers JavaScript according to user actions, such as panning the map and selecting / deselecting layers. The bespoke JavaScript makes calls to the RESTful Works API, including the session token in the header.
+* These calls are intercepted by the Gateway, which terminates TLS, validates the session token (redirecting if invalid) and passes the call through to Works API
+* Works API returns resources that include GeoJSON to represent works geometry.
 
 ### Scenarios
 
@@ -119,7 +119,6 @@ Scenarios show how the components of the solution collaborate on key behaviours 
 
 **A planner enters forward planning details of a work via works planning tool**
 TODO Steven
-
 
 **A planner enters forward planning details of a work in the UI**
 TODO Steven
