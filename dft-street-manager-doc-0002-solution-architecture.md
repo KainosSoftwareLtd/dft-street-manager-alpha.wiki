@@ -72,10 +72,6 @@ Separate front end for serving undertaker HTML requests so that it can handle lo
 
 Requires common elements: GDS styles, mapping Javascript, security filters.
 
-**Mapping Server**
-
-TODO
-
 **Work API**
 
 API for handling all updates to works data, persisting into database. Works data will use an event data model approach, so all updates to the works will be recorded as events.
