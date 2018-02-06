@@ -235,7 +235,7 @@ TODO diagram Steven
 * OpenLayers - JavaScript mapping framework
 * PostGres with PostGIS extensions - Relational database with GIS functions
 
-_ Rationale:_
+_Rationale:_
 * The application will require significant client side JavaScript so using NodeJS for web/api logic means a single consistent language for the application with good support for including GDS styles in the application
 * Express is the most common and flexible web framework for Node
 * OpenLayers is a mature JavaScript mapping library and existing GOV.UK solutions have passed Alpha assessment using it (Land Registry LLC)
