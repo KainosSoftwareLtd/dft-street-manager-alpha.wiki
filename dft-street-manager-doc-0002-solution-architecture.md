@@ -260,6 +260,14 @@ _Useful links:_
 * [Node API generation with Typescript and Swagger](https://github.com/lukeautry/tsoa)
 * [turbolinks - preserve map state in browser with back/forward navigation](https://github.com/turbolinks/turbolinks)
 
+### Microservice approach
+
+The solution should be split into small separate components which can be released independently. This aids rapid development, allows independent scaling and Node applications are more manageable when kept simple.
+
+Useful links:
+* [James Hughes - Micro Service Architecture](https://yobriefca.se/blog/2013/04/29/micro-service-architecture/)
+* [James Lewis, Martin Fowler - Micro Services](https://martinfowler.com/articles/microservices.html)
+
 ### API design and documentation
 
 See API design principles are documented [here](dft-street-manager-doc-0005-api-design-documentation).
