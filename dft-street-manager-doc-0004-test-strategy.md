@@ -122,6 +122,8 @@ Information on the scope of an exploratory test can be found here: [Gov Explorat
 
 ### JavaScript Unit Testing
 
+*Tools:* mocha, chai, supertest, sinonJS
+
 #### NodeJS
 
 All application code should be unit tested with the tests run on commit and coverage checked. Ensuring this is the responsibility of the developer and code reviewer.
