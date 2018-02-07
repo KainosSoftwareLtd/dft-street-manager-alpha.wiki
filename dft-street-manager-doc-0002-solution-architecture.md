@@ -229,11 +229,35 @@ TODO - Alistair
 
 #### Application logging
 
-TODO - Alistair/Steven
+All components will log important events, such as requests and integration/task events. Logs will use JSON emitters ([bunyan](https://github.com/trentm/node-bunyan)) and use common names for data items ("username", "Interaction identifier"). See [here](https://www.owasp.org/index.php/Logging_Cheat_Sheet#Design.2C_implementation_and_testing) for recommendations on data to include and exclude (for security).
+
+As a minimum, components should be logging:
+* Severity
+* HTTP method
+* URL
+* User identifier
+* Timing info (timestamp, start/stop duration)
+* Interaction identifier (session id maintained across common interaction requests)
+* Source name (component)
+* Source address
+* Event type
+
+Error logging should also use a consistent form and allow tracing of errors to code location.
+
+The application will be storing important event data in the database, so logging will not be used for auditing, see [data model](dft-street-manager-spike-0004-data-model) for more details.
+
+TODO - Alistair, review and detail any managed log/aggregation services
 
 #### Application monitoring
 
-TODO - Alistair/Steven
+All components should expose:
+* `/healthcheck` endpoint which returns 200 if healthy based on dependency checks (database/API etc.)
+* `/status` endpoint which returns 200 if application is alive (used to ping service availability)
+* `/metrics` endpoint which returns Node application metrics such as CPU/memory usage and (using [appmetrics](https://github.com/RuntimeTools/appmetrics))
+
+Each component should implement these consistently, so they can be used in monitoring the same for all existing and new components.
+
+TODO - Alistair to review
 
 ## Development principles
 
