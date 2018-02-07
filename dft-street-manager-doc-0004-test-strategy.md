@@ -293,4 +293,28 @@ External mapping integration (exposed WMS/WFS layers) should also be tested, to 
 
 ## Environments
 
-TODO: Steven/Ali
+The application CI pipeline will deploy the solution into various environments, see [Solution Architecture](dft-street-manager-doc-0002-solution-architecture#deployment-view) for details.
+
+It will be possible to tie releases deployed into environments to specific builds/commits to track changes.
+
+### Development
+
+All Developer changes will be automatically released here. This environment will change rapidly and frequently be unstable.
+
+Used for integration tests of developer changes and manual developer checks before promoting release to test environment.
+
+### Test
+
+Hosts promoted releases from development environment. This environment should be relatively stable and developers should avoid breaking changes reaching here.
+
+Used for automated browser testing and manual testing and verification of stories. Stories should be signed off here. 
+
+### Staging
+
+Hosts releases before being deployed to production. This environment should be stable and reflect the production environment as much as possible.
+
+Used to validate releases against a production conditions.
+
+### Performance/Security
+
+Used for performance and security testing, should reflect production conditions.
