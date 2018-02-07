@@ -211,11 +211,13 @@ SM will integrate with a web analytics service, and will not deploy a self-hoste
 
 The selected tool will conform to the W3C CEDDL standard and we will integrate with our web tier on that basis. This will mitigate lock-in and will keep open options for future tag management by DfT staff who do not have development skills.
 
-TODO - Steven review
-
 ### Integrating with GOV.UK performance platform
 
-TODO - Steven
+As part of the [service standard](https://www.gov.uk/service-manual/measuring-success/sharing-your-data-with-the-performance-platform) we must integrate with the [GOV.UK performance platform](https://www.gov.uk/performance).
+
+This will involve engaging with the performance platform team, agreeing what metrics will be supplied and the technical effort in sending these metrics.
+
+Technically the metrics will be sent as a regular task (daily or monthly) via an API call.
 
 ### Monitoring and Logging
 
