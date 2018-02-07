@@ -26,8 +26,6 @@ Each component which accesses a database should do so with specific user credent
 
 The system should have prevention/countermeasures for attacks described in the [OWASP top 10](https://www.owasp.org/index.php/Top_10-2017_Top_10).
 
-TODO list specific countermeasures: Steven
-
 1. *A1:2017-Injection* - Basic request sanitisation of invalid characters will be performed on all inbound requests (e.g. using [express-sanitized](https://www.npmjs.com/package/express-sanitized)) and use of `eval(...)` will be prevented via linting. All SQL calls will be wrapped using [Knex](http://knexjs.org/) to prevent SQL injection.
 2. *A2:2017-Broken Authentication* - Implement 2 factor authentication, rate limiting/delays on login endpoints, use strong expiring session tokens that can be validated in application.
 3. *A3:2017-Sensitive Data Exposure* - All data should be encrypted in transit and rest (TLS and database encryption), avoid logging/auditing sensitive data and avoid storing sensitive data if possible or have sensible archiving policy to reduce exposure.  
