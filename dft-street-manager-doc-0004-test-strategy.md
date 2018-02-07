@@ -28,16 +28,19 @@ A list of test activities that should occur during each sprint ceremony are list
 
 ### Principles
 
-- Testing is not split into a separate phase or stages
+- Test as many requirements (functional, performance, security, ...) in sprint as practically possible.
 - Agile testing is a 'whole-team' approach - the whole team must take responsibility for quality on the project
-- Automate wherever possible. This includes unit and integration testing, functional and non-functional
+- Test pyramid: a well-balanced test set will have more unit tests than component tests than whole stack tests. The underlying principle is to detect errors on the smallest possible subsystem, because _smaller_ tests run faster and localize diagnosis of errors.
+- Automate wherever possible. This includes unit and integration testing, functional and non-functional testing.
+- Clearly repeatable automated tests. We will try to avoid manual set-up and long-lived (mutable, drifting) environments.
+- Pipeline: start simple and refactor as necessary. The team should start with all tests in a single phase. As the test set grows and uses more resources (e.g. performance), the team will split the pipeline that run serially and/or in parallel.
 - Test driven development. Tests should specify desired behavior and drive what is implemented. Testing and coding should proceed in parallel as a single activity as development proceeds
 - Testing will provide continuous feedback to the team in the form of automated test results, discoveries made during exploratory testing and observations made by business users of the system
 - Collaborate with the users/business stakeholders to clarify and prioritise requirements
 
 ### Backlog Grooming
 
-- Assure that the user stories can be adequately tested
+- Assure that the user stories can be adequately tested; use _specification by example_ for non-trivial business rules.
 - Highlight testing impacts on user story estimation
 
 ### Sprint Planning
@@ -214,6 +217,8 @@ Developers are responsible for ensuring that new web application features develo
 
 The OWASP Top Ten is a useful awareness document which gives a broad overview of where most web application security flaws will be found. 
 
+TODO - identify tool for pipeline, e.g. OWASP ZAP, Burp Suite
+
 ### Code Security
 
 "Using Components With Known Vulnerabilities" is now part of the OWASP Top 10 - insecure libraries can pose a large risk to web applications.
@@ -275,7 +280,11 @@ Common attacks and specific areas of concern are highlighted in the [Security Ov
 
 Both web and API components will need to performance tested to ensure it meets the expected load on the service. Performance testing will be carried out regularly as part of automated testing, so not all left immediately prior to releases.
 
-TODO define user metrics/expected load - Steven/Phil
+TODO define response time targets - Steven/Phil
+
+Since Street Manager is not replacing a centralized system, we do not know what demand we will face. However, we know that organisations will transition over a period of months, so we expect to have time to react. We will focus our end of sprint and release testing on finding our throughput headroom (within response time requirements) and where in the architecture our current constraint lies.
+
+As part of our regular pipeline, we will do regression tests with scaled down demand and resources
 
 Developers will be responsible for defining performance tests for new API endpoints they create and including new screens in web performance tests with existing scripts. The extent required should be decided before starting the start by Technical Leads and Three Amigos sessions.
 
@@ -291,11 +300,15 @@ Performance testing should be used to check maps respond within expected time fo
 
 External mapping integration (exposed WMS/WFS layers) should also be tested, to ensure that the expected load on GeoServer (serves WMS/WFS layer) and database is not too high.
 
-## Environments
+## Resources not Environments
 
-The application CI pipeline will deploy the solution into various environments, see [Solution Architecture](dft-street-manager-doc-0002-solution-architecture#deployment-view) for details.
+Within the CI pipeline, we will try to keep our tests self-contained. Practically, this means avoiding reuse of stateful resources across different runs. Rather, the CD pipeline will provision resources needed to run tests. See [Solution Architecture](dft-street-manager-doc-0002-solution-architecture#deployment-view) for details. There are practical limits to this: spinning up databases from scratch would slow down the pipeline.
 
-It will be possible to tie releases deployed into environments to specific builds/commits to track changes.
+We expect to use a long-lived pre-prod environment, but this will be managed in a similar way to Production, rather than by our pipeline.
+
+The CD pipeline will save test results. These results will be traceable to specific builds/commits to track changes, and this will include infrastructure provisioning code, and parameters of load generation, where appropriate.
+
+TODO: sort out the rest
 
 ### Development
 
