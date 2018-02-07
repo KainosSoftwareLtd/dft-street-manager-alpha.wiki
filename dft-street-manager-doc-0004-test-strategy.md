@@ -55,6 +55,10 @@ A list of test activities that should occur during each sprint ceremony are list
 - Design and prepare non-functional tests – Performance, Security, Accessibility for stories which require them
 - Provide feedback to the PO on the functionality so that they can make informed decisions on how to proceed with delivery
 
+### Three Amigos
+
+Before starting a story, the developer should consult with the BA and tester (three amigos) to agree the implementation and testing approach. This should define any additional testing requirements, such as what browser tests to update and performance tests to write.
+
 ### Issues
 
 - The person identifying a defect should raise it in the first instance with the developer of the feature (face-to-face communication)
