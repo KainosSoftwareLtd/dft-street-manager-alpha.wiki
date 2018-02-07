@@ -36,3 +36,9 @@ The system should have prevention/countermeasures for attacks described in the [
 8. *A8:2017-Insecure Deserialization* - Avoid deserializing objects where possible. In cases where this is required (e.g. SOAP calls) the components doing this should be isolated. Deserialization failures should be logged  and endpoints monitored.
 9. *A9:2017-Using Components with Known Vulnerabilities* - Applications should use current versions of components were possible ("fast-follow" patching) and vulnerabilities should be monitored via an automated check on dependencies (e.g. [NSP](https://nodesecurity.io/)) performed at commits and regularly.
 10. *A10:2017-Insufficient Logging & Monitoring* -  See [Monitoring and Logging details](dft-street-manager-doc-0002-solution-architecture#monitoring-and-logging).
+
+### File upload
+
+Managing attachments submitted to Street Works is part of the solution. The web components will need to allow users to upload files and view files, images, documents, CAD etc. Full list of supported file types will be in user story.
+
+
