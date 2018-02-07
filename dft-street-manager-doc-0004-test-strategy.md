@@ -138,6 +138,8 @@ Due to the difficulty of unit testing mapping JavaScript (OpenLayers used on map
 
 ## Integration testing
 
+*Tools:* mocha, chai, knex
+
 Integration tests are automated tests written by the developer which do not include mocks or stubs for dependencies on other components or external services, but test against ideally physically deployed components or test harnesses.
 
 The [Development envrionment](#development) will act as the integration environment against which these tests will run.
@@ -147,6 +149,8 @@ This will include a development database and any other instances of services aga
 Integration tests which create data (in the form of DB records, file uploads or similar) should include a `teardown` step to ensure that the environment is left in a consistent state comparable to before the test was executed.
 
 ## UI testing
+
+*Tools:* mocha, chai, webdriver.io, knex
 
 UI Testing is focussed on flow through the application rather than on functionally testing the application.
 
@@ -177,7 +181,13 @@ It is important to note that _Accessibility Auditing_ and _Accessibility Testing
 
 ### Accessibility testing
 
-TODO: Question if we need accessibility audit
+*Tools:* Pa11y, WAVE toolbar
+
+Developers will consider accessibility requirements as they design the screens for the application.
+
+Tools, such as [pa11y](https://github.com/pa11y/pa11y) will be used to help automate the audit of WCAG AA compliance against the screens.
+
+For any new screens that are added to the application, developers are expected to confirm that this audit check passes without any __errors__ as part of the review process using browser plugins like WAVE toolbar.
 
 ### Accessibility auditing
 
@@ -185,23 +195,17 @@ Accessibility auditing is performed both manually by the tester or automated by 
 
 GDS require that web applications be developed to meet the __AA__ [WCAG 2.0](https://www.w3.org/TR/WCAG20/) accessibility standard.
 
-All web content, including both the internal and external facing sites, must meet all of the criteria as defined in standard which are a requirement of Level AA.
+All web content, including both the internal and external facing sites, must meet all of the criteria as defined in standard which are a requirement of Level AA. The aim of auditing is to highlight any areas of the application screens that may not be compliant with the guidelines.
 
-The aim of auditing is to highlight any areas of the application screens that may not be compliant with the guidelines.
-
-This audit is the responsibility of the developer who added the screens under examination.
-
-Developers will consider accessibility requirements as they design the screens for the application.
-
-Tools, such as [pa11y](https://github.com/pa11y/pa11y) will be used to help automate the audit of WCAG AA compliance against the screens.
-
-For any new screens that are added to the application, developers are expected to confirm that this audit check passes without any __errors__ as part of the review process.
+An external accessibility audit of the solution may be performed prior to leaving private Beta.
 
 ## Security testing
 
+See [Security overview](dft-street-manager-doc-0006-security-overview) for more details.
+
 Developers are responsible for ensuring that new web application features developed meet the [OWASP](https://www.owasp.org/index.php/Main_Page) security guidelines as a minimum standard.
 
-The OWASP Top Ten is a useful awareness document which gives a broad overview of where most web application security flaws will be found.
+The OWASP Top Ten is a useful awareness document which gives a broad overview of where most web application security flaws will be found. 
 
 ### Code Security
 
@@ -209,9 +213,9 @@ The OWASP Top Ten is a useful awareness document which gives a broad overview of
 
 Using automated tools to receive continuous feedback on the security of our node applications is good practice which mitigates the risk of introducing security flaws early in delivery. Where possible, we should be scanning the different parts of our solution using a tool or service, such as [NSP](https://nodesecurity.io/), as part of the automated build process.
 
-TODO Steven - automated dep check
-
 ### Penetration Testing
+
+We expect an external security audit will be carried out prior to leaving private Beta.
 
 As with any other element of testing strategy - variety is good when it comes to security testing a running application.
 
@@ -255,6 +259,8 @@ This is where security must be considered as part of either automated unit and i
 - __Abusing predictable identifiers__ - If an ID in a resource URL is easily predictable (e.g. sequential) then it may be possible to access resources which the user should not be able to see
 - __Abusing repeatability__ - Any given action should bear the question - what if I do this again? If you can do it again, how many times can you do it and what happens? This type of test is a good candidate for automation.
 - __Abusing high-load actions__ - Actions like image upload, loading in files or any other action which could incur a high resource cost is a candidate for DoS attacks.
+
+Common attacks and specific areas of concern are highlighted in the [Security Overview](dft-street-manager-doc-0006-security-overview).
 
 ## Performance testing
 
