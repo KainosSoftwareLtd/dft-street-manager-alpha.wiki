@@ -9,7 +9,6 @@
 * [Accessibility testing](#accessibility)
 * [Security testing](#security-testing)
 * [Performance testing](#performance-testing)
-* [Acceptance testing](#acceptance-testing)
 * [Environments](#environments)
 
 ## Delivery Pipeline
