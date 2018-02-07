@@ -267,7 +267,25 @@ Common attacks and specific areas of concern are highlighted in the [Security Ov
 
 ## Performance testing
 
-TODO: Steven/Ali
+*Tools:* Artillery, JMeter
+
+Both web and API components will need to performance tested to ensure it meets the expected load on the service. Performance testing will be carried out regularly as part of automated testing, so not all left immediately prior to releases.
+
+TODO define user metrics/expected load - Steven/Phil
+
+Developers will be responsible for defining performance tests for new API endpoints they create and including new screens in web performance tests with existing scripts. The extent required should be decided before starting the start by Technical Leads and Three Amigos sessions.
+
+Prior to major releases there should be a more rigorous performance testing exercise to ensure that all main flows and functional areas have been performance tested to meet expected load.
+
+### Mapping
+
+*Tools:* JMeter, Wraith
+
+Performance testing mapping screens is difficult, as it involves client browser executing JavaScript and external dependencies such as the WMTS provider for rendering the base map layer. Suggested approaches from other projects are using static data, so elements on the map are known, and measuring how long it takes to appear completely. Screenshot comparison of map screens ([Wraith](https://github.com/BBC-News/wraith)) to check for issues can be used then to check that the map has rendered correctly.
+
+Performance testing should be used to check maps respond within expected time for normal mapping scenarios populated with realistic load of data (sample works data), monitoring the response times of map APIs and render time on client screens.
+
+External mapping integration (exposed WMS/WFS layers) should also be tested, to ensure that the expected load on GeoServer (serves WMS/WFS layer) and database is not too high.
 
 ## Environments
 
