@@ -122,7 +122,17 @@ Information on the scope of an exploratory test can be found here: [Gov Explorat
 
 ### JavaScript Unit Testing
 
-TODO: document mapping/JS test approach from spike - Steven
+#### NodeJS
+
+All application code should be unit tested with the tests run on commit and coverage checked. Ensuring this is the responsibility of the developer and code reviewer.
+
+#### Client-side JavaScript
+
+All complex client-side JavaScript should be unit tested where possible. This excludes mapping JavaScript (see below).
+
+#### Mapping JavaScript
+
+Due to the difficulty of unit testing mapping JavaScript (OpenLayers used on mapping screens), it will not be unit tested as it provides limited value. Mapping screen logic should be checked via browser testing. 
 
 ## Integration testing
 
@@ -133,8 +143,6 @@ The [Development envrionment](#development) will act as the integration environm
 This will include a development database and any other instances of services against which the tests should run.
 
 Integration tests which create data (in the form of DB records, file uploads or similar) should include a `teardown` step to ensure that the environment is left in a consistent state comparable to before the test was executed.
-
-TODO: document proposed test libraries
 
 ## UI testing
 
@@ -149,13 +157,15 @@ The UI test purely tests:
 
 __IMPORTANT__ data, including the values entered on forms and any results returned from the server are __NOT__ part of a UI test.
 
-Testing of values is the responsibility of [Integration testing](#integration-testing)
+Testing of values is the responsibility of [Integration testing](#integration-testing), UI tests should be kept to a minimum so running the tests does not require large amounts of time (discouraging their use as part of development).
 
 Full details are documented in the section below on cross-browser testing.
 
 ### Cross-browser and multi-platform testing
 
-TODO: document supported browsers and technologies such as selenium
+As part of regular builds, the browser tests should be run against a range of browsers and devices (based on user survey results) using a testing platform (SauceLabs/Browserstack).
+
+TODO: document supported browsers and devices
 
 ## Accessibility
 
