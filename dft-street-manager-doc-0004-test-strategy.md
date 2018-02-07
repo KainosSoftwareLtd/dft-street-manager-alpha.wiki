@@ -29,7 +29,7 @@ A list of test activities that should occur during each sprint ceremony are list
 
 ### Principles
 
-- Testing is not split into a seperate phase or stages
+- Testing is not split into a separate phase or stages
 - Agile testing is a 'whole-team' approach - the whole team must take responsibility for quality on the project
 - Automate wherever possible. This includes unit and integration testing, functional and non-functional
 - Test driven development. Tests should specify desired behavior and drive what is implemented. Testing and coding should proceed in parallel as a single activity as development proceeds
@@ -117,6 +117,10 @@ We will initially adopt a light-weight approach to capturing the output of an ex
 There are many tools which can be used to support exploratory testing such as screen records and loggers, however we will adopt the simple proposal above and re-assess if need dictates.
 
 Information on the scope of an exploratory test can be found here: [Gov Exploratory Testing Tips](https://governmenttechnology.blog.gov.uk/2014/11/28/top-10-tips-to-exploratory-testing/)
+
+### Mapping tests
+
+As automated testing of mapping functions is extremely difficult, we will use exploratory testing of mapping screens after changes. A mindmap of common functions to test will be created to guide developers and testers on the sort of actions which should be performed.
 
 ## Unit testing
 
