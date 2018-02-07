@@ -16,7 +16,13 @@ TODO critical national infrastructure Phil
 
 ### Connection between components
 
-TODO Steven/Phil
+#### HTTPS
+
+All communication should be over HTTPS using secure TLSAuth.
+
+#### Database
+
+Each component which requires database access should use unique user credentials (see below).
 
 ### Database user access
 
