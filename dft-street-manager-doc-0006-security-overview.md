@@ -28,7 +28,7 @@ The system should have prevention/countermeasures for attacks described in the [
 
 TODO list specific countermeasures: Steven
 
-1. *A1:2017-Injection* - Basic request sanitisation of invalid characters will be performed on all inbound requests using [express-sanitized](https://www.npmjs.com/package/express-sanitized) and use of `eval(...)` will be prevented via linting. All SQL calls will be wrapped using [Knex](http://knexjs.org/) to prevent SQL injection.
+1. *A1:2017-Injection* - Basic request sanitisation of invalid characters will be performed on all inbound requests (e.g. using [express-sanitized](https://www.npmjs.com/package/express-sanitized)) and use of `eval(...)` will be prevented via linting. All SQL calls will be wrapped using [Knex](http://knexjs.org/) to prevent SQL injection.
 2. *A2:2017-Broken Authentication* - 
 3. *A3:2017-Sensitive Data Exposure* - 
 4. *A4:2017-XML External Entities (XXE)* - 
