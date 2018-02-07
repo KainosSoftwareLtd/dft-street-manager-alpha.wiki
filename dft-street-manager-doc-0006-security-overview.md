@@ -41,4 +41,10 @@ The system should have prevention/countermeasures for attacks described in the [
 
 Managing attachments submitted to Street Works is part of the solution. The web components will need to allow users to upload files and view files, images, documents, CAD etc. Full list of supported file types will be in user story.
 
+Files uploaded should have the following checks performed:
+* Validated against supported file type lists (should exclude zip for [zip bombs](https://en.wikipedia.org/wiki/Zip_bomb))
+* Validate size to prevent large files
+* Rate limiting on upload endpoints
+* Files should be uploaded first to quarantine zone then virus scanned before being added to main store and allowed to be downloaded by other users
+* A regular virus scan of files should be performed on file store using up to date definitions to catch files which passed initial scan
 
