@@ -17,7 +17,7 @@ The testing activities described in this document form part of the definition of
 
 The different classes of test illustrated in this diagram each exercise functional qualities of the system in different ways.
 
-They may also test non-functional qualities - for example some performance testing may be automated at the unit and integration test levels, but other performance qualities may also still be exploratory.
+In this project we aim to include non-functional testing (performance/security/accessibility) early, using automation. This will help avoid the situation were all the effort to do these activities is left to immediately before a release or audit. There will still be some manual exploratory testing required in these areas.
 
 Generally, an effective test plan incorporates a _range of testing activities_ over favoring just one - i.e. purely automated versus purely manual.
 
@@ -157,6 +157,8 @@ The [Development envrionment](#development) will act as the integration environm
 This will include a development database and any other instances of services against which the tests should run.
 
 Integration tests which create data (in the form of DB records, file uploads or similar) should include a `teardown` step to ensure that the environment is left in a consistent state comparable to before the test was executed.
+
+Integration tests should include error scenarios and fringe cases to cover when APIs fail to respond, databases are down or integration points are slow. In these cases it is acceptable to mock or re-configure the application to create the correct conditions.
 
 ## UI testing
 
@@ -308,7 +310,9 @@ We expect to use a long-lived pre-prod environment, but this will be managed in 
 
 The CD pipeline will save test results. These results will be traceable to specific builds/commits to track changes, and this will include infrastructure provisioning code, and parameters of load generation, where appropriate.
 
-TODO: sort out the rest
+TODO: Steven - Questions
+- how to minimise UI browser tests to avoid long running/flakey/high maintenance full stack testing?
+- views on split pipeline development, with dev teams working from own branches (Joe McG)
 
 ### Development
 
