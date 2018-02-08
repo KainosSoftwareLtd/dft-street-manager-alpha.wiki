@@ -2,17 +2,47 @@
 
 ###### Author(s) - Alistair Cowan, Phil Allen, Steven Alexander
 
-### Data flow
+### Summary threat model
 
 TODO data flow diagram Steven/Ali/Phil
 
-### Authentication and authorisation
+TODO summarise and link gdoc - Phil
+
+### Registration and authentication
 
 TODO diagram Steven/Ali/Phil
 
-TODO Registration Phil
+#### User registration
 
-TODO critical national infrastructure Phil
+Users will be registered using a two stage process:
+
+1.  Register lead users in each organisation
+    1.  Promoter and authority organisations are identified and validated, out of band.
+    2.  GeoPlace curates identities and contact details of responsible people within organisations, out of band. They will be Street Manager lead users.
+    3.  Street Manager will deliver single-use, limited-time credentials to lead users via either two contact points (split secrets) or personally to hand.
+    4.  On the Street Manager site, those lead users will use their single-use credentials to create their own credentials: password and TOTP token (BYO).
+2.  Lead users invite other users within their organisation
+    1.  Lead users will choose whether to apply 2FA to other users in their organisation.
+    2.  Lead users will use the Street Manager site to invite users by e-mail. Street Manager will generate invitation e-mails containing single-use, limited-time credentials.
+    3. On the Street Manager site, those invited users will use their single-use credentials to create their own credentials: password and (according to lead user preference) TOTP token (BYO).
+
+For further details see [ODP - Registration and Authentication](dft-street-manager-odp-0001-reg-and-authn)
+
+#### User Authentication
+
+TODO - Steven/Phil
+
+For further details see [ODP - Registration and Authentication](dft-street-manager-odp-0001-reg-and-authn)
+
+#### API caller registration and authentication
+
+TODO Ali
+
+### Authorisation
+
+TODO Phil
+
+For further details see [ODP - Authorisation](dft-street-manager-odp-0018-authorisation)
 
 ### Connection between components
 
@@ -53,4 +83,10 @@ Files uploaded should have the following checks performed:
 * Rate limiting on upload endpoints
 * Files should be uploaded first to quarantine zone then virus scanned before being added to main store and allowed to be downloaded by other users
 * A regular virus scan of files should be performed on file store using up to date definitions to catch files which passed initial scan
+
+## References
+
+* [Implementing the cloud security principles](https://www.ncsc.gov.uk/guidance/implementing-cloud-security-principles), NCSC
+* [Security design principles for digital services](https://www.ncsc.gov.uk/guidance/security-design-principles-digital-services-main)
+
 
