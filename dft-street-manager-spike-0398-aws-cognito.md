@@ -17,7 +17,7 @@ This is a technical spike to review [AWS Cognito](https://aws.amazon.com/cognito
     * _Ability to style login (GDS GOV.UK styles, need some customisation)_ - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-app-ui-customization.html), need to confirm if can be customised enough for GDS styles
     * _Non-javascript support (preferable, I know Azure B2C doesn't support this)_ - No, requires JS for OAuth redirect posts (same as most OAuth providers)
     * _Ability to pre-register or invite specific users by email_ - Yes, via AdminCreateUser API (see [here](https://aws.amazon.com/about-aws/whats-new/2016/10/amazon-cognito-introduces-administrator-creation-of-users-in-your-user-pools/)) you can populate and invite users.
-    * Authorisation/Directory services (so we can identity users roles for permission checking) - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html). "The groups that a user is a member of are included in the ID token provided by a user pool when a user signs in"
+    * _Authorisation/Directory services (so we can identity users roles for permission checking)_ - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html). "The groups that a user is a member of are included in the ID token provided by a user pool when a user signs in"
 
 ## Details
 
