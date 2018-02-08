@@ -16,13 +16,12 @@ This is a technical spike to review [Google Firebase](https://firebase.google.co
     * _Non-javascript support (preferable, I know Azure B2C doesn't support this)_ - 
     * _Ability to pre-register or invite specific users by email_ - 
     * _Authorisation/Directory services (so we can identity users roles for permission checking)_ - 
-## Details
-
-**Useful links:**
 
 ## Conclusion
 
 TODO
+
+**Useful links:**
 
 ## Further questions
 
