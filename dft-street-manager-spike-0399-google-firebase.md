@@ -6,6 +6,8 @@
 
 This is a technical spike to review [Google Firebase](https://firebase.google.com/products/auth/) to see if it could be used in our application for authentication and authorisation.
 
+Firebase is a collection of products Google offers to aid rapid development of applications, mainly focused on mobile apps. Firebase Authentication is offered as a simple way to add authentication to Google App Engine applications.
+
 ## Questions to answer:
 
 * _How would we integrate with our applications?_ via [Firebase SDK Authentication](https://firebase.google.com/docs/auth/web/password-auth) using Password provider.
@@ -19,7 +21,16 @@ This is a technical spike to review [Google Firebase](https://firebase.google.co
 
 ## Conclusion
 
-TODO
+We could use Firebase Authentication in our application, however there are some gaps in requirements.
+
+* It does not cover user groups, so we would need to manage and store user roles ourselves
+* Does not invite users, only creates them and offers email verification/password reset function. We would need to send invitations
+* Password provider (basic username/password auth not relying on external auth like a Google Account) does not provide a UI, so we would need to create and host our own login/reset screens
+* There are usage limits, see [here](https://firebase.google.com/docs/auth/limits, free tier only allows 150 password reset emails a day). We would most likely need to purchase Firebase Flame/Blaze plans for auth (see [here](https://firebase.google.com/pricing/)) which comes with other things like storage
+
+It handles session validation for us, which avoids needing that in application.
+
+Need PoC to flesh out how serious these gaps are for a real implementation.
 
 **Useful links:**
 * Node passport auth library with firebase - https://www.npmjs.com/package/passport-firebase-auth
