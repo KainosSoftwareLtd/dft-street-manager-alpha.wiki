@@ -40,5 +40,3 @@ Additionally it supports federated authentication (see [here](https://docs.aws.a
 * How could we migrate users out of Cognito if we moved authentication providers?
 * How do we monitor Cognito usage? (especially failures/errors)
 * Verify we can style login and notifications to GDS standards with PoC
-
-TODO
