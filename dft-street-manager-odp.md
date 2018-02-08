@@ -35,7 +35,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0022|[Localisation](dft-street-manager-spike-0022-localisation)|DRAFT|Spike into how we localise the service for  Welsh language support|
 |0023|[Geoserver Containerisation](dft-street-manager-spike-0023-geoserver-containerisation)|DRAFT|Spike into how we containerisation Geoserver|
 |0398|[Managed authentication investigation AWS Cognito](dft-street-manager-spike-0398-aws-cognito)|DRAFT|Spike into AWS Cognito for managed authentication and authorisation|
-
+|0399|[Managed authentication investigation Google Firebase](dft-street-manager-spike-0399-google-firebase)|DRAFT|Spike into Google Firebase for managed authentication and authorisation|
 
 ## Technical chores
 
