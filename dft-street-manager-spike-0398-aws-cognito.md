@@ -19,13 +19,6 @@ This is a technical spike to review [AWS Cognito](https://aws.amazon.com/cognito
     * _Ability to pre-register or invite specific users by email_ - Yes, via AdminCreateUser API (see [here](https://aws.amazon.com/about-aws/whats-new/2016/10/amazon-cognito-introduces-administrator-creation-of-users-in-your-user-pools/)) you can populate and invite users.
     * _Authorisation/Directory services (so we can identity users roles for permission checking)_ - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html). "The groups that a user is a member of are included in the ID token provided by a user pool when a user signs in"
 
-## Details
-
-**Useful links:**
-* Node sample app blog - https://aws.amazon.com/blogs/mobile/amazon-cognito-in-your-node-js-web-app/
-* Node sample app source - https://github.com/awslabs/cognito-sample-nodejs
-* SpaceFinder reference app - https://github.com/awslabs/aws-serverless-auth-reference-app
-
 ## Conclusion
 
 AWS Cognito could be used and supports the main functionality we require.
@@ -34,9 +27,17 @@ The implementation would ressemble a standard OAuth2 authentication setup, setti
 
 Additionally it supports federated authentication (see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html)), which means we could configure it to allow LHAs/Promoters own Active Directory systems to login, providing SSO for those users.
 
+**Useful links:**
+* Node sample app blog - https://aws.amazon.com/blogs/mobile/amazon-cognito-in-your-node-js-web-app/
+* Node sample app source - https://github.com/awslabs/cognito-sample-nodejs
+* SpaceFinder reference app - https://github.com/awslabs/aws-serverless-auth-reference-app
+
 ## Further questions
 
 **These are questions we should answer before using in production:**
 * How could we migrate users out of Cognito if we moved authentication providers?
 * How do we monitor Cognito usage? (especially failures/errors)
 * Verify we can style login and notifications to GDS standards with PoC
+    * Check No-JS support
+* Do they use links (only) or can you configure them to send 1-time value in regular text? (please go the portal and enter this value. Some users do not want, Cognito does offer [customisation](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools-working-with-aws-lambda-triggers.html#cognito-user-pools-lambda-trigger-syntax-custom-message) but need to check)
+* Can we control which MFA options users are allowed (e.g. disable TOTP for all users)
