@@ -45,6 +45,7 @@ Less formal documentation for investigations into specific technical implementat
 |-------------|------------|
 [UX Prototype](dft-street-manager-chore-0000-ux-prototype)|UX prototype for sharing and demonstrating designs
 [Node SOAP](dft-street-manager-chore-0000node-soap-chore-)|PoC that Node could be used for SOAP API handling legacy EToN messages
+[Node mapping PoC with PostGIS](dft-street-manager-chore-0000-node-mapping-postgis)|Persistence PoC with PostGIS
 
 ## Documentation
 
