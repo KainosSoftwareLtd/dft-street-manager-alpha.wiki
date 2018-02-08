@@ -13,7 +13,7 @@ This is a technical spike to review [AWS Cognito](https://aws.amazon.com/cognito
 * _How would we configure it?_
     * AWS CLI and Management Console ([here](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/index.html)), also supported by Terraform (see [here](https://www.terraform.io/docs/providers/aws/r/cognito_identity_pool.html))
 * _Does it support:_
-    * _2FA (from Phil and Threat model workshop)_ - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html)
+    * _2FA (from Phil and Threat model workshop)_ - Yes, SMS and time-based one-time password (TOTP), see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html)
     * _Ability to style login (GDS GOV.UK styles, need some customisation)_ - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-app-ui-customization.html), need to confirm if can be customised enough for GDS styles
     * _Non-javascript support (preferable, I know Azure B2C doesn't support this)_ - No, requires JS for OAuth redirect posts (same as most OAuth providers)
     * _Ability to pre-register or invite specific users by email_ - Yes, via AdminCreateUser API (see [here](https://aws.amazon.com/about-aws/whats-new/2016/10/amazon-cognito-introduces-administrator-creation-of-users-in-your-user-pools/)) you can populate and invite users.
