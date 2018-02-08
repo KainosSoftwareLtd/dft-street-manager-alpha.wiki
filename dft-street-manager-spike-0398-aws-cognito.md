@@ -4,6 +4,8 @@
 
 ## Introduction
 
+This is a technical spike to review [AWS Cognito](https://aws.amazon.com/cognito/) to see if it could be used in our application for authentication and authorisation.
+
 ## Questions to answer:
 
 * _How would we integrate with our applications?_
@@ -13,12 +15,30 @@
 * _Does it support:_
     * _2FA (from Phil and Threat model workshop)_ - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html)
     * _Ability to style login (GDS GOV.UK styles, need some customisation)_ - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-app-ui-customization.html), need to confirm if can be customised enough for GDS styles
-    * Non-javascript support (preferable, I know Azure B2C doesn't support this)
-    * Ability to pre-register or invite specific users by email
-    * Authorisation/Directory services (so we can identity users roles for permission checking)
+    * _Non-javascript support (preferable, I know Azure B2C doesn't support this)_ - No, requires JS for OAuth redirect posts (same as most OAuth providers)
+    * _Ability to pre-register or invite specific users by email_ - Yes, via AdminCreateUser API (see [here](https://aws.amazon.com/about-aws/whats-new/2016/10/amazon-cognito-introduces-administrator-creation-of-users-in-your-user-pools/)) you can populate and invite users.
+    * Authorisation/Directory services (so we can identity users roles for permission checking) - Yes, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html). "The groups that a user is a member of are included in the ID token provided by a user pool when a user signs in"
 
 ## Details
 
+**Useful links:**
+* Node sample app blog - https://aws.amazon.com/blogs/mobile/amazon-cognito-in-your-node-js-web-app/
+* Node sample app source - https://github.com/awslabs/cognito-sample-nodejs
+* SpaceFinder reference app - https://github.com/awslabs/aws-serverless-auth-reference-app
+
 ## Conclusion
+
+AWS Cognito could be used and supports the main functionality we require.
+
+The implementation would ressemble a standard OAuth2 authentication setup, setting up an AWS Cognito User Pool with our application users and our web applications directing to Cognito customised login to authenticate. Upon successful authentication the applications would issue user a session token in cookie for future requests, which would also store group memberships for RBAC permissions.
+
+Additionally it supports federated authentication (see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html)), which means we could configure it to allow LHAs/Promoters own Active Directory systems to login, providing SSO for those users.
+
+## Further questions
+
+**These are questions we should answer before using in production:**
+* How could we migrate users out of Cognito if we moved authentication providers?
+* How do we monitor Cognito usage? (especially failures/errors)
+* Verify we can style login and notifications to GDS standards with PoC
 
 TODO
