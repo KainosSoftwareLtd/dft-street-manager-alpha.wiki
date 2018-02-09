@@ -26,7 +26,7 @@ We could use Firebase Authentication in our application, however there are some 
 * It does not cover user groups, so we would need to manage and store user roles ourselves
 * Does not invite users, only creates them and offers email verification/password reset function. We would need to send invitations
 * Password provider (basic username/password auth not relying on external auth like a Google Account) does not provide a UI, so we would need to create and host our own login/reset screens
-* There are usage limits, see [here](https://firebase.google.com/docs/auth/limits, free tier only allows 150 password reset emails a day). We would most likely need to purchase Firebase Flame/Blaze plans for auth (see [here](https://firebase.google.com/pricing/)) which comes with other things like storage
+* There are usage limits, see [here](https://firebase.google.com/docs/auth/limits, free tier only allows 150 password reset emails a day). We would most likely need to purchase Firebase Flame/Blaze plans for auth (see [here](https://firebase.google.com/pricing)) which comes with other things like storage
 
 It handles session validation for us, which avoids needing that in application as we can call Firebase in application to verify the user has a valid session.
 
