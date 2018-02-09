@@ -36,6 +36,7 @@ Need PoC to flesh out how serious these gaps are for a real implementation.
 
 **Useful links:**
 * Node passport auth library with firebase - https://www.npmjs.com/package/passport-firebase-auth
+* Node Firebase base - pattern 2 for server side - https://firebase.googleblog.com/2013/03/where-does-firebase-fit-in-your-app.html
 
 ## Further questions
 
