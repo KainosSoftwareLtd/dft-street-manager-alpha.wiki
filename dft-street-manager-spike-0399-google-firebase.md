@@ -13,7 +13,7 @@ Firebase is a collection of products Google offers to aid rapid development of a
 * _How would we integrate with our applications?_ via [Firebase SDK Authentication](https://firebase.google.com/docs/auth/web/password-auth) using Password provider.
 * _How would we configure it?_ - Via Firebase Admin site. There are limited Admin functions via SDK and it is unlikely we can automate the configuration (see [here](https://firebase.google.com/docs/auth/custom-email-handler))
 * _Does it support:_
-    * _2FA (from Phil and Threat model workshop)_ - No, 2FA does not work with standard user/pass provider (see [here](https://github.com/firebase/firebaseui-web/issues/285)). Google account provider can allow 2FA but this is unlikely to be acceptable. In theory we could add 2FA around Firebase auth, but it would be additional work.
+    * _2FA (from Phil and Threat model workshop)_ - Sort of, it supports SMS verification via one time tokens, but it requires JavaScript (see [here](https://firebase.google.com/docs/auth/web/phone-auth)). 2FA does not work with standard user/pass provider (see [here](https://github.com/firebase/firebaseui-web/issues/285)). Google account provider can allow 2FA but this is unlikely to be acceptable. It does support sign in via SMS message, which  In theory we could add 2FA around Firebase auth, but it would be additional work.
     * _Ability to style login (GDS GOV.UK styles, need some customisation)_ - Yes, but this rules out using FirebaseUI (full drop in auth UI) and we would create and manage our own login/password reset screens. Firebase would then just manage sessions and password reset emails. You can customise the email templates in the Firebase admin (see [here](https://firebase.google.com/docs/auth/custom-email-handler)).
     * _Non-javascript support (preferable, I know Azure B2C doesn't support this)_ - Yes, via [Firebase SDK Authentication](https://firebase.google.com/docs/auth/web/password-auth), however this requires creating our own login/password reset screens.
     * _Ability to pre-register or invite specific users by email_ - Yes, although not an invitation and we would have to send our own notifications and force password reset, see [here](https://firebase.google.com/docs/auth/admin/manage-users) for admin functions to create users.
@@ -28,7 +28,9 @@ We could use Firebase Authentication in our application, however there are some 
 * Password provider (basic username/password auth not relying on external auth like a Google Account) does not provide a UI, so we would need to create and host our own login/reset screens
 * There are usage limits, see [here](https://firebase.google.com/docs/auth/limits, free tier only allows 150 password reset emails a day). We would most likely need to purchase Firebase Flame/Blaze plans for auth (see [here](https://firebase.google.com/pricing/)) which comes with other things like storage
 
-It handles session validation for us, which avoids needing that in application.
+It handles session validation for us, which avoids needing that in application as we can call Firebase in application to verify the user has a valid session.
+
+Firebase Auth has been used in Kainos, generally in iOS applications.
 
 Need PoC to flesh out how serious these gaps are for a real implementation.
 
