@@ -37,6 +37,8 @@ Need PoC to flesh out how serious these gaps are for a real implementation.
 **Useful links:**
 * Node passport auth library with firebase - https://www.npmjs.com/package/passport-firebase-auth
 * Node Firebase base - pattern 2 for server side - https://firebase.googleblog.com/2013/03/where-does-firebase-fit-in-your-app.html
+* Server side auth - https://stackoverflow.com/questions/46626585/how-to-authenticate-a-firebase-user-from-server-without-client-side-auth
+* Admin SDK REST Token usage - https://stackoverflow.com/questions/42927643/firebase-rest-auth-when-creating-token-with-node-js-admin-sdk
 
 ## Further questions
 
