@@ -34,8 +34,8 @@ This table lists the project technical discussions and decisions during Alpha:
 |0021|[Subscriptions](dft-street-manager-spike-0021-subscriptions)|DRAFT|Spike into how to provide subscriptions for notifications|
 |0022|[Localisation](dft-street-manager-spike-0022-localisation)|DRAFT|Spike into how we localise the service for  Welsh language support|
 |0023|[Geoserver Containerisation](dft-street-manager-spike-0023-geoserver-containerisation)|DRAFT|Spike into how we containerisation Geoserver|
-
-
+|0398|[Managed authentication investigation AWS Cognito](dft-street-manager-spike-0398-aws-cognito)|DRAFT|Spike into AWS Cognito for managed authentication and authorisation|
+|0399|[Managed authentication investigation Google Firebase](dft-street-manager-spike-0399-google-firebase)|DRAFT|Spike into Google Firebase for managed authentication and authorisation|
 
 ## Technical chores
 
@@ -45,6 +45,7 @@ Less formal documentation for investigations into specific technical implementat
 |-------------|------------|
 [UX Prototype](dft-street-manager-chore-0000-ux-prototype)|UX prototype for sharing and demonstrating designs
 [Node SOAP](dft-street-manager-chore-0000node-soap-chore-)|PoC that Node could be used for SOAP API handling legacy EToN messages
+[Node mapping PoC with PostGIS](dft-street-manager-chore-0000-node-mapping-postgis)|Persistence PoC with PostGIS
 
 ## Documentation
 

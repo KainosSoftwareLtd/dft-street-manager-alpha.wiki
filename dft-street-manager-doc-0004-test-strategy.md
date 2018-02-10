@@ -9,7 +9,6 @@
 * [Accessibility testing](#accessibility)
 * [Security testing](#security-testing)
 * [Performance testing](#performance-testing)
-* [Acceptance testing](#acceptance-testing)
 * [Environments](#environments)
 
 ## Delivery Pipeline
@@ -18,7 +17,7 @@ The testing activities described in this document form part of the definition of
 
 The different classes of test illustrated in this diagram each exercise functional qualities of the system in different ways.
 
-They may also test non-functional qualities - for example some performance testing may be automated at the unit and integration test levels, but other performance qualities may also still be exploratory.
+In this project we aim to include non-functional testing (performance/security/accessibility) early, using automation. This will help avoid the situation were all the effort to do these activities is left to immediately before a release or audit. There will still be some manual exploratory testing required in these areas.
 
 Generally, an effective test plan incorporates a _range of testing activities_ over favoring just one - i.e. purely automated versus purely manual.
 
@@ -29,16 +28,19 @@ A list of test activities that should occur during each sprint ceremony are list
 
 ### Principles
 
-- Testing is not split into a seperate phase or stages
+- Test as many requirements (functional, performance, security, ...) in sprint as practically possible.
 - Agile testing is a 'whole-team' approach - the whole team must take responsibility for quality on the project
-- Automate wherever possible. This includes unit and integration testing, functional and non-functional
+- Test pyramid: a well-balanced test set will have more unit tests than component tests than whole stack tests. The underlying principle is to detect errors on the smallest possible subsystem, because _smaller_ tests run faster and localize diagnosis of errors.
+- Automate wherever possible. This includes unit and integration testing, functional and non-functional testing.
+- Clearly repeatable automated tests. We will try to avoid manual set-up and long-lived (mutable, drifting) environments.
+- Pipeline: start simple and refactor as necessary. The team should start with all tests in a single phase. As the test set grows and uses more resources (e.g. performance), the team will split the pipeline that run serially and/or in parallel.
 - Test driven development. Tests should specify desired behavior and drive what is implemented. Testing and coding should proceed in parallel as a single activity as development proceeds
 - Testing will provide continuous feedback to the team in the form of automated test results, discoveries made during exploratory testing and observations made by business users of the system
 - Collaborate with the users/business stakeholders to clarify and prioritise requirements
 
 ### Backlog Grooming
 
-- Assure that the user stories can be adequately tested
+- Assure that the user stories can be adequately tested; use _specification by example_ for non-trivial business rules.
 - Highlight testing impacts on user story estimation
 
 ### Sprint Planning
@@ -55,6 +57,10 @@ A list of test activities that should occur during each sprint ceremony are list
 - Design and develop automated functional unit and integration tests for all stories
 - Design and prepare non-functional tests – Performance, Security, Accessibility for stories which require them
 - Provide feedback to the PO on the functionality so that they can make informed decisions on how to proceed with delivery
+
+### Three Amigos
+
+Before starting a story, the developer should consult with the BA and tester (three amigos) to agree the implementation and testing approach. This should define any additional testing requirements, such as what browser tests to update and performance tests to write.
 
 ### Issues
 
@@ -118,13 +124,31 @@ There are many tools which can be used to support exploratory testing such as sc
 
 Information on the scope of an exploratory test can be found here: [Gov Exploratory Testing Tips](https://governmenttechnology.blog.gov.uk/2014/11/28/top-10-tips-to-exploratory-testing/)
 
+### Mapping tests
+
+As automated testing of mapping functions is extremely difficult, we will use exploratory testing of mapping screens after changes. A mindmap of common functions to test will be created to guide developers and testers on the sort of actions which should be performed.
+
 ## Unit testing
 
 ### JavaScript Unit Testing
 
-TODO: document mapping/JS test approach from spike - Steven
+*Tools:* mocha, chai, supertest, sinonJS
+
+#### NodeJS
+
+All application code should be unit tested with the tests run on commit and coverage checked. Ensuring this is the responsibility of the developer and code reviewer.
+
+#### Client-side JavaScript
+
+All complex client-side JavaScript should be unit tested where possible. This excludes mapping JavaScript (see below).
+
+#### Mapping JavaScript
+
+Due to the difficulty of unit testing mapping JavaScript (OpenLayers used on mapping screens), it will not be unit tested as it provides limited value. Mapping screen logic should be checked via browser testing. 
 
 ## Integration testing
+
+*Tools:* mocha, chai, knex
 
 Integration tests are automated tests written by the developer which do not include mocks or stubs for dependencies on other components or external services, but test against ideally physically deployed components or test harnesses.
 
@@ -134,9 +158,11 @@ This will include a development database and any other instances of services aga
 
 Integration tests which create data (in the form of DB records, file uploads or similar) should include a `teardown` step to ensure that the environment is left in a consistent state comparable to before the test was executed.
 
-TODO: document proposed test libraries
+Integration tests should include error scenarios and fringe cases to cover when APIs fail to respond, databases are down or integration points are slow. In these cases it is acceptable to mock or re-configure the application to create the correct conditions.
 
 ## UI testing
+
+*Tools:* mocha, chai, webdriver.io, knex
 
 UI Testing is focussed on flow through the application rather than on functionally testing the application.
 
@@ -149,13 +175,15 @@ The UI test purely tests:
 
 __IMPORTANT__ data, including the values entered on forms and any results returned from the server are __NOT__ part of a UI test.
 
-Testing of values is the responsibility of [Integration testing](#integration-testing)
+Testing of values is the responsibility of [Integration testing](#integration-testing), UI tests should be kept to a minimum so running the tests does not require large amounts of time (discouraging their use as part of development).
 
 Full details are documented in the section below on cross-browser testing.
 
 ### Cross-browser and multi-platform testing
 
-TODO: document supported browsers and technologies such as selenium
+As part of regular builds, the browser tests should be run against a range of browsers and devices (based on user survey results) using a testing platform (SauceLabs/Browserstack).
+
+TODO: document supported browsers and devices
 
 ## Accessibility
 
@@ -165,7 +193,13 @@ It is important to note that _Accessibility Auditing_ and _Accessibility Testing
 
 ### Accessibility testing
 
-TODO: Question if we need accessibility audit
+*Tools:* Pa11y, WAVE toolbar
+
+Developers will consider accessibility requirements as they design the screens for the application.
+
+Tools, such as [pa11y](https://github.com/pa11y/pa11y) will be used to help automate the audit of WCAG AA compliance against the screens.
+
+For any new screens that are added to the application, developers are expected to confirm that this audit check passes without any __errors__ as part of the review process using browser plugins like WAVE toolbar.
 
 ### Accessibility auditing
 
@@ -173,23 +207,19 @@ Accessibility auditing is performed both manually by the tester or automated by 
 
 GDS require that web applications be developed to meet the __AA__ [WCAG 2.0](https://www.w3.org/TR/WCAG20/) accessibility standard.
 
-All web content, including both the internal and external facing sites, must meet all of the criteria as defined in standard which are a requirement of Level AA.
+All web content, including both the internal and external facing sites, must meet all of the criteria as defined in standard which are a requirement of Level AA. The aim of auditing is to highlight any areas of the application screens that may not be compliant with the guidelines.
 
-The aim of auditing is to highlight any areas of the application screens that may not be compliant with the guidelines.
-
-This audit is the responsibility of the developer who added the screens under examination.
-
-Developers will consider accessibility requirements as they design the screens for the application.
-
-Tools, such as [pa11y](https://github.com/pa11y/pa11y) will be used to help automate the audit of WCAG AA compliance against the screens.
-
-For any new screens that are added to the application, developers are expected to confirm that this audit check passes without any __errors__ as part of the review process.
+An external accessibility audit of the solution may be performed prior to leaving private Beta.
 
 ## Security testing
 
+See [Security overview](dft-street-manager-doc-0006-security-overview) for more details.
+
 Developers are responsible for ensuring that new web application features developed meet the [OWASP](https://www.owasp.org/index.php/Main_Page) security guidelines as a minimum standard.
 
-The OWASP Top Ten is a useful awareness document which gives a broad overview of where most web application security flaws will be found.
+The OWASP Top Ten is a useful awareness document which gives a broad overview of where most web application security flaws will be found. 
+
+TODO - identify tool for pipeline, e.g. OWASP ZAP, Burp Suite
 
 ### Code Security
 
@@ -197,9 +227,9 @@ The OWASP Top Ten is a useful awareness document which gives a broad overview of
 
 Using automated tools to receive continuous feedback on the security of our node applications is good practice which mitigates the risk of introducing security flaws early in delivery. Where possible, we should be scanning the different parts of our solution using a tool or service, such as [NSP](https://nodesecurity.io/), as part of the automated build process.
 
-TODO Steven - automated dep check
-
 ### Penetration Testing
+
+We expect an external security audit will be carried out prior to leaving private Beta.
 
 As with any other element of testing strategy - variety is good when it comes to security testing a running application.
 
@@ -244,10 +274,64 @@ This is where security must be considered as part of either automated unit and i
 - __Abusing repeatability__ - Any given action should bear the question - what if I do this again? If you can do it again, how many times can you do it and what happens? This type of test is a good candidate for automation.
 - __Abusing high-load actions__ - Actions like image upload, loading in files or any other action which could incur a high resource cost is a candidate for DoS attacks.
 
+Common attacks and specific areas of concern are highlighted in the [Security Overview](dft-street-manager-doc-0006-security-overview).
+
 ## Performance testing
 
-TODO: Steven/Ali
+*Tools:* Artillery, JMeter
 
-## Environments
+Both web and API components will need to performance tested to ensure it meets the expected load on the service. Performance testing will be carried out regularly as part of automated testing, so not all left immediately prior to releases.
 
-TODO: Steven/Ali
+TODO define response time targets - Steven/Phil
+
+Since Street Manager is not replacing a centralized system, we do not know what demand we will face. However, we know that organisations will transition over a period of months, so we expect to have time to react. We will focus our end of sprint and release testing on finding our throughput headroom (within response time requirements) and where in the architecture our current constraint lies.
+
+As part of our regular pipeline, we will do regression tests with scaled down demand and resources
+
+Developers will be responsible for defining performance tests for new API endpoints they create and including new screens in web performance tests with existing scripts. The extent required should be decided before starting the start by Technical Leads and Three Amigos sessions.
+
+Prior to major releases there should be a more rigorous performance testing exercise to ensure that all main flows and functional areas have been performance tested to meet expected load.
+
+### Mapping
+
+*Tools:* JMeter, Wraith
+
+Performance testing mapping screens is difficult, as it involves client browser executing JavaScript and external dependencies such as the WMTS provider for rendering the base map layer. Suggested approaches from other projects are using static data, so elements on the map are known, and measuring how long it takes to appear completely. Screenshot comparison of map screens ([Wraith](https://github.com/BBC-News/wraith)) to check for issues can be used then to check that the map has rendered correctly.
+
+Performance testing should be used to check maps respond within expected time for normal mapping scenarios populated with realistic load of data (sample works data), monitoring the response times of map APIs and render time on client screens.
+
+External mapping integration (exposed WMS/WFS layers) should also be tested, to ensure that the expected load on GeoServer (serves WMS/WFS layer) and database is not too high.
+
+## Resources not Environments
+
+Within the CI pipeline, we will try to keep our tests self-contained. Practically, this means avoiding reuse of stateful resources across different runs. Rather, the CD pipeline will provision resources needed to run tests. See [Solution Architecture](dft-street-manager-doc-0002-solution-architecture#deployment-view) for details. There are practical limits to this: spinning up databases from scratch would slow down the pipeline.
+
+We expect to use a long-lived pre-prod environment, but this will be managed in a similar way to Production, rather than by our pipeline.
+
+The CD pipeline will save test results. These results will be traceable to specific builds/commits to track changes, and this will include infrastructure provisioning code, and parameters of load generation, where appropriate.
+
+TODO: Steven - Questions
+- how to minimise UI browser tests to avoid long running/flakey/high maintenance full stack testing?
+- views on split pipeline development, with dev teams working from own branches (Joe McG)
+
+### Development
+
+All Developer changes will be automatically released here. This environment will change rapidly and frequently be unstable.
+
+Used for integration tests of developer changes and manual developer checks before promoting release to test environment.
+
+### Test
+
+Hosts promoted releases from development environment. This environment should be relatively stable and developers should avoid breaking changes reaching here.
+
+Used for automated browser testing and manual testing and verification of stories. Stories should be signed off here. 
+
+### Staging
+
+Hosts releases before being deployed to production. This environment should be stable and reflect the production environment as much as possible.
+
+Used to validate releases against a production conditions.
+
+### Performance/Security
+
+Used for performance and security testing, should reflect production conditions.

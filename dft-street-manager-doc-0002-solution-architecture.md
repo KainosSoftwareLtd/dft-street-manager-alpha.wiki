@@ -211,11 +211,13 @@ SM will integrate with a web analytics service, and will not deploy a self-hoste
 
 The selected tool will conform to the W3C CEDDL standard and we will integrate with our web tier on that basis. This will mitigate lock-in and will keep open options for future tag management by DfT staff who do not have development skills.
 
-TODO - Steven review
-
 ### Integrating with GOV.UK performance platform
 
-TODO - Steven
+As part of the [service standard](https://www.gov.uk/service-manual/measuring-success/sharing-your-data-with-the-performance-platform) we must integrate with the [GOV.UK performance platform](https://www.gov.uk/performance).
+
+This will involve engaging with the performance platform team, agreeing what metrics will be supplied and the technical effort in sending these metrics.
+
+Technically the metrics will be sent as a regular task (daily or monthly) via an API call.
 
 ### Monitoring and Logging
 
@@ -227,11 +229,35 @@ TODO - Alistair
 
 #### Application logging
 
-TODO - Alistair/Steven
+All components will log important events, such as requests and integration/task events. Logs will use JSON emitters ([bunyan](https://github.com/trentm/node-bunyan)) and use common names for data items ("username", "Interaction identifier"). See [here](https://www.owasp.org/index.php/Logging_Cheat_Sheet#Design.2C_implementation_and_testing) for recommendations on data to include and exclude (for security).
+
+As a minimum, components should be logging:
+* Severity
+* HTTP method
+* URL
+* User identifier
+* Timing info (timestamp, start/stop duration)
+* Interaction identifier (session id maintained across common interaction requests)
+* Source name (component)
+* Source address
+* Event type
+
+Error logging should also use a consistent form and allow tracing of errors to code location.
+
+The application will be storing important event data in the database, so logging will not be used for auditing, see [data model](dft-street-manager-spike-0004-data-model) for more details.
+
+TODO - Alistair, review and detail any managed log/aggregation services
 
 #### Application monitoring
 
-TODO - Alistair/Steven
+All components should expose:
+* `/healthcheck` endpoint which returns 200 if healthy based on dependency checks (database/API etc.)
+* `/status` endpoint which returns 200 if application is alive (used to ping service availability)
+* `/metrics` endpoint which returns Node application metrics such as CPU/memory usage and (using [appmetrics](https://github.com/RuntimeTools/appmetrics))
+
+Each component should implement these consistently, so they can be used in monitoring the same for all existing and new components.
+
+TODO - Alistair to review
 
 ## Development principles
 
@@ -259,6 +285,14 @@ _Useful links:_
 * [APVS ODP - GOV.UK node project](https://github.com/ministryofjustice/apvs/wiki) and [source](https://github.com/ministryofjustice/apvs-external-web)
 * [Node API generation with Typescript and Swagger](https://github.com/lukeautry/tsoa)
 * [turbolinks - preserve map state in browser with back/forward navigation](https://github.com/turbolinks/turbolinks)
+
+### Microservice approach
+
+The solution should be split into small separate components which can be released independently. This aids rapid development, allows independent scaling and Node applications are more manageable when kept simple.
+
+Useful links:
+* [James Hughes - Micro Service Architecture](https://yobriefca.se/blog/2013/04/29/micro-service-architecture/)
+* [James Lewis, Martin Fowler - Micro Services](https://martinfowler.com/articles/microservices.html)
 
 ### API design and documentation
 
