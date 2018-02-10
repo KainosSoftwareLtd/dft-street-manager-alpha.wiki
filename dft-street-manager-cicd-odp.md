@@ -1,4 +1,4 @@
-# CICD ODP placeholder
+# CICD ODP
 
 ## Components
 
