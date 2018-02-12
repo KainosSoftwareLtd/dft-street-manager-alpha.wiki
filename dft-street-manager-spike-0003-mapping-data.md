@@ -126,11 +126,11 @@ The attached map file also contains this example [here](https://github.com/Kaino
 ## Using MapServer to server WFS
 
 To server a shape file as a WFS layer from MapServer the following needs to be configured in the WEB section of a map file:
-`METADATA
-"wfs_title" "Counties WFS"
-"wfs_onlineresource" "http://127.0.0.1/cgi-bin/mapserv.exe?map=C:/ms4w/apps/map/counties-postgis-wfs.map&"
-"wfs_crs" "EPSG:4326 ESPG:3857"
-"wfs_enable_request" "*"
+`METADATA  <br/>
+"wfs_title" "Counties WFS" <br/>
+"wfs_onlineresource" "http://127.0.0.1/cgi-bin/mapserv.exe?map=C:/ms4w/apps/map/counties-postgis-wfs.map&" <br/>
+"wfs_crs" "EPSG:4326 ESPG:3857" <br/>
+"wfs_enable_request" "*" <br/>
 END`
 
 The above will specify that the map is to be made available as a Web Feature Service layer. An example of a map configured to serve WFS feature layers can viewed [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis.map).
@@ -138,12 +138,12 @@ The above will specify that the map is to be made available as a Web Feature Ser
 ### Serving WFS as GeoJSON
 By default the features will be returned in GML format. To allow features to be returned in GeoJSON format, then the following lines need to be added to the mapfile:
 
-`OUTPUTFORMAT
-  NAME "geojson"
-  DRIVER "OGR/GEOJSON"
-  MIMETYPE "application/json; subtype=geojson"
-  FORMATOPTION "STORAGE=stream"
-  FORMATOPTION "FORM=SIMPLE"
+`OUTPUTFORMAT <br/>
+  NAME "geojson" <br/>
+  DRIVER "OGR/GEOJSON" <br/>
+  MIMETYPE "application/json; subtype=geojson" <br/>
+  FORMATOPTION "STORAGE=stream" <br/>
+  FORMATOPTION "FORM=SIMPLE" <br/>
 END`
 
 In the layer or application metadata the following line should be added:
@@ -152,15 +152,15 @@ In the layer or application metadata the following line should be added:
 
 ### WFS GeoJSON and OpenLayers
 
-Open Layers can also render GeoJSON features on a map. See the below code fragment for details:
+Open Layers can also render GeoJSON <br/> features on a map. See the below code fragment for details:
 
-`var featureRequest = new ol.format.WFS().writeGetFeature({
-   srsName: 'EPSG:3857',
-   featureNS: 'http://mapserver.gis.umn.edu/mapserver',
-          featurePrefix: 'ms',
-          featureTypes: ['drawn_features'],
-          outputFormat: 'geojson',
-          filter: ol.format.filter.equalTo('works_owner', worksOwner)
+`var featureRequest = new ol.format.WFS().writeGetFeature({ <br/>
+   srsName: 'EPSG:3857', <br/>
+   featureNS: 'http://mapserver.gis.umn.edu/mapserver', <br/>
+          featurePrefix: 'ms', <br/>
+          featureTypes: ['drawn_features'], <br/>
+          outputFormat: 'geojson', <br/>
+          filter: ol.format.filter.equalTo('works_owner', worksOwner) <br/>
       })
       // then post the request and add the received features to a layer
       fetch('http://127.0.0.1/cgi-bin/mapserv.exe?map=C:/ms4w/apps/map/counties-postgis-wfs.map&SERVICE=WFS', {
