@@ -311,10 +311,6 @@ We expect to use a long-lived pre-prod environment, but this will be managed in 
 
 The CD pipeline will save test results. These results will be traceable to specific builds/commits to track changes, and this will include infrastructure provisioning code, and parameters of load generation, where appropriate.
 
-TODO: Steven - Questions
-- how to minimise UI browser tests to avoid long running/flakey/high maintenance full stack testing?
-- views on split pipeline development, with dev teams working from own branches (Joe McG)
-
 ### Development
 
 All Developer changes will be automatically released here. This environment will change rapidly and frequently be unstable.
