@@ -163,7 +163,21 @@ The right hand side of the figure shows the stack for the SM web interface. Note
 
 [draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
 
-TODO DRAFT: Phil to review
+**Reporting DB**
+
+Read replica database of works data. Will allow limited access to specific users who require direct access to all works data (e.g. DfT Staticians). Other users may be allowed restricted access via SQL to custom views with limited work details. 
+
+NOTE: Initially we will use a single read replica for both reporting and subscriptions but this may change if load is too heavy from either.
+
+**External Works Data API**
+
+Exposes works data to interested parties, such as Undertakers and app developers. This will be the main way for authenticated users to access works data, authorisation will restrict which records they can access (e.g. no commercially sensitive data).
+
+Requires common elements: security filters, API documentation.
+
+**Subscription API**
+
+Exposes feeds of activity related to works. Will use a subscription based approach ([atom feed](https://en.wikipedia.org/wiki/Atom_(Web_standard))) so interested parties can see what has changed on their works.
 
 #### Authentication and Registration system
 
