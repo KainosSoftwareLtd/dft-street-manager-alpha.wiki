@@ -23,7 +23,9 @@ Firebase Auth has been used in Kainos, generally in iOS applications.
 
 ## Conclusion
 
-Firebase Authentication would not be suitable for our application, as it is intended to maintain authentication on the client side via JavaScript. This makes it aimed at providing authentication for single page apps (e.g. AngularJS) and mobile applications where the client can be in consistent communication with Firebase, with server side functions restricted to verifying user auth state.
+Firebase Authentication would not be suitable for our application, as it's main approach is to maintain authentication on the client side via JavaScript. This makes it aimed at providing authentication for single page apps (e.g. AngularJS) and mobile applications where the client can be in consistent communication with Firebase, with server side functions restricted to verifying user auth state.
+
+While it is possible to use REST APIs to implement server side auth, it is clunky and removes most of the advantages (see [here](https://medium.com/front-end-hacking/firebase-authentication-the-secure-way-a5d135c22b41)).
 
 We could only use it if we accepted the limitation that the site can only be accessed by users with JavaScript enabled on modern browsers. Using this would have the advantage of handling session validation for us, which avoids needing that in application as we can call Firebase in application to verify the user has a valid session.
 
