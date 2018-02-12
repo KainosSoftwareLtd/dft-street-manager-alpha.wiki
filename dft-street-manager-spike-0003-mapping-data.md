@@ -176,7 +176,15 @@ Open Layers can also render GeoJSON features on a map. See the below code fragme
           MAP_CONFIG.vector_source.addFeatures(features);
       });
 ```
+### Filtering WFS features in MapServer
 
+MapServer does provide the ability to filter features shown on the map. This is done by providing a Filter in XML format to the URL request. e.g.
+
+```http://demo.mapserver.org/cgi-bin/wfs?&VERSION=1.0.0&SERVICE=WFS
+  &REQUEST=GetFeature&TYPENAME=cities&Filter=<Filter>
+  <PropertyIsEqualTo><PropertyName>NAME</PropertyName>
+  <Literal>Halifax</Literal></PropertyIsEqualTo></Filter>
+```
 
 ## Questions
 
