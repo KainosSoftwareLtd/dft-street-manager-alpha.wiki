@@ -131,6 +131,12 @@ API for handling all updates to Person and Organisation data, persisting into da
 
 Requires common elements: database change management, security filters, API documentation.
 
+**Authentication web**
+
+Common web component used by users to authenticate with the service. Other web components will call or redirect via OAuth2 Grant Authorisation Token flow (see [here](https://www.digitalocean.com/community/tutorials/an-introduction-to-oauth-2#grant-type-authorization-code)) to this component to force authentication. It will also supply users group membership details for authorisation checks ([RBAC](https://en.wikipedia.org/wiki/Role-based_access_control)).
+
+*NOTE:* This may be an external managed service such as [AWS Cognito](https://aws.amazon.com/cognito/).
+
 #### External mapping system
 
 Street Manager provides two ways of accessing mapping data. Users may use either of the Street Manager websites. Or users may use their local mapping tools, accessing Street Manager via the standard WFS and WMS protocols. Street Manager uses separate resources to address these needs.
