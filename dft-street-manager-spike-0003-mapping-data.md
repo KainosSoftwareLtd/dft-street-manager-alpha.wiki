@@ -123,6 +123,37 @@ To render this back on a map, another layer should be added in the map file:
 
 The attached map file also contains this example [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis.map).
 
+## Using MapServer to server WFS
+
+To server a shape file as a WFS layer from MapServer the following needs to be configured in the WEB section of a map file:
+`METADATA
+"wfs_title" "Counties WFS"
+"wfs_onlineresource" "http://127.0.0.1/cgi-bin/mapserv.exe?map=C:/ms4w/apps/map/counties-postgis-wfs.map&"
+"wfs_crs" "EPSG:4326 ESPG:3857"
+"wfs_enable_request" "*"
+END`
+
+The above will specify that the map is to be made available as a Web Feature Service layer. An example of a map configured to serve WFS feature layers can viewed [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis.map).
+
+### Serving WFS as GeoJSON
+By default the features will be returned in GML format. To allow features to be returned in GeoJSON format, then the following lines need to be added to the mapfile:
+
+`OUTPUTFORMAT
+  NAME "geojson"
+  DRIVER "OGR/GEOJSON"
+  MIMETYPE "application/json; subtype=geojson"
+  FORMATOPTION "STORAGE=stream"
+  FORMATOPTION "FORM=SIMPLE"
+END`
+
+In the layer or application metadata the following line should be added:
+
+`"wfs_getfeature_formatlist” "geojson"`
+
+### WFS GeoJSON and OpenLayers
+
+
+
 ## Questions
 
 * How do we serve works mapping information so that external tools can access it? 
