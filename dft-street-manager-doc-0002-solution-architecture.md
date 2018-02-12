@@ -113,7 +113,7 @@ Requires common elements: database change management, API documentation.
 
 #### Authentication and Registration system
 
-![Authentication and registration system containers](https://github.com/KainosSoftwareLtd/street-manager-c4-authentication-and-registration-system-containers.png)
+![Authentication and registration system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-authentication-and-registration-system-containers.png)
 
 [draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
 
