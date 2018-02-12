@@ -131,20 +131,22 @@ To server a shape file as a WFS layer from MapServer the following needs to be c
 "wfs_onlineresource" "http://127.0.0.1/cgi-bin/mapserv.exe?map=C:/ms4w/apps/map/counties-postgis-wfs.map&"
 "wfs_crs" "EPSG:4326 ESPG:3857"
 "wfs_enable_request" "*" 
-END```
+END
+```
 
 The above will specify that the map is to be made available as a Web Feature Service layer. An example of a map configured to serve WFS feature layers can viewed [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis.map).
 
 ### Serving WFS as GeoJSON
 By default the features will be returned in GML format. To allow features to be returned in GeoJSON format, then the following lines need to be added to the mapfile:
 
-`OUTPUTFORMAT <br/>
+```OUTPUTFORMAT <br/>
   NAME "geojson" <br/>
   DRIVER "OGR/GEOJSON" <br/>
   MIMETYPE "application/json; subtype=geojson" <br/>
   FORMATOPTION "STORAGE=stream" <br/>
   FORMATOPTION "FORM=SIMPLE" <br/>
-END`
+END
+```
 
 In the layer or application metadata the following line should be added:
 
@@ -172,7 +174,8 @@ Open Layers can also render GeoJSON features on a map. See the below code fragme
           var features = new ol.format.GeoJSON().readFeatures(json);
           MAP_CONFIG.vector_source.clear()
           MAP_CONFIG.vector_source.addFeatures(features);
-      });```
+      });
+```
 
 
 ## Questions
