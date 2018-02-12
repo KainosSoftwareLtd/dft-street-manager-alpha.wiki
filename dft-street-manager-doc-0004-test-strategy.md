@@ -165,7 +165,7 @@ Integration tests should include error scenarios and fringe cases to cover when 
 
 *Tools:* mocha, chai, webdriver.io, knex
 
-UI Testing is focussed on flow through the application rather than on functionally testing the application.
+UI Testing is focussed on flow through the application rather than on functionally testing the application. Tests will focus on happy path flows and no negative testing (e.g. will not UI test validation logic). This avoids the test icecream cone problem (see [here](https://medium.com/@fistsOfReason/testing-is-good-pyramids-are-bad-ice-cream-cones-are-the-worst-ad94b9b2f05f)) with long running, complex, flakey browser tests which cannot be used by developers for quick verification.
 
 The UI test purely tests:
 
