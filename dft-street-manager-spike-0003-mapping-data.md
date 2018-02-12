@@ -121,7 +121,7 @@ To render this back on a map, another layer should be added in the map file:
             password=postgres port=5432"`
 `DATA "the_geom from drawn_polygon"`
 
-The attached map file also contains this example [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis.map).
+The attached map file also contains this example [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/attachments/counties-postgis-wfs.map).
 
 ## Using MapServer to server WFS
 
@@ -152,6 +152,27 @@ In the layer or application metadata the following line should be added:
 
 ### WFS GeoJSON and OpenLayers
 
+Open Layers can also render GeoJSON features on a map. See the below code fragment for details:
+
+`var featureRequest = new ol.format.WFS().writeGetFeature({
+          srsName: 'EPSG:3857',
+          featureNS: 'http://mapserver.gis.umn.edu/mapserver',
+          featurePrefix: 'ms',
+          featureTypes: ['drawn_features'],
+          outputFormat: 'geojson',
+          filter: ol.format.filter.equalTo('works_owner', worksOwner)
+      })
+      // then post the request and add the received features to a layer
+      fetch('http://127.0.0.1/cgi-bin/mapserv.exe?map=C:/ms4w/apps/map/counties-postgis-wfs.map&SERVICE=WFS', {
+          method: 'POST',
+          body: new XMLSerializer().serializeToString(featureRequest)
+      }).then(function (response) {
+          return response.json();
+      }).then(function (json) {
+          var features = new ol.format.GeoJSON().readFeatures(json);
+          MAP_CONFIG.vector_source.clear()
+          MAP_CONFIG.vector_source.addFeatures(features);
+      });`
 
 
 ## Questions
