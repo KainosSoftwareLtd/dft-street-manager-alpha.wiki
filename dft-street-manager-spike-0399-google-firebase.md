@@ -8,6 +8,8 @@ This is a technical spike to review [Google Firebase](https://firebase.google.co
 
 Firebase is a collection of products Google offers to aid rapid development of applications, mainly focused on mobile apps. Firebase Authentication is offered as a simple way to add authentication to Google App Engine applications.
 
+Firebase Auth has been used in Kainos, generally in iOS applications.
+
 ## Questions to answer:
 
 * _How would we integrate with our applications?_ via [Firebase SDK Authentication](https://firebase.google.com/docs/auth/web/password-auth) using Password provider.
@@ -21,18 +23,16 @@ Firebase is a collection of products Google offers to aid rapid development of a
 
 ## Conclusion
 
-We could use Firebase Authentication in our application, however there are some gaps in requirements.
+Firebase Authentication would not be suitable for our application, as it is intended to maintain authentication on the client side via JavaScript. This makes it aimed at providing authentication for single page apps (e.g. AngularJS) and mobile applications where the client can be in consistent communication with Firebase, with server side functions restricted to verifying user auth state.
+
+We could only use it if we accepted the limitation that the site can only be accessed by users with JavaScript enabled on modern browsers. Using this would have the advantage of handling session validation for us, which avoids needing that in application as we can call Firebase in application to verify the user has a valid session.
+
+There are also other issues:
 
 * It does not cover user groups, so we would need to manage and store user roles ourselves
 * Does not invite users, only creates them and offers email verification/password reset function. We would need to send invitations
 * Password provider (basic username/password auth not relying on external auth like a Google Account) does not provide a UI, so we would need to create and host our own login/reset screens
-* There are usage limits, see [here](https://firebase.google.com/docs/auth/limits), free tier only allows 150 password reset emails a day). We would most likely need to purchase Firebase Flame/Blaze plans for auth (see [here](https://firebase.google.com/pricing)) which comes with other things like storage
-
-It handles session validation for us, which avoids needing that in application as we can call Firebase in application to verify the user has a valid session.
-
-Firebase Auth has been used in Kainos, generally in iOS applications.
-
-Need PoC to flesh out how serious these gaps are for a real implementation.
+* There are usage limits, see [here](https://firebase.google.com/docs/auth/limits), free tier only allows 150 password reset emails a day). We would most likely need to purchase Firebase Flame/Blaze plans for auth (see [here](https://firebase.google.com/pricing)) which comes with other things like storage. 
 
 **Useful links:**
 * Node passport auth library with firebase - https://www.npmjs.com/package/passport-firebase-auth
