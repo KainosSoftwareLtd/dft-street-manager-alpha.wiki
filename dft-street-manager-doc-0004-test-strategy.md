@@ -214,13 +214,13 @@ An external accessibility audit of the solution may be performed prior to leavin
 
 ## Security testing
 
+*Tools:* OWASP Zap, BurpSuite, WatchDog (below)
+
 See [Security overview](dft-street-manager-doc-0006-security-overview) for more details.
 
 Developers are responsible for ensuring that new web application features developed meet the [OWASP](https://www.owasp.org/index.php/Main_Page) security guidelines as a minimum standard.
 
 The OWASP Top Ten is a useful awareness document which gives a broad overview of where most web application security flaws will be found. 
-
-TODO - identify tool for pipeline, e.g. OWASP ZAP, Burp Suite
 
 ### Code Security
 
