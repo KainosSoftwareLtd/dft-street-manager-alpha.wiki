@@ -126,7 +126,8 @@ The attached map file also contains this example [here](https://github.com/Kaino
 ## Using MapServer to server WFS
 
 To server a shape file as a WFS layer from MapServer the following needs to be configured in the WEB section of a map file:
-```METADATA
+```
+METADATA
 "wfs_title" "Counties WFS" 
 "wfs_onlineresource" "http://127.0.0.1/cgi-bin/mapserv.exe?map=C:/ms4w/apps/map/counties-postgis-wfs.map&"
 "wfs_crs" "EPSG:4326 ESPG:3857"
@@ -139,7 +140,8 @@ The above will specify that the map is to be made available as a Web Feature Ser
 ### Serving WFS as GeoJSON
 By default the features will be returned in GML format. To allow features to be returned in GeoJSON format, then the following lines need to be added to the mapfile:
 
-```OUTPUTFORMAT <br/>
+```
+OUTPUTFORMAT <br/>
   NAME "geojson" <br/>
   DRIVER "OGR/GEOJSON" <br/>
   MIMETYPE "application/json; subtype=geojson" <br/>
@@ -156,7 +158,8 @@ In the layer or application metadata the following line should be added:
 
 Open Layers can also render GeoJSON features on a map. See the below code fragment for details:
 
-```var featureRequest = new ol.format.WFS().writeGetFeature({ 
+```
+var featureRequest = new ol.format.WFS().writeGetFeature({ 
    srsName: 'EPSG:3857', 
    featureNS: 'http://mapserver.gis.umn.edu/mapserver', 
           featurePrefix: 'ms', 
@@ -180,7 +183,8 @@ Open Layers can also render GeoJSON features on a map. See the below code fragme
 
 MapServer does provide the ability to filter features shown on the map. This is done by providing a Filter in XML format to the URL request. e.g.
 
-```http://demo.mapserver.org/cgi-bin/wfs?&VERSION=1.0.0&SERVICE=WFS
+```
+http://demo.mapserver.org/cgi-bin/wfs?&VERSION=1.0.0&SERVICE=WFS
   &REQUEST=GetFeature&TYPENAME=cities&Filter=<Filter>
   <PropertyIsEqualTo><PropertyName>NAME</PropertyName>
   <Literal>Halifax</Literal></PropertyIsEqualTo></Filter>
