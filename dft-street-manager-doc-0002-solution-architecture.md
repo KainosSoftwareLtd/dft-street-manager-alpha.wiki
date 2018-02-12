@@ -179,10 +179,6 @@ Requires common elements: security filters, API documentation.
 
 Exposes feeds of activity related to works. Will use a subscription based approach ([atom feed](https://en.wikipedia.org/wiki/Atom_(Web_standard))) so interested parties can see what has changed on their works.
 
-#### Authentication and Registration system
-
-TODO Steven - need detail on managed authentication solutions available
-
 ## Information view
 
 ### Information principles
