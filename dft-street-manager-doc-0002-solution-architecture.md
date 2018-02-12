@@ -285,6 +285,7 @@ _Useful links:_
 * [APVS ODP - GOV.UK node project](https://github.com/ministryofjustice/apvs/wiki) and [source](https://github.com/ministryofjustice/apvs-external-web)
 * [Node API generation with Typescript and Swagger](https://github.com/lukeautry/tsoa)
 * [turbolinks - preserve map state in browser with back/forward navigation](https://github.com/turbolinks/turbolinks)
+* [TypeScript/es6/es2015 blog](https://www.excella.com/insights/typescript-vs-es6-vs-es2015)
 
 ### Microservice approach
 
