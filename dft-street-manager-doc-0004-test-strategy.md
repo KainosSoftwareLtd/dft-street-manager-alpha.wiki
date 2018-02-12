@@ -41,6 +41,7 @@ A list of test activities that should occur during each sprint ceremony are list
 ### Backlog Grooming
 
 - Assure that the user stories can be adequately tested; use _specification by example_ for non-trivial business rules.
+- Agree testing approach/requirements for stories between testers/BAs/POs (ensures shared understanding for implementation and verification, so after testing sign off with PO is easier)
 - Highlight testing impacts on user story estimation
 
 ### Sprint Planning
