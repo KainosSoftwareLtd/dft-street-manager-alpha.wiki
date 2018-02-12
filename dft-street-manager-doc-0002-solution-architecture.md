@@ -78,18 +78,6 @@ API for handling all updates to works data, persisting into database. Works data
 
 Requires common elements: database change management, security filters, API documentation.
 
-**Party API**
-
-API for handling all updates to Person and Organisation data, persisting into database. Data will be modelled based on the [Universal Person and Organization Data Model](http://tdan.com/a-universal-person-and-organization-data-model/5014) approach. Separate to scale and manage independently as other systems may require party details, such as authentication and registration.
-
-Requires common elements: database change management, security filters, API documentation.
-
-**Task API**
-
-API for adding/checking tasks. Tasks are regularly scheduled, fragile external calls to integration points or long running jobs required by the system. They should record their status (created, in progress, completed, failed) and capable of re-running in case of failure. Only internal components should call the Task API.
-
-Requires common elements: database change management, API documentation.
-
 **Questions:**
 * Mapping Server questions:
     * Do we need one?
@@ -114,6 +102,41 @@ TODO DRAFT: Phil to review
 Scenarios show how the components of the solution collaborate on key behaviours of the solution.
 
 See [service design board](https://realtimeboard.com/app/board/o9J_k0YJdm4=/) for details on user scenarios and journeys.
+
+#### Tasks system
+
+![Tasks system containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-tasks-containers.png)
+
+[draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
+
+##### Services and responsibilities
+
+**Task API**
+
+API for adding/checking tasks. Tasks are regularly scheduled, fragile external calls to integration points or long running jobs required by the system. They should record their status (created, in progress, completed, failed) and capable of re-running in case of failure. Only internal components should call the Task API.
+
+Requires common elements: database change management, API documentation.
+
+
+#### Authentication and Registration system
+
+![Authentication and registration system containers](https://github.com/KainosSoftwareLtd/street-manager-c4-authentication-and-registration-system-containers.png)
+
+[draw.io diagram](https://drive.google.com/drive/folders/1rN2ICk93Sp8mmUJDu1EMs57X6XYcVL1B)
+
+##### Services and responsibilities
+
+**Registration and admin web**
+
+Separate front end for registration and user administration. Allows invited users from Undertakers and LHAs to register themselves and their organisation, with admin functions for managing their users and organisation details.
+
+Requires common elements: GDS styles, mapping Javascript, security filters.
+
+**Party API**
+
+API for handling all updates to Person and Organisation data, persisting into database. Data will be modelled based on the [Universal Person and Organization Data Model](http://tdan.com/a-universal-person-and-organization-data-model/5014) approach. Separate to scale and manage independently as other systems may require party details, such as authentication and registration.
+
+Requires common elements: database change management, security filters, API documentation.
 
 #### External mapping system
 
