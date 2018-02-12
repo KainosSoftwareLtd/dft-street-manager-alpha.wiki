@@ -72,12 +72,6 @@ Separate front end for serving undertaker HTML requests so that it can handle lo
 
 Requires common elements: GDS styles, mapping Javascript, security filters.
 
-**Work API**
-
-API for handling all updates to works data, persisting into database. Works data will use an event data model approach, so all updates to the works will be recorded as events.
-
-Requires common elements: database change management, security filters, API documentation.
-
 **Questions:**
 * Mapping Server questions:
     * Do we need one?
@@ -116,7 +110,6 @@ See [service design board](https://realtimeboard.com/app/board/o9J_k0YJdm4=/) fo
 API for adding/checking tasks. Tasks are regularly scheduled, fragile external calls to integration points or long running jobs required by the system. They should record their status (created, in progress, completed, failed) and capable of re-running in case of failure. Only internal components should call the Task API.
 
 Requires common elements: database change management, API documentation.
-
 
 #### Authentication and Registration system
 
