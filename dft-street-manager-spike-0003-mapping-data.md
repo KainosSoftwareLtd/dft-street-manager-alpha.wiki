@@ -155,8 +155,8 @@ In the layer or application metadata the following line should be added:
 Open Layers can also render GeoJSON features on a map. See the below code fragment for details:
 
 `var featureRequest = new ol.format.WFS().writeGetFeature({
-          srsName: 'EPSG:3857',
-          featureNS: 'http://mapserver.gis.umn.edu/mapserver',
+   srsName: 'EPSG:3857',
+   featureNS: 'http://mapserver.gis.umn.edu/mapserver',
           featurePrefix: 'ms',
           featureTypes: ['drawn_features'],
           outputFormat: 'geojson',
