@@ -127,6 +127,13 @@ Should we let this influence our choice of cloud?
 
 Hard to say much until chosen dev platform. Apart from using cache as a service for session.
 
+### Node implementation
+
+Useful links:
+* [Passport](http://passportjs.org/) - node auth library
+* [node-oauth2-server](https://github.com/oauthjs/node-oauth2-server) - [examples](https://github.com/oauthjs/express-oauth-server), [blog implementation](https://blog.cloudboost.io/how-to-make-an-oauth-2-server-with-node-js-a6db02dc2ce7)
+* [oauth2orize](https://github.com/jaredhanson/oauth2orize) - [examples](https://github.com/gerges-beshay/oauth2orize-examples), [blog implementation](https://rwlive.wordpress.com/2014/05/26/oauth2-authorization-grant-flow-using-oauth2orize-express-4-and-mongojs/)
+
 ## Credentials for systems integration
 
 For API integrations with e.g. works planning systems, we need to check that the server calling us does represent the organisation that it claims to.
