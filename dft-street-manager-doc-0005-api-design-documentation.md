@@ -2,6 +2,10 @@
 
 ###### Author(s) - Steven Alexander
 
+GDS have published API data and technical standards, our service should follow these were possible:
+* [Standards](https://www.gov.uk/guidance/gds-api-technical-and-data-standards)
+* [Blog](https://gdstechnology.blog.gov.uk/2018/02/13/developing-cross-government-api-data-and-technical-standards/)
+
 ### General guidelines for RESTful URLs
 * A URL identifies a resource. (A resource is a representation of some part of a business or problem domain)
 * URLs should include nouns, not verbs.
