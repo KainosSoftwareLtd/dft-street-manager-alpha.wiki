@@ -97,9 +97,11 @@ The Hub stores all works where one or both participants organisation is using St
 
 For each incoming EToN message:
 
-1. Hub determines whether the recipient is using EToN or Street Manager.
-2. If Street Manager, then Hub saves an equivalent Street Manager event with sender, recipient and copy recipients as specified by the EToN message.
-3. If EToN, then Hub just delivers the message. 
+1. Hub determines from config whether the main recipient is currently using EToN or Street Manager.
+2. If Street Manager, and the current copy of the message is the one for the main recipient, then Hub saves an equivalent Street Manager event with sender, recipient and copy recipients as specified by the EToN message.
+3. If EToN, then Hub just forwards the message. 
+
+Note that the Hub may receive multiple copies of the same EToN message, because of copy recipients, but it only loads the message once into Street Manager.
 
 The Hub subscribes to events in Street Manager, using the same Street Manager subscription API that organisation API clients use. For each new Street Manager event:
 
@@ -131,3 +133,16 @@ Turns Street Manager JSON into EToN XML and queues for sending.
 **EToN Sender Worker**
 
 Sends messages to recipients still on EToN on behalf of senders already on Street Manager.
+
+### Container implementations
+
+The EToN Receiver Service may be implemented as a Lambda triggered by API Gateway. The worker containers may be implemented by Lambdas triggered by CloudWatch Events. (SQS does not trigger Lambdas; SQS queues have to be polled.) It is important to set maximum concurrency on these lambdas so that they do not dogpile the Street Manager API and database.
+
+Fallback: k8s containers.
+
+### Config Database
+
+Table comprising EToN organisation, EToN district, SM organisation, SM district, flag indicating whether that district is on EToN or SM, SM credentials, plus, if still on EToN, true EToN address. There must be one row for every EToN district.
+
+This could be implemented as a simple PostgreSQL RDS instance, with indexes on both the EToN organisation and district and the SM organisation and district. Alternatively it could be implemented as a pair of DynamoDB tables (one clustered by EToN organisation and district and the other by SM organisation and district) with sufficient RCU provisioning.
+
