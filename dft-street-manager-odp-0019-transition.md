@@ -89,6 +89,8 @@ As more organisations transition to Street Manager, the Street Manager run team 
 
 ### Summary
 
+![Transition Hub Containers](images/street-manager-c4-transition-hub-system-containers.png)
+
 The Hub stores all works where one or both participants organisation is using Street Manager, in Street Manager. Where both participants organisations are using EToN, the Hub just forwards EToN messages. The Hub has no long-term storage for works and messages, but does not store.
 
 For each incoming EToN message:
