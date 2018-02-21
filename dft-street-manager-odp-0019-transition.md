@@ -12,31 +12,27 @@ This is what we mean by the transition problem.
 
 This ODP describes the challenges of staggered transition and engineering options for Street Manager to ease those problems.
 
-A reduced set of problems apply as organisations move between successive versions of the Street Manager API as DfT tightens the data contract on organisations. These are dealt with using [API Versioning](???).
+Some of the challenges of transition to Street Manager also apply as organisations move between successive versions of the Street Manager API as DfT tightens the data contract on organisations. So one option discussed below is to separate the problem of centralization from the problem of tightening the data contract.
 
-## Problems for organisations during a staggered Transition
+## Problems for organisations during a staggered transition
 
-Start with the assumption of no support for a staggered transition, where production Street Manager supports EToN processes (permitting, noticing) only if _both_ interlocutors are using it as a system of record.
+Start with the assumption of no support for a staggered transition, where production Street Manager supports works processes (permitting, noticing) only if _both_ interlocutors are using it as a system of record. Then organisations face the following changes.
 
 1. Routing. Each organisation needs to know whether its interlocutor has moved over to Street Manager or not. Promoters instigate the EToN process; authorities just need to continue each case in the system it started in.
-2. Fragmented view. Each authority that has moved over will deal with a mix of promoters that have moved over (case managed in Street Manager) and those that have not (case managed in legacy EToN tools). The authorities somehow have to bring these two data sets together, e.g. to check occupancy of the highway. Utilities may also need to maintain a single view.
-3. Differing data standards. We have assumed that EToN 6 will still be used alongside Street Manager, but Street Manager will have stricter data contracts. Each organisation will have to support both data contracts.
+2. Differing data representations: dealing with both XML for EToN and JSON for Street Manager
+3. Fragmented view. Each authority that has moved over will deal with a mix of promoters that have moved over (case managed in Street Manager) and those that have not (case managed in legacy EToN tools). The authorities somehow have to bring these two data sets together, e.g. to check occupancy of the highway. Utilities may also need to maintain a single view.
+4. Differing data standards. We have assumed that EToN 6 will still be used alongside Street Manager, but Street Manager will have stricter data contracts. Each organisation will have to support both data contracts.
 
-## SM support Options
+## Transition support
 
-In the following, by "legacy EToN package", we mean EToN packages as they currently function, with no SM API integration.
+In the following, by "legacy EToN package", we mean EToN packages as they currently function, with no SM API integration. DfT could decide to provide the following kinds of support.
 
-### Routing
+### Routing and translation
 
-SM can act as a message switch and as a protocl translator between SM and EToN messages.
+SM can act as a message switch and as a protocol translator between SM and EToN messages.
 
 * Where neither party to a case uses SM API/UI, SM forwards messages.
 * Where one party (X) to a case uses SM API/UI (Y) and the other uses legacy EToN package, SM acts as an EToN package for Y, delivering messages to X based on Y's SM API calls, and updating the state of works in SM based on X's messages.
-* Where both parties to a case use SM API/UI), no special behaviour.
-
-Where SM is a forwarder, it introduces an extra hop, whose unavailability and delay would have to be managed. Moreover, SM would need to deal with failures in receiving EToN systems, by retrying.
-
-This option requires SM to support differing data standards, as discussed  [below](#accommodating-differing-data-standards).
 
 ### Unified view
 
@@ -56,22 +52,19 @@ Both options require SM to support differing data standards, as discussed  [belo
 
 ### Accommodating differing data standards
 
-There are three possible kinds of differences between EToN data and SM data:
-
-1. Different format with same rules, including renamings. These are trivial and are not discussed further, here.
-2. New rules are tighter than old rules. Variants include making a message field mandatory, making a free text field into an enumeration.
-3. New rules are looser than old rules. E.g. dispensing with a field altogether. (We have no instances so far, but it could happen.)
-
-Note that a new version of the SM API will introduce issues 2 and 3, and they cannot be avoided.
-
 For supporting theory, see [Liskov Substitution Principle](https://en.wikipedia.org/wiki/Liskov_substitution_principle).
 
-During the staggered transition, there are some unavoidable constraints:
+Leaving aside translation between representations, there are two possible types of difference between EToN data and Street Manager data, which apply equally well to successive versions of the Street Manager API.
+
+1. New rules are tighter than old rules. Variants include making a message field mandatory, making a free text field into an enumeration.
+2. New rules are looser than old rules. E.g. dispensing with a field altogether. (We have no instances so far, but it could happen.)
+
+During transition, there are some unavoidable constraints:
 
 * Recipients of messages cannot _rely_ on tighter rules until everybody is able to send according to those rules. Example: accept free text rather than enumerated values. (Strictly speaking, a recipient can "flip" when it knows all its possible senders are sending according to the new rules. For example, a water company deals with a subset of authorities.)
 * Senders cannot _rely_ on looser rules until all receivers are able to accommodate those rules. Example: continue to send some value for an old mandatory field. (Strictly speaking, a sender can "flip" when it knows all its possible receivers can cope.)
 
-According to these contraints, then, let U be the data schema that "just" permits both old rules and new rules (e.g. includes all fields in either). If SM is to act as a message switch, it must be able to store data that conforms to U and to reformat as needed.
+Let U be the data schema that "just" permits both old rules and new rules (e.g. includes all fields in either). Then Street Manager must be able to store data that conforms to U and to translate as needed.
 
 |Sender|Receiver|SM translation|
 |-------------|------------|-------------|
@@ -80,14 +73,57 @@ According to these contraints, then, let U be the data schema that "just" permit
 |New(U)|Old|Formatting only|
 |New|New|None|
 
-When organisations have all "flipped" then SM can enforce the new model on them all. Note that SM will retain history, so that its internal schema will still be U.
+When organisations have all "flipped" then Street Manager can enforce the new model on them all. Note that Street Manager will retain history, so that its internal schema will still be U.
 
-### Technical Design
+## Technical Design
 
-This design gives routing and interoperation.
+This design gives routing and interoperation. It does not store a "unified view" of messages exchanged between EToN participants.
 
-The Hub stores all works where one or both participants organisation is using Street Manager, in Street Manager. Where both participants organisations are using EToN, the Hub just forwards EToN messages.
+### Pre-requisites
 
-Note that all production EToN instances sending messages to the Hub, regardless of their _real_ destination.
+1. To use the Hub all production EToN instances send messages to the Hub, regardless of their _real_ destination.
+2. Records for all EToN organisations and their districts have been created in Street Manager. 
+3. The Hub's config database of routing details and credentials is populated. This contains the SM IDs of all EToN organisation and EToN addresses of all SM organisations. It also stores credentials that it can impersonate Street Manager organisations in EToN and EToN organisations to Street Manager.
 
-It's a design with two pipelines: one for incoming EToN messages, and one subscribing to events in Street Manager.
+As more organisations transition to Street Manager, the Street Manager run team adjusts the routing details in the config database. We do not anticipate building a friendly UI for this.
+
+### Summary
+
+The Hub stores all works where one or both participants organisation is using Street Manager, in Street Manager. Where both participants organisations are using EToN, the Hub just forwards EToN messages. The Hub has no long-term storage for works and messages, but does not store.
+
+For each incoming EToN message:
+
+1. Hub determines whether the recipient is using EToN or Street Manager.
+2. If Street Manager, then Hub saves an equivalent Street Manager event with sender, recipient and copy recipients as specified by the EToN message.
+3. If EToN, then Hub just delivers the message. 
+
+The Hub subscribes to events in Street Manager, using the same Street Manager subscription API that organisation API clients use. For each new Street Manager event:
+
+1. The Hub determines which recipients of the event are still on EToN.
+2. For each such, the Hub translates to EToN XML and sends the message.
+
+### Containers
+
+**EToN Receiver Service**
+
+Accepts incoming EToN messages intended for any recipient, selects whether they are for organisations on Street Manager or EToN and queues them appropriately.
+
+**Street Manager Translator Worker**
+
+Turns EToN XML into Street Manager JSON and queues for loading into Street Manager.
+
+**Street Manager Sender Worker**
+
+Loads JSON into Street Manager acting on behalf of sender organisations still on EToN and recipient organisations already on Street Manager.
+
+**Street Manager Subscriber Worker**
+
+Subscribes for new Street Manager events on behalf of recipient organisations still on EToN. Queues them.
+
+**EToN Translator Worker**
+
+Turns Street Manager JSON into EToN XML and queues for sending.
+
+**EToN Sender Worker**
+
+Sends messages to recipients still on EToN on behalf of senders already on Street Manager.
