@@ -89,7 +89,7 @@ As more organisations transition to Street Manager, the Street Manager run team 
 
 ### Summary
 
-![Transition Hub Containers](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/street-manager-c4-transition-hub-system-containers.png)
+![Transition Hub Containers](https://raw.githubusercontent.com/wiki/KainosSoftwareLtd/dft-street-manager-alpha/images/street-manager-c4-transition-hub-system-containers.png)
 
 See also editable [draw.io diagram](https://drive.google.com/open?id=1y3aKyJAQl6C-W_R8RzZXZMDD4sCD0wwa)
 
