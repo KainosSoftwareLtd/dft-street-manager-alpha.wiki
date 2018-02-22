@@ -206,7 +206,22 @@ Overview of build pipeline, quality gates etc. will be outlined here, these will
 
 ### CI/CD Principles
 
-TODO Ali
+* Maintain a code repository
+* Ensure each microservice app to stored in its own dedicated repository
+* Treat config, and data, separately from the app code.  But all must be version controlled.
+* Automate the app build, from code into a self-contained, stateless container
+* Make the build self-testing
+* Every commit (to master) should be built and deployed
+* Build one container artefact per service, promote that identical artefact many times through all environments
+* Everyone in team should be encouraged to view build status, and troubleshoot issues
+* Ensure the build completes quickly
+* Fully automate the deployment of apps, config and data across all environments
+* Test artefacts in production-identical environments
+* Each microservice should form the unit of deployment.  ie, release built microservice containers (and their related config+data) independently from one another
+* Make it easy to access the latest builds
+
+
+
 
 ### Branching Strategy
 
