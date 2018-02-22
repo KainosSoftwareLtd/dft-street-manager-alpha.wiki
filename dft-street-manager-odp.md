@@ -36,6 +36,7 @@ This table lists the project technical discussions and decisions during Alpha:
 |0023|[Geoserver Containerisation](dft-street-manager-spike-0023-geoserver-containerisation)|DRAFT|Spike into how we containerisation Geoserver|
 |0398|[Managed authentication investigation AWS Cognito](dft-street-manager-spike-0398-aws-cognito)|DRAFT|Spike into AWS Cognito for managed authentication and authorisation|
 |0399|[Managed authentication investigation Google Firebase](dft-street-manager-spike-0399-google-firebase)|DRAFT|Spike into Google Firebase for managed authentication and authorisation|
+|0475|[CircleCI v1.0 and v2.0](dft-street-manager-spike-0475-circleci-v20)|DRAFT|Spike into CircleCI v2.0 implementation|
 
 ## Technical chores
 
