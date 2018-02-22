@@ -165,7 +165,7 @@ The right hand side of the figure shows the stack for the SM web interface. Note
 
 **Reporting DB**
 
-Read replica database of works data. Will allow limited access to specific users who require direct access to all works data (e.g. DfT Staticians). Other users may be allowed restricted access via SQL to custom views with limited work details. 
+Read replica database of works data. Will allow limited access to specific users who require direct access to all works data (e.g. DfT Staticians). Other users may be allowed restricted access via SQL to custom views with limited work details.
 
 NOTE: Initially we will use a single read replica for both reporting and subscriptions but this may change if load is too heavy from either.
 
@@ -242,7 +242,9 @@ This model is based of the "DVSA MOT Code Workflow - 27/02/2017" whitepaper.
 
 ### Workflow
 
-TODO diagram Ali
+![System context](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/workflow-diagram.png)
+
+[draw.io diagram](https://drive.google.com/file/d/1RQQhIUppVqba22gfIiQuttYqZNOFUhk6)
 
 TODO description of gates Ali
 
