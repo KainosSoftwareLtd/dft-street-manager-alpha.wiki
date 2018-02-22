@@ -220,9 +220,6 @@ Overview of build pipeline, quality gates etc. will be outlined here, these will
 * Each microservice should form the unit of deployment.  ie, release built microservice containers (and their related config+data) independently from one another
 * Make it easy to access the latest builds
 
-
-
-
 ### Branching Strategy
 
 The project will use a feature branch workflow:
@@ -242,7 +239,7 @@ This model is based of the "DVSA MOT Code Workflow - 27/02/2017" whitepaper.
 
 ### Workflow
 
-![System context](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/workflow-diagram.png)
+![Workflow](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/workflow-diagram.png)
 
 [draw.io diagram](https://drive.google.com/file/d/1RQQhIUppVqba22gfIiQuttYqZNOFUhk6)
 
@@ -274,7 +271,11 @@ TODO overview of how we will monitor the components: Steven
 
 #### System monitoring
 
-TODO - Alistair
+Real time monitoring solution will be build around Prometheus (metric collecting) and Grafana (visualization) stack. Both tools are well proven by Open Source community, but also used across other projects (SMART and DVSA MOT2 as an examples). These applications will be hosted inside Kubernetes cluster on dedicated workers to not interrupt any other environments. Kubernetes also comes with Heapster and cAdvisor enabled, which will allow us to get as deep as pod/container cpu/memory usage.
+
+![Example Grafana dashboard #1](https://grafana.com/api/dashboards/162/images/111/image)
+
+![Example Grafana dashboard #1](https://grafana.com/api/dashboards/162/images/114/image)
 
 #### Application logging
 
@@ -295,7 +296,12 @@ Error logging should also use a consistent form and allow tracing of errors to c
 
 The application will be storing important event data in the database, so logging will not be used for auditing, see [data model](dft-street-manager-spike-0004-data-model) for more details.
 
-TODO - Alistair, review and detail any managed log/aggregation services
+As for log aggregation we will use third party provider (due to the cost and complexity involved with building self hosted solution on our own). Kubernetes usually came with `fluend`, which essentially is a data collector for unified logging layer. It supports many plugins for datasources and outputs.
+
+Options we're looking at:
+* AWS hosted Elasticsearch Service (AES) + Kubernetes hosted Kibana - this stack is very well proven to work
+* Sumologic
+* Datadog
 
 #### Application monitoring
 
