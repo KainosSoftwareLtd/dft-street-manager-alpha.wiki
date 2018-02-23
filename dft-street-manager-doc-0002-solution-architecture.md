@@ -239,9 +239,47 @@ This model is based of the "DVSA MOT Code Workflow - 27/02/2017" whitepaper.
 
 ### Workflow
 
+High level overview of how we will work.
+
 ![Workflow](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/images/workflow-diagram.png)
 
 [draw.io diagram](https://drive.google.com/file/d/1RQQhIUppVqba22gfIiQuttYqZNOFUhk6)
+
+#### Microservices, containers and repositories
+To maintain separation of concerns and make our deployment/release process flexible, we will have a container per component/service in the solution. Source code, configuration templates and charts will be stored in separate repositories.
+
+Separate repositry will be used to control the configuration, state and secrets for the infrastrucute solution.
+
+Githooks and webhooks against these repositories are used to trigger builds on CI.
+
+#### Build
+
+Images should be built consistently, so dependencies should be resolved and fixed at point of build. This is done for node with npm shrinkwrap which generates a file fixing the npm install to specific dependency versions. This should be done as part of development each time package.json is updated, to ensure all developers as well as images use the exact same versions of packages.
+
+On each commit to ANY branch the image is build and tested.
+
+On pull request, test merge is being performend before building and testing the image.
+
+On each commit to develop branch the image is build and tagged twice:
+
+* develop version tag is calculated using `git rev-parse HEAD` - this will use actuall commit SHA
+* latest
+
+Once we're ready to release, a proper version git tag will be created ("v1.0.1"), added to already build image and promoted across environments.
+
+#### Tagging
+
+The "develop" tagged image is used as the latest current version of the image to be deployed as part of automated builds to the Development environment, in the develop branch docker-compose.yml all referenced images will use that tag.
+
+The version number tagged image, "v1.0.1", is used as a historic fixed version for traceability, so for specific releases the tagged master docker-compose.yml will reference specific versioned images. This means we have a store of built versioned images which can be deployed on demand to re-create and trace issues.
+
+All containers for microservices will be versioned independently using [SEM](https://semver.org) approach.
+
+#### Container repositories
+
+All containers will be build with Twelve-Factor App methodology approach. Because of this, we can use the public Docker Hub repository (secrets content will be passed as environmental variables). Docker Hub supports hosting and building images from public repositories, with builds triggered either manually by API (preferred, to keep in control by our CI) or GitHub service.
+
+If we need to have a private image repository, this is possible by using Cloud Platform specific services (AWS Elastic Container Repositor).
 
 TODO description of gates Ali
 
