@@ -4,13 +4,9 @@
 
 ### Summary threat model
 
-TODO data flow diagram Steven/Ali/Phil
-
-TODO summarise and link gdoc - Phil
+See the notes from the Threat Modelling workshop [here](https://drive.google.com/drive/folders/1vlr1MK9X_9fBB09_1xiPNijnGZoXd7ye).
 
 ### Registration and authentication
-
-TODO diagram Steven/Ali/Phil
 
 #### User registration
 
@@ -83,6 +79,10 @@ Files uploaded should have the following checks performed:
 * Rate limiting on upload endpoints
 * Files should be uploaded first to quarantine zone then virus scanned before being added to main store and allowed to be downloaded by other users
 * A regular virus scan of files should be performed on file store using up to date definitions to catch files which passed initial scan
+
+### Data flow diagram
+
+TBC data flow diagram (see [here](https://www.owasp.org/index.php/Application_Threat_Modeling#Data_Flow_Diagrams) for example).
 
 ## References
 
