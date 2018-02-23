@@ -300,7 +300,7 @@ Common attacks and specific areas of concern are highlighted in the [Security Ov
 
 Both web and API components will need to performance tested to ensure it meets the expected load on the service. Performance testing will be carried out regularly as part of automated testing, so not all left immediately prior to releases.
 
-TODO define response time targets - Steven/Phil
+TBC Response time targets - required before specific performance testing starts
 
 Since Street Manager is not replacing a centralized system, we do not know what demand we will face. However, we know that organisations will transition over a period of months, so we expect to have time to react. We will focus our end of sprint and release testing on finding our throughput headroom (within response time requirements) and where in the architecture our current constraint lies.
 
