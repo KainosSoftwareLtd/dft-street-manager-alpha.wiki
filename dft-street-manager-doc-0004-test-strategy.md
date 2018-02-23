@@ -187,7 +187,21 @@ Full details are documented in the section below on cross-browser testing.
 
 As part of regular builds, the browser tests should be run against a range of browsers and devices (based on user survey results) using a testing platform (SauceLabs/Browserstack).
 
-TODO: document supported browsers and devices
+#### Supported devices
+
+Based on user survey responses and [GOV.UK Service Manual browser requirements](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in).
+
+* Windows	
+   * Internet Explorer 11	
+   * Edge (latest versions)	
+   * Google Chrome (latest versions)	
+   * Mozilla Firefox (latest versions)
+* macOS	
+   * Safari 9+	
+   * Google Chrome (latest versions)	
+   * Mozilla Firefox (latest versions)
+
+Excluding earlier versions of IE due to security concerns and lack of users reporting using it. Mobile devices excluded as currently only Planners/HA noticing officers are based in offices using desktop/laptop, site will use standard GDS styles and be responsive if this changes later.
 
 ## Accessibility
 
