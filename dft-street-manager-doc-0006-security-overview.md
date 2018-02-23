@@ -26,17 +26,13 @@ For further details see [ODP - Registration and Authentication](dft-street-manag
 
 #### User Authentication
 
-TODO - Steven/Phil
-
-For further details see [ODP - Registration and Authentication](dft-street-manager-odp-0001-reg-and-authn)
+For details see [ODP - Registration and Authentication](dft-street-manager-odp-0001-reg-and-authn)
 
 #### API caller registration and authentication
 
-TODO Ali
+Registered organisations will be able to attach an authentication token to the header of API requests, which will authenticate and provide authorisation details about the API caller.
 
 ### Authorisation
-
-TODO Phil
 
 For further details see [ODP - Authorisation](dft-street-manager-odp-0018-authorisation)
 
