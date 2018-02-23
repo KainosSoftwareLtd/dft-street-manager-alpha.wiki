@@ -1,6 +1,6 @@
 # Security
 
-
+Full details documented in [Security Overview](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0006-security-overview).
 
 ## Useful resources
 
