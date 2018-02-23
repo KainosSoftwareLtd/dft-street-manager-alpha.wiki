@@ -71,24 +71,13 @@ Separate front end for serving undertaker HTML requests so that it can handle lo
 
 Requires common elements: GDS styles, mapping Javascript, security filters.
 
-**Questions:**
-* Mapping Server questions:
-    * Do we need one?
-_**SA** - "Assuming yes"_
-    * Do we need to expose WMS layers publicly?
-_**Phil** - "Public net - yes. Call to WMS/WFS could be from client-side tool. Unlike for RESTful APIs, which will always be server with a cert (and TBD white-listed IP address). We need a scenario about securing calls to WMS/WFS."_
-    * How do we authenticate requests?
-_**SA** - "GeoServer/MapServer supports using [authentication](http://docs.geoserver.org/stable/en/user/security/auth/providers.html) and if necessary we can put a whitelisting load balancer infront of it"_
-    * GeoServer vs MapServer
-_**SA** - "Assuming GeoServer"_
-* Do we need to expose the Work API?
-_**SA** - "Assuming all UI components need API"_
-* Should we design for handling EToN messages now?
-_**SA** - "Assuming no"_
-* Do we need a Task queue or can we just use DB with worker approach?
-_**SA** - "Assuming simple solution for Solution Architecture, queue for estimation"_
+**Work API**
 
-TODO DRAFT: Phil to review
+API for handling works interactions.
+
+**External Work API Gateway**
+
+Exposes specific work API functions to external users, such as GeoJSON mapping requests for client browser mapping and external API integration for works events.
 
 ##### Scenarios
 
