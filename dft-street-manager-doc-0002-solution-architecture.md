@@ -269,7 +269,26 @@ All containers will be build with Twelve-Factor App methodology approach. Becaus
 
 If we need to have a private image repository, this is possible by using Cloud Platform specific services (AWS Elastic Container Repositor).
 
-TODO description of gates Ali
+#### Quality gates
+
+**Gate 1 - Developer merge requests**
+* Code review by developer/Tech Lead not involved in changes
+* Code quality/Build/Unit tests must pass against feature branch
+* additional tests, such as UI/Performance tests must pass locally on reviewers machine
+
+**Gate 2 - CI**
+* Builds and tests the Code
+* Tags build artifacts to allow tracing back to commit/build
+* Deploys build artifacts to appropiate environment
+* Triggers appropiate test runs, such as UI cross browser/Performance/Security/Accessibility
+
+**Gate 3 - Deployment to staging**
+* Promotes release to separated staging/production environment
+* Manual operation, requires approval
+* Triggers appropiate test runs, such as smoke tests
+
+**Gate 4 - Deployment to production**
+* Manual operation to promote staging release to production for live use, requires approval
 
 ### Build pipeline
 
