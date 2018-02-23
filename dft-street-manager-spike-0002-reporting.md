@@ -2,6 +2,8 @@
 
 The different parties using Street Manager need the ability to report on the data being captured by the solution.
 
+For full details see [Solution Architecture](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0002-solution-architecture#reporting-and-archive-system).
+
 ## Types of reports
 
 * Real time - access to real time data about what is going on with the road network, either locally or nationally (provides a single view of truth, not currently available)
