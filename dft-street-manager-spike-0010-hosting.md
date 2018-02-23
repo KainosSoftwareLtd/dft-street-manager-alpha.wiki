@@ -190,7 +190,3 @@ Disadvantages:
 * *Node JS Web and Java Dropwizard/Spring Boot API* - Javascript on the frontend, Java on the backend. Good access to GDS resources via Node, uses Java for the more complex logic with static typing and access to all Java libraries. Issues around using multiple main languages (complexity and deployment). Note there is a requirement to support SOAP endpoints for legacy messages which Spring Boot is a better fit than Dropwizard, example code [here](https://github.com/stevenalexander/spring-boot-soap-example)
 * *Java play/dropwizard/spring boot* - pure Java stack, using one or more frameworks (e.g. Play for frontend, Dropwizard for API). Only Javascript for client side mapping. Good static typing, metrics, testing and library access, lots of experience in team and company in developing and deploying Java applications. Issues around using GDS resources (GDS templates for play out of date and dropwizard for UI is clunky).
 * *Python* - pure Python flask stack. Only Javascript for client side mapping. Advantage is this is the same stack as Land Registry. Potential issues around the dynamically typed language and lack of OOB metrics offerings
-
-### Conclusion
-
-TODO
