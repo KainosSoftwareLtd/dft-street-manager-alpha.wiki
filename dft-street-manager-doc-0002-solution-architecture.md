@@ -83,7 +83,7 @@ Exposes specific work API functions to external users, such as GeoJSON mapping r
 
 Scenarios show how the components of the solution collaborate on key behaviours of the solution.
 
-See [service design board](https://realtimeboard.com/app/board/o9J_k0YJdm4=/) for details on user scenarios and journeys.
+See [service design board](https://app.mural.ly/t/streetmanager9521/m/streetmanager9521/1518800040421/6e4f29f78e233b5c54cafc1eca36f07c73020c47) for details on user scenarios and journeys.
 
 #### Tasks system
 
