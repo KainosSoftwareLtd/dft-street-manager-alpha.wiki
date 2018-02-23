@@ -310,10 +310,6 @@ This will involve engaging with the performance platform team, agreeing what met
 
 Technically the metrics will be sent as a regular task (daily or monthly) via an API call.
 
-### Monitoring and Logging
-
-TODO overview of how we will monitor the components: Steven
-
 #### System monitoring
 
 Real time monitoring solution will be build around Prometheus (metric collecting) and Grafana (visualization) stack. Both tools are well proven by Open Source community, but also used across other projects (SMART and DVSA MOT2 as an examples). These applications will be hosted inside Kubernetes cluster on dedicated workers to not interrupt any other environments. Kubernetes also comes with Heapster and cAdvisor enabled, which will allow us to get as deep as pod/container cpu/memory usage.
@@ -356,8 +352,6 @@ All components should expose:
 * `/metrics` endpoint which returns Node application metrics such as CPU/memory usage and (using [appmetrics](https://github.com/RuntimeTools/appmetrics))
 
 Each component should implement these consistently, so they can be used in monitoring the same for all existing and new components.
-
-TODO - Alistair to review
 
 ## Development principles
 
