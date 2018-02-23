@@ -292,7 +292,7 @@ If we need to have a private image repository, this is possible by using Cloud P
 
 ### Build pipeline
 
-TODO diagram Ali
+TBC after CI spike.
 
 ## Operations view
 
