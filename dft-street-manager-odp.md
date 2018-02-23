@@ -11,18 +11,14 @@ This table lists the project technical discussions and decisions during Alpha:
 |Ref|Name|Status|Purpose|
 |-------------|------------|-------------|------------|
 |0000|[Technical Overview](dft-street-manager-spike-0000-technical-overview)|DONE|Technical overview for Alpha|
-|0001|[Registration and Authentication](dft-street-manager-odp-0001-reg-and-authn)|DRAFT|How we will verify the identity of our users and which user we are really talking to|
-|0002|[Reporting](dft-street-manager-spike-0002-reporting)|TODO|How we provide reporting access to the various users|
-|0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|TODO|Where we get mapping data and how we use it|
-|0004|[Data model and standards](dft-street-manager-spike-0004-data-model)|TODO|High level data model and basic data standards and conventions|
-|0005|[Auditing](dft-street-manager-spike-0005-auditing)|TODO|Auditing NFRs and basic approach|
+|0001|[Registration and Authentication](dft-street-manager-odp-0001-reg-and-authn)|DONE|How we will verify the identity of our users and which user we are really talking to|
+|0002|[Reporting](dft-street-manager-spike-0002-reporting)|DONE|How we provide reporting access to the various users|
+|0003|[Mapping data](dft-street-manager-spike-0003-mapping-data)|DONE|Where we get mapping data and how we use it|
+|0004|[Data model and standards](dft-street-manager-spike-0004-data-model)|DONE|High level data model and basic data standards and conventions|
 |0006|[Leaflet vs OpenLayers](dft-street-manager-spike-0006-leaflet-openlayers)|DONE|Spike comparing Leaflet and OpenLayers for mapping|
-|0007|[Data retention and archiving](dft-street-manager-spike-0007-archiving)|TODO|Covers the general approach for what data we will keep and how we will archive data|
-|0008|[Continuous deployment approach](dft-street-manager-spike-0008-ci)|TODO|CI pipeline and environment deployment approach|
-|0009|[Attachments](dft-street-manager-spike-0009-attachments)|TODO|Attachments and images|
-|0010|[Hosting](dft-street-manager-spike-0010-hosting)|DRAFT|Hosting comparison for Beta|
-|0011|[Data analytics and performance metrics](dft-street-manager-spike-0011-analytics-performance)|DRAFT|How we perform data analysis and capture performance metrics|
-|0012|[Security](dft-street-manager-spike-0012-security)|DRAFT|Proposed approach for security testing and countermeasures in Beta|
+|0010|[Hosting](dft-street-manager-spike-0010-hosting)|DONE|Hosting comparison for Beta|
+|0011|[Data analytics and performance metrics](dft-street-manager-spike-0011-analytics-performance)|DONE|How we perform data analysis and capture performance metrics|
+|0012|[Security](dft-street-manager-spike-0012-security)|DONE|Proposed approach for security testing and countermeasures in Beta|
 |0013|[Kubernetes on AWS](dft-street-manager-spike-0013-k8s-aws)|TODO|Kubernetes on AWS PoC|
 |0014|[Kubernetes on GCP](dft-street-manager-spike-0014-k8s-gcp)|TODO|Kubernetes on GCP PoC|
 |0015|[Google App Engine](dft-street-manager-spike-0015-google-app-engine)|TODO|Google App Engine PoC|
