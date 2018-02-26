@@ -10,4 +10,4 @@ Formal documentation produced for project compliance and assessment.
 |[Test strategy](dft-street-manager-doc-0004-test-strategy)|DONE|
 |[API design and documentation](dft-street-manager-doc-0005-api-design-documentation)|DONE|
 |[Security overview](dft-street-manager-doc-0006-security-overview)|DONE|
-[UX Prototype](dft-street-manager-chore-0000-ux-prototype)|UX prototype for sharing and demonstrating designs|DONE|
+[UX Prototype](dft-street-manager-chore-0000-ux-prototype)|DONE|
