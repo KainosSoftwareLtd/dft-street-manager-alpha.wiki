@@ -18,6 +18,9 @@ With Open Design Proposals we gain the following:
 * Documentation of design decisions in the context the decisions were taken - New people joining the project can see not just What decision was made but Why
 * Peer review - Moving away from a central architecture model to a community driven model allows the pool of talent within the project to contribute to decisions Open Design Proposals are a way of "Open Sourcing" Our design.
 
+
+[Template for ODPs](example-template)
+
 ## Progress during Alpha
 
 This table lists the project technical discussions and decisions during Alpha:
