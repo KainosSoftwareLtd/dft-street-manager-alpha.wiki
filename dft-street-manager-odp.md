@@ -46,10 +46,10 @@ This table lists the project technical discussions and decisions during Alpha:
 |0020|[Mapping - WMS/WFS data](dft-street-manager-spike-0020-wms-wfs)|DONE|Investigation of serving work data as WMS/WFS|
 |0021|[Subscriptions](dft-street-manager-spike-0021-subscriptions)|TODO|Spike into how to provide subscriptions for notifications|
 |0022|[Localisation](dft-street-manager-spike-0022-localisation)|DONE|Spike into how we localise the service for  Welsh language support|
-|0023|[Geoserver Containerisation](dft-street-manager-spike-0023-geoserver-containerisation)|DRAFT|Spike into how we containerisation Geoserver|
+|0023|[Geoserver Containerisation](dft-street-manager-spike-0023-geoserver-containerisation)|DONE|Spike into how we containerisation Geoserver|
 |0398|[Managed authentication investigation AWS Cognito](dft-street-manager-spike-0398-aws-cognito)|DONE|Spike into AWS Cognito for managed authentication and authorisation|
 |0399|[Managed authentication investigation Google Firebase](dft-street-manager-spike-0399-google-firebase)|DONE|Spike into Google Firebase for managed authentication and authorisation|
-|0475|[CircleCI v1.0 and v2.0](dft-street-manager-spike-0475-circleci-v20)|DRAFT|Spike into CircleCI v2.0 implementation|
+|0475|[CircleCI v1.0 and v2.0](dft-street-manager-spike-0475-circleci-v20)|DONE|Spike into CircleCI v2.0 implementation|
 
 ## Technical chores
 
