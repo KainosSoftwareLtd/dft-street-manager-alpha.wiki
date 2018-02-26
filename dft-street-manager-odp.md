@@ -1,10 +1,24 @@
-# Department of Transport - Street Manager
-
-This is a DfT project with the vision:
-
-#### To transform the planning, management and communication of street works	through open data and intelligent services to minimise disruption and improve journeys for the public.
-
 # Spikes and ODPs
+
+Design decisions are informed by _spikes_ and _open design proposals_.
+
+## Spikes
+
+Spikes are bounded-effort practical experiments to answer a single question. Spikes should about one question, either about the solution itself (such as "how to manage session state") or tooling used in building the solution (such "what automated static analysis is useful on this project").
+
+The output of a spike is demonstrable, both to the team and to any other stakeholders, which brings visibility to the research and architectural efforts, and also helps build collective ownership and shared responsibility for decision-making.
+
+## Open Design Propoals
+
+Open Design Documents are designed to be a documentation format like RFCs for the internet or PEPs for the Python language to define changes in the architecture of the project. Anyone on the project can be an author of a design proposal and anyone can edit a design proposal until it is agreed.
+
+With Open Design Proposals we gain the following:
+
+* Buy in for design changes - As anyone can edit these anyone can take part and are more likely to accept design decisions
+* Documentation of design decisions in the context the decisions were taken - New people joining the project can see not just What decision was made but Why
+* Peer review - Moving away from a central architecture model to a community driven model allows the pool of talent within the project to contribute to decisions Open Design Proposals are a way of "Open Sourcing" Our design.
+
+## Progress during Alpha
 
 This table lists the project technical discussions and decisions during Alpha:
 
