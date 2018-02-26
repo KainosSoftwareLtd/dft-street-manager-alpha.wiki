@@ -1,4 +1,4 @@
-## Documentation
+# Documentation
 
 Formal documentation produced for project compliance and assessment.
 
