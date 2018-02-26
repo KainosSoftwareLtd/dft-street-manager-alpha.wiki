@@ -40,12 +40,12 @@ This table lists the project technical discussions and decisions during Alpha:
 |0014|[Kubernetes on GCP](dft-street-manager-spike-0014-k8s-gcp)|DONE|Kubernetes on GCP PoC|
 |0015|[Google App Engine](dft-street-manager-spike-0015-google-app-engine)|DONE|Google App Engine PoC|
 |0016|[Azure App Services](dft-street-manager-spike-0016-azure-app-services)|DONE|Azure App Services PoC|
-|0017|[Kubernetes on GKE](dft-street-manager-spike-0017-k8s-gke)|TODO|GKE (Kubernetes-As-A-Service on Google) PoC|
+|0017|[Kubernetes on GKE](dft-street-manager-spike-0017-k8s-gke)|DONE|GKE (Kubernetes-As-A-Service on Google) PoC|
 |0018|[Authorisation](dft-street-manager-odp-0018-authorisation)|DRAFT|Access policies and their enforcement|
 |0019|[Transition suppport](dft-street-manager-spike-0019-transition)|DONE|Options for supporting transition to SM|
 |0020|[Mapping - WMS/WFS data](dft-street-manager-spike-0020-wms-wfs)|DONE|Investigation of serving work data as WMS/WFS|
 |0021|[Subscriptions](dft-street-manager-spike-0021-subscriptions)|TODO|Spike into how to provide subscriptions for notifications|
-|0022|[Localisation](dft-street-manager-spike-0022-localisation)|DRAFT|Spike into how we localise the service for  Welsh language support|
+|0022|[Localisation](dft-street-manager-spike-0022-localisation)|DONE|Spike into how we localise the service for  Welsh language support|
 |0023|[Geoserver Containerisation](dft-street-manager-spike-0023-geoserver-containerisation)|DRAFT|Spike into how we containerisation Geoserver|
 |0398|[Managed authentication investigation AWS Cognito](dft-street-manager-spike-0398-aws-cognito)|DONE|Spike into AWS Cognito for managed authentication and authorisation|
 |0399|[Managed authentication investigation Google Firebase](dft-street-manager-spike-0399-google-firebase)|DONE|Spike into Google Firebase for managed authentication and authorisation|
