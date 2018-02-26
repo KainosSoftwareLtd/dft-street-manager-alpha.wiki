@@ -34,10 +34,3 @@ Useful links:
 * [EToN Specification](https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/181675/eton-6-technical-specification.pdf) - EToN technical specification PDF
 * [WebStorm Setup](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/WebStorm-Setup)
 * [BS7666 Spacial guidelines](https://www.agi.org.uk/agi-groups/standards-committee/bs7666-guidelines)
-## Open Design Proposals
-
-[Table of contents](dft-street-manager-odp)
-
-**Purpose**
-
-Open Design Documents are designed to be a documentation format like RFCs for the internet or PEPs for the Python language to define changes in the architecture of the project. Anyone on the project can be an author of a design proposal and anyone can edit a design proposal until it is agreed.
