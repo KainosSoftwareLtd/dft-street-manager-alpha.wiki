@@ -109,3 +109,12 @@ A directory is a service that maintains user authentication credentials, plus at
 Enterprise DBMS support ACLs at table or even row level. To exploit this, you need to pass the ID of the user or caller all the way down to the DBMS. In most cases, this prevents DB connections from being (fully) pooled, which in turn impedes scalability and performance. Moreover, it creates a tension for the physical schema: modelling data in a way that allows ACLs to represent the authorisation policy you want, versus modelling for efficient access.
 
 In practice, DB-level access control is almost never used by itself, but more often used as a back-stop enforcement of simple (coarse-grain) policies, in case controls further up the stack fail.
+
+### Recommendation
+
+Recommendation predicated on using Authentication-as-a-Service, such as AWS Cognito, and a reverse proxy such as ngingx managed by Kubernetes.
+
+* Manage user attributes in Directory, include organisation membership (single) and role membership.
+* Between Authentication Service and Reverse Proxy, arrange for user ID, organisation and role to be in the HTTP header.
+* Use logic inside individual services to decide and enforce access.
+
