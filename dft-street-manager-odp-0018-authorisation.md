@@ -33,7 +33,7 @@ There is no one model of division of trust that suits all organisations, or even
 
 It is conventional to think of authorisation policy as a [matrix](https://en.wikipedia.org/wiki/Access_Control_Matrix) where columns are subjects, rows are objects and the entries are the actions allowed for that subject over that object.
 
-We review the most common ways of modelling authorisation policies in term of the access control matrix.
+We reviewed the most common ways of modelling authorisation policies in term of the access control matrix.
 
 ### Role-based access control
 
@@ -69,30 +69,43 @@ Objects and users can be grouped as in access control lists, and roles can be us
 
 Capability schemes are often used between components of distributed systems, but rarely by end users, since they can be very hard to understand.
 
-## Implementation Options
+#### Recommendation
 
-Need agreement on requirement before suggesting package options or aaS options.
+Composite model:
 
-Implementation comprises decision and enforcement. Decision differs from "just another business rule", in that its implementation is an important attack target, and so is sometimes located in a trusted kernel that is harder to attach. Similarly, enforcement must address possible attempts to circumvent the decision logic.
+* At top level, apply restrictions between organisations. For example, future plans will be visible to other promoters but inspections will be visible only to the promoter and the authority.
+* Within each organisation, offer simple RBAC. The admin role initially conferred on the lead user for each organisation will be able to confer roles, including admin, on users within their own organisation. These roles will grant rights to view and update objects associated with that organisation.
+* Research the need for configurable RBAC. This would extend the simple model by allowing those with admin role to create roles from underlying permissions, for use within their own organisation.
+* So long as Street Manager remains, we do not recommend ACLs or other object-level controls beyond the organisation-level controls described above.
+
+## Implementation Options for Authorization
+
+Implementation comprises decision and enforcement. Decision differs from "just another business rule" in that its implementation is an important attack target. So it is often implemented in a trusted kernel that is harder to attack than most business rule implementations. Similarly, enforcement must address possible attempts to circumvent the decision logic.
 
 ### Inline with services
 
-Given the ID of their user (or caller) and given access to access control information such as group membership, which is often carried in a token from a directory, a service can implement decision and enforcement for itself. Much of the logic will be common to all service requests, so DRY calls for shared libraries across different services. Moreoever, developers must be disciplined not to couple authorisation logic with unrelated aspects of business logic. But finally, the implementation of authorisation policy is just as written with the same discipline as other kinds of business logic and so is roughly as vulnerable to attack.
+Given the ID of their user (or caller) and given access to access control information such as role membership, which is often carried in a token from a directory, a service can implement decision and enforcement for itself. Much of the logic will be common to all service requests, so there is an opportunity for shared libraries. (Moreover, developers must be disciplined not to couple authorisation logic with unrelated aspects of business logic.) But finally, the implementation of authorisation policy is just as written with the same discipline as other kinds of business logic and so is roughly as vulnerable to attack.
 
 ### Application service frameworks
 
-Most application service frameworks offer simple RBAC that is decoupled from the main service code. It is also widely used and (one hopes) thoroughly tested. But their implementations run in the same execution unit as the service itself and so it is hard to argue that they are very muchless vulnerable to attack than custom authorisation logic.
+Most application service frameworks offer an implementation of simple RBAC that is decoupled from bespoke service logic. It is also widely used and (one hopes) thoroughly tested. But they run in the same execution unit as the service logic itself, and so it is hard to argue that they are much less vulnerable to attack than custom authorisation logic.
 
 ### Proxies
 
-Most reverse proxies and API gateways can implement simple RBAC models. Owing to the techniques used to engineer them and their widespread use, it can be argued they are part of the "trusted kernel" and are less vulnerable to attack than the services they protect. 
+Most API gateways can implement simple RBAC models. Owing to the techniques used to engineer them and their widespread use, it can be argued they are part of the "trusted kernel" and are less vulnerable to attack than the services they protect. 
 
-### Peer authorization services
+Reverse proxies may not implement RBAC by themselves, but allow developers to write plug-ins. Again, it is possible to argue that these implementations are less vulnerable to attack than code running in normal application services.
 
-Access decision can be written as a separate service. This is called by whatever does enforcement, typically the called service itself, or a proxy. This can be written in custom code, so any kind of policy can be implemented. Provided this service is written with more rigorous techniques and/or different tools from the other business logic in the solution, it is possible to make a "trusted kernel" argument that this reduces vulnerability.
+### Access decision service as just another service
+
+Access decision can be written as a separate service. This is called by whatever does enforcement, typically the called service itself, or a proxy. The access decision service can be written in general purpose languages, so any kind of policy can be implemented. Provided this service is written with more rigorous techniques and/or different tools from the other business logic in the solution, it is possible to make a "trusted kernel" argument that it reduces vulnerability.
+
+### Directory
+
+A directory is a service that maintains user authentication credentials, plus attributes about the user. These details can often include role and group memberships. Directory services are often integrated with session token generation, so that session tokens can contain role memberships for that user. (Or in some cases, tokens are opaque but can be used to look up memberships.) A directory service can thus provide information that can be used in access decisions, but by itself it is not a complete solution for access decision, and cannot do access enforcement.
 
 ### DBMS ACLs
 
 Enterprise DBMS support ACLs at table or even row level. To exploit this, you need to pass the ID of the user or caller all the way down to the DBMS. In most cases, this prevents DB connections from being (fully) pooled, which in turn impedes scalability and performance. Moreover, it creates a tension for the physical schema: modelling data in a way that allows ACLs to represent the authorisation policy you want, versus modelling for efficient access.
 
-In practice, DB-level access control is almost never used by itself, but more often used as a back-stop to enforce simple (coarse-grain) policies.
+In practice, DB-level access control is almost never used by itself, but more often used as a back-stop enforcement of simple (coarse-grain) policies, in case controls further up the stack fail.
