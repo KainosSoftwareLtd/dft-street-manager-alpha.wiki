@@ -44,9 +44,10 @@ This table lists the project technical discussions and decisions during Alpha:
 |0018|[Authorisation](dft-street-manager-odp-0018-authorisation)|DONE|Access policies and their enforcement|
 |0019|[Transition suppport](dft-street-manager-spike-0019-transition)|DONE|Options for supporting transition to SM|
 |0020|[Mapping - WMS/WFS data](dft-street-manager-spike-0020-wms-wfs)|DONE|Investigation of serving work data as WMS/WFS|
-|0021|[Subscriptions](dft-street-manager-spike-0021-subscriptions)|TODO|Spike into how to provide subscriptions for notifications|
+|0021|[Subscriptions](dft-street-manager-odp-0021-subscriptions)|TODO|ODP to provide change notifications from Street Manager to promoter and LHA systems|
 |0022|[Localisation](dft-street-manager-spike-0022-localisation)|DONE|Spike into how we localise the service for  Welsh language support|
 |0023|[Geoserver Containerisation](dft-street-manager-spike-0023-geoserver-containerisation)|DONE|Spike into how we containerisation Geoserver|
+|0024|[Migration on demand](dft-street-manager-odp-0024-migration)|DRAFT|ODP about offering limited support for migration|
 |0398|[Managed authentication investigation AWS Cognito](dft-street-manager-spike-0398-aws-cognito)|DONE|Spike into AWS Cognito for managed authentication and authorisation|
 |0399|[Managed authentication investigation Google Firebase](dft-street-manager-spike-0399-google-firebase)|DONE|Spike into Google Firebase for managed authentication and authorisation|
 |0475|[CircleCI v1.0 and v2.0](dft-street-manager-spike-0475-circleci-v20)|DONE|Spike into CircleCI v2.0 implementation|
