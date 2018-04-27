@@ -33,3 +33,18 @@ The Migration Q&A (OneDrive) is written from an industry stand-point. It assumes
 * API endpoint supports both SM as master and SM as slave. In case of slave, the SM UI and (normal OLTP) API will not support updates. This case will support using SM as a single view of works data, without committing to manage in-flight and historical works going forward. (This is what Highways England support needs.)
 
 The Migration Q&A explains possible scenarios of use for this functionality. By way of example, an LHA may decide to migrate only warranty works onto SM.
+
+## Possibilities for greater support
+
+Practically, automated bulk upload of historic and in-flight data would be possible only if SM supports the logical data model underlying EToN v6 as its first API version. Tightening the data model would then be handled as an API version change. (There are bound to be further API changes, so this would mean adding just one more.)
+
+Support for EToN v6 logically goes with the Transition Hub idea, and simplifies its implementation somewhat, assuming that the hub only need support the first major API version of SM.
+
+The overall shape of adoption would therefore be:
+
+1. EToN vendors build importers.
+2. EToN vendors and customers redirect their installs to route via the Hub.
+3. Each LHA migrates in-flight data and as much historic data (v6 only) as it really needs to.
+4. Transition, one LHA at a time.
+5. Retire the Hub.
+6. Change the SM API as outlined in the API Versioning Policy.
