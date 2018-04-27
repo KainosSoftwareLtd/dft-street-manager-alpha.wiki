@@ -8,6 +8,8 @@ This is a DfT project with the vision:
 
 See [Alpha technical overview](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-spike-0000-technical-overview) for approach.
 
+[Developer environment setup and on-boarding](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-developer-environment-setup-and-on-boarding).
+
 Project Links:
 * [JIRA](https://kainosstreetworks.atlassian.net/secure/Dashboard.jspa)
 * [Trello](https://trello.com/streetmanageralpha)
