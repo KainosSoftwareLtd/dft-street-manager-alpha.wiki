@@ -94,7 +94,7 @@ npm run my-custom-script # runs a custom command under "\"scripts\":{\"my-custom
 
 You can chain commands inside scripts (e.g. `"\"scripts\":{\"start\": \"npm run build && node start.js"}"`) and there are [special commands](https://docs.npmjs.com/misc/scripts) that hook before and after others like `preinstall`.
 
-* **How do I install packages?** - TODO - Heather
+* **How do I install packages?** - See [Package Management](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-managing-packages) - Heather
 
 * **How do I debug?** - TODO Steven (VSCode IDE and Browser)
 
