@@ -20,9 +20,7 @@ TODO - Steven, include plugins (standardJS)
 
 * **How do I debug?** - TODO Steven (VSCode IDE and Browser)
 
-* **What code conventions are we using?** - Heather
-
-See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-code-quality)
+* **What code conventions are we using?** - See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-code-quality)
 
 * **What ES6 is and what is new?** - TODO
 
