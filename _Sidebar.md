@@ -1,5 +1,6 @@
 * [Home](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki)
 * [Service needs](dft-street-manager-service-needs)
+* [Developer setup and on-boarding](dft-street-manager-developer-environment-setup-and-on-boarding)
 * [Developer questions and notes](dft-street-manager-doc-dev-questions-and-notes)
 * [Spikes and open design proposals](dft-street-manager-odp)
 * [Solution architecture](dft-street-manager-doc-0002-solution-architecture)
