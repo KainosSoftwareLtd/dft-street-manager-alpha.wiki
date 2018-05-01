@@ -97,9 +97,3 @@ _TODO_
 2. Background
 
 3. Technical documentation
-
-## Node.js getting started
-
-_TODO_
-
-### Useful links
