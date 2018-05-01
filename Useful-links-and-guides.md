@@ -1,0 +1,43 @@
+# Books
+
+## Short introduction to Node
+
+[Free PDF eBook: What You Need To Know About Node.js | PACKT Books](https://www.packtpub.com/packt/free-ebook/what-you-need-know-about-nodejs)
+
+[Eloquent JavaScript](http://eloquentjavascript.net/)
+
+Especially read chapter on values, variables and control flow
+
+[Free E-books | Syncfusion | Succinctly Series](https://www.syncfusion.com/ebooks)
+
+- ECMA Script 6 Succinctly
+- Nodejs Succinctly
+- Typescript Succinctly
+
+# Online reading
+
+A good, short intro to node.js
+
+[maxogden/art-of-node](https://github.com/maxogden/art-of-node)
+
+[denysdovhan/wtfjs](https://github.com/denysdovhan/wtfjs)
+
+[JavaScript for Cats](http://jsforcats.com/)
+
+# Discussions
+
+[The Javascript Starter Kit Manifesto](https://youtu.be/QGCWal_JWek)
+
+# Tutorials
+
+[CRUD API with Node.js/Express/Knex/Postgres - YouTube](https://www.youtube.com/playlist?list=PLM_i0obccy3uwR6ZYa7QE03xDRAqs4Aso)
+
+Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://github.com/w3cj/CRUD-stickers-server)
+
+[Testing JavaScript for Node.js with Mocha](https://app.pluralsight.com/library/courses/mocha-javascript-testing-nodejs/table-of-contents)
+
+[NodeSchool](https://nodeschool.io/index.html#workshoppers)
+
+# Documentation
+
+[Knex.js - A SQL Query Builder for Javascript](http://knexjs.org/)
