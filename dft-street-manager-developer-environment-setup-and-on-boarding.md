@@ -16,7 +16,7 @@ TODO - Steven, include plugins (standardJS)
 
 * **How do I run and test a Node application?** - TODO
 
-* **How do I install packages?** - TODO
+* **How do I install packages?** - TODO - Heather
 
 * **How do I debug?** - TODO Steven (VSCode IDE and Browser)
 
