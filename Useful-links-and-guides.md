@@ -1,32 +1,34 @@
 # Books
+Please contribute any resources you have found useful
+
 
 ## Short introduction to Node
 
 [Free PDF eBook: What You Need To Know About Node.js | PACKT Books](https://www.packtpub.com/packt/free-ebook/what-you-need-know-about-nodejs)
 
 [Eloquent JavaScript](http://eloquentjavascript.net/)
-
 Especially read chapter on values, variables and control flow
 
 [Free E-books | Syncfusion | Succinctly Series](https://www.syncfusion.com/ebooks)
-
 - ECMA Script 6 Succinctly
 - Nodejs Succinctly
 - Typescript Succinctly
 
+
 # Online reading
 
-A good, short intro to node.js
-
 [maxogden/art-of-node](https://github.com/maxogden/art-of-node)
+A good, short intro to node.js
 
 [denysdovhan/wtfjs](https://github.com/denysdovhan/wtfjs)
 
 [JavaScript for Cats](http://jsforcats.com/)
 
+
 # Discussions
 
 [The Javascript Starter Kit Manifesto](https://youtu.be/QGCWal_JWek)
+
 
 # Tutorials
 
@@ -37,6 +39,7 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 [Testing JavaScript for Node.js with Mocha](https://app.pluralsight.com/library/courses/mocha-javascript-testing-nodejs/table-of-contents)
 
 [NodeSchool](https://nodeschool.io/index.html#workshoppers)
+
 
 # Documentation
 
