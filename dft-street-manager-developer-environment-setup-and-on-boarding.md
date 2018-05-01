@@ -94,7 +94,13 @@ npm run my-custom-script # runs a custom command under "\"scripts\":{\"my-custom
 
 You can chain commands inside scripts (e.g. `"\"scripts\":{\"start\": \"npm run build && node start.js"}"`) and there are [special commands](https://docs.npmjs.com/misc/scripts) that hook before and after others like `preinstall`.
 
-* **How do I install packages?** - See [Package Management](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-managing-packages) - Heather
+* **How do I install packages?** - 
+
+See [Package Management](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-managing-packages)
+
+* **How do I test my code?**
+
+See [Testing Strategy](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0004-test-strategy)
 
 * **How do I debug?**
 
@@ -104,7 +110,9 @@ See [here](https://code.visualstudio.com/docs/nodejs/debugging-recipes) for reci
 
 You can debug from TypeScript directly using the `ts-node` [package](https://www.npmjs.com/package/ts-node), see [here](https://medium.com/@dupski/debug-typescript-in-vs-code-without-compiling-using-ts-node-9d1f4f9a94a).
 
-* **What code conventions are we using?** - See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-code-quality)
+* **What code conventions are we using?** - 
+
+See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-code-quality)
 
 * **What ES6 is and what is new?** - TODO - Anne
 
