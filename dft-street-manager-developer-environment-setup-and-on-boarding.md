@@ -22,6 +22,8 @@ TODO - Steven, include plugins (standardJS)
 
 * **What code conventions are we using?** - Heather
 
+See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-code-quality)
+
 * **What ES6 is and what is new?** - TODO
 
 * **Common pitfalls and lessons learnt so far?**
