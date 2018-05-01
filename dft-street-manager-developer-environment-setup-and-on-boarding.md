@@ -1,6 +1,34 @@
 # Environment setup
 
-_TODO once we confirm details_
+1. Installing NodeJS via NVM
+
+TODO - Steven
+
+2. (Optional) Installing OhMyZsh for Mac terminal
+
+TODO - Steven
+
+3. (Optional) Installing VSCode for IDE
+
+TODO - Steven, include plugins (standardJS)
+
+### FAQs
+
+* **How do I run and test a Node application?** - TODO
+
+* **How do I install packages?** - TODO
+
+* **How do I debug?** - TODO Steven (VSCode IDE and Browser)
+
+* **What code conventions are we using?** - TODO
+
+* **What ES6 is and what is new?** - TODO
+
+* **Common pitfalls and lessons learnt so far?**
+
+    * 
+
+* **Useful links for guides/tutorials**
 
 ## Street Manager on-boarding
 
