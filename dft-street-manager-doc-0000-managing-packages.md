@@ -36,4 +36,13 @@ It will be added to the dev-dependencies in the package.json.
 
 ## Selecting Packages
 
+Things to consider:
+
+* Is it on [npm](https://www.npmjs.com)? NPM includes indicators including popularity, quality and maintenance.
+* Licensing
+* Have we used it on other projects? If not what alternative was used and what was the experience of it? Reach out on Yammer.
+* Is there an active community round it?
+* Is the package well documented? How easy is it to find articles about it or answers on developer communities like Stack Overflow?
+* Support. How many issues are there? Do they get responses? How many closed issues are there? 
+
 ## Packages Used in the Solution
