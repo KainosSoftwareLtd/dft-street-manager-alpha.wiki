@@ -22,11 +22,11 @@ TODO - Steven, include plugins (standardJS)
 
 * **What code conventions are we using?** - See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-code-quality)
 
-* **What ES6 is and what is new?** - TODO
+* **What ES6 is and what is new?** - TODO - Anne
 
 * **Common pitfalls and lessons learnt so far?**
 
-    * What are callbacks and promises?
+    * What are callbacks and promises? - TODO - Anne
 
 * **Useful links for guides/tutorials**
 
