@@ -30,9 +30,7 @@ For conventions and other recommendations we will use the [AirBnB public standar
 
 **Naming**
 
-Routes should be named after the page they represent (e.g. )
-Domain objects should be named after the data they represent (e.g. )
-Data/Query objects should be named after the operation they perform (e.g. )
+Routes should be named after the page they represent (e.g. the route handling `Create New Work` should be named `create-new-work.js`
 
 ### Database Conventions
 
