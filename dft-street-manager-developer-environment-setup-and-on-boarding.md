@@ -96,7 +96,13 @@ You can chain commands inside scripts (e.g. `"\"scripts\":{\"start\": \"npm run 
 
 * **How do I install packages?** - See [Package Management](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-managing-packages) - Heather
 
-* **How do I debug?** - TODO Steven (VSCode IDE and Browser)
+* **How do I debug?**
+
+See [here](https://medium.com/@paul_irish/debugging-node-js-nightlies-with-chrome-devtools-7c4a1b95ae27) for how to debug a running Node app using Chrome DevTools.
+
+See [here](https://code.visualstudio.com/docs/nodejs/debugging-recipes) for recipes to debug your Node app in VSCode directly by setting up `.vscode\launch.json` configurations. [Here](https://github.com/Microsoft/vscode-recipes/tree/master/debugging-mocha-tests) is a recipe to debug your Mocha tests, allowing you to debug the open test file with F5.
+
+You can debug from TypeScript directly using the `ts-node` [package](https://www.npmjs.com/package/ts-node), see [here](https://medium.com/@dupski/debug-typescript-in-vs-code-without-compiling-using-ts-node-9d1f4f9a94a).
 
 * **What code conventions are we using?** - See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-doc-0000-code-quality)
 
