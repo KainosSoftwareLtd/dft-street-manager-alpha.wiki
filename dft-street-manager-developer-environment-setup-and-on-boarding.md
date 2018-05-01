@@ -30,6 +30,8 @@ TODO - Steven, include plugins (standardJS)
 
 * **Useful links for guides/tutorials**
 
+[Useful links ](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/Useful-links-and-guides)
+
 ## Street Manager on-boarding
 
 _TODO_
