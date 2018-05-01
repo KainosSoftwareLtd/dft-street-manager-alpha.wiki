@@ -1,7 +1,13 @@
 # Environment setup
 Macs are highly recommended for developers, as the tooling for Gov Digital services projects is much easier to use (**nix based terminal commands etc.). However it is possible is develop on a Windows machine using Docker containers to maintain consistency with others.
 
-## Git
+- [Installing [Git](https://git-scm.com/)](#installing-githttpsgit-scmcom)
+- [Installing [NodeJS](https://nodejs.org/en/)](#installing-nodejshttpsnodejsorgen)
+- [Installing [Docker](https://www.docker.com/what-docker)](#installing-dockerhttpswwwdockercomwhat-docker)
+- [(Optional) Installing [OhMyZsh](https://github.com/robbyrussell/oh-my-zsh) for Mac terminal](#optional-installing-ohmyzshhttpsgithubcomrobbyrusselloh-my-zsh-for-mac-terminal)
+- [(Optional) Installing VSCode for IDE](#optional-installing-vscode-for-ide)
+
+## Installing [Git](https://git-scm.com/)
 
 You will also need a [GitHub](https://github.com/) user account and it is recommended you add your GitHub account to the [Kainos organisation](https://github.com/KainosSoftwareLtd) (contact Systems).
 
