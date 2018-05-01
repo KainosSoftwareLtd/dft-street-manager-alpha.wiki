@@ -65,6 +65,8 @@ Install it [here](https://code.visualstudio.com/)
 * Debugger for Chrome
 * TSLint
 
+[Cheat Sheet for Mac](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-macos.pdf)
+
 **User settings (`Code -> Preferences -> Settings`):**
 
 ```
