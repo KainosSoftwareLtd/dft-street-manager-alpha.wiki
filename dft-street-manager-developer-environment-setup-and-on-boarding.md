@@ -41,13 +41,32 @@ Install app from [here](https://store.docker.com/editions/community/docker-ce-de
 
 Install app from [here](https://store.docker.com/editions/community/docker-ce-desktop-windows)
 
-## (Optional) Installing OhMyZsh for Mac terminal
+## (Optional) Installing [OhMyZsh](https://github.com/robbyrussell/oh-my-zsh) for Mac terminal
 
-TODO - Steven
+Collection of terminal plugins that make using it much nicer, such as coloured output and showing your current git branch.
+
+Install instructions are [here](https://github.com/robbyrussell/oh-my-zsh).
 
 ## (Optional) Installing VSCode for IDE
 
-TODO - Steven, include plugins (standardJS)
+We aren't prescriptive on IDE, but VSCode is a great choice for new NodeJS devs and experienced devs. It is an ATOM based text editor with a large collection of extensions that make NodeJS development easier, including syntax completion and simple debugging.
+
+Install it [here](https://code.visualstudio.com/)
+
+**Recommended extensions:**
+* Node.js Extension Pack
+* Debugger for Chrome
+* TSLint
+
+**User settings (`Code -> Preferences -> Settings`):**
+
+```
+{
+    "editor.tabSize": 2,
+    "files.trimTrailingWhitespace": true
+    ...
+}
+```
 
 ### FAQs
 
