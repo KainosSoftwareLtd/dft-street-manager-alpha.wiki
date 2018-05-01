@@ -14,6 +14,7 @@ Especially read chapter on values, variables and control flow
 - Nodejs Succinctly
 - Typescript Succinctly
 
+[Securing Node Applications](https://www.safaribooksonline.com/library/view/securing-node-applications/9781491982426/)
 
 # Online reading
 
@@ -44,3 +45,5 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 # Documentation
 
 [Knex.js - A SQL Query Builder for Javascript](http://knexjs.org/)
+[Nunjucks - Templating](https://mozilla.github.io/nunjucks/)
+
