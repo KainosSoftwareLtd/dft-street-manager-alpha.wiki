@@ -20,7 +20,7 @@ TODO - Steven, include plugins (standardJS)
 
 * **How do I debug?** - TODO Steven (VSCode IDE and Browser)
 
-* **What code conventions are we using?** - TODO
+* **What code conventions are we using?** - Heather
 
 * **What ES6 is and what is new?** - TODO
 
