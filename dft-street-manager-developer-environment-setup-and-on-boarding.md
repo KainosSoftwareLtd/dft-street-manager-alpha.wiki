@@ -1,7 +1,7 @@
 # Environment setup
 Macs are highly recommended for developers, as the tooling for Gov Digital services projects is much easier to use (**nix based terminal commands etc.). However it is possible is develop on a Windows machine using Docker containers to maintain consistency with others.
 
-1. Git
+## Git
 
 You will also need a [GitHub](https://github.com/) user account and it is recommended you add your GitHub account to the [Kainos organisation](https://github.com/KainosSoftwareLtd) (contact Systems).
 
@@ -13,7 +13,7 @@ Already installed and available in terminal.
 
 Install Git Bash, [here](https://git-scm.com/downloads).
 
-2. Installing [NodeJS](https://nodejs.org/en/)
+## Installing [NodeJS](https://nodejs.org/en/)
 
 NodeJS is the JavaScript runtime engine we will be building the application with, so the application will have a single language (JavaScript) for both client side and server side components.
 
@@ -29,7 +29,7 @@ NVM allows you to install and control which version of Node you run, making stay
 
 Install via [here](https://nodejs.org/en/download/)
 
-3. Installing [Docker](https://www.docker.com/what-docker)
+## Installing [Docker](https://www.docker.com/what-docker)
 
 Docker is the containerisation framework (virtualisation) we will be using to host instances of our applications in production. Developers will need docker to run instances of containers locally, allowing them to run and test the solution in the same containers that production will use.
 
@@ -41,11 +41,11 @@ Install app from [here](https://store.docker.com/editions/community/docker-ce-de
 
 Install app from [here](https://store.docker.com/editions/community/docker-ce-desktop-windows)
 
-4. (Optional) Installing OhMyZsh for Mac terminal
+## (Optional) Installing OhMyZsh for Mac terminal
 
 TODO - Steven
 
-5. (Optional) Installing VSCode for IDE
+## (Optional) Installing VSCode for IDE
 
 TODO - Steven, include plugins (standardJS)
 
