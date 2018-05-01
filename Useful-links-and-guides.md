@@ -44,6 +44,6 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 
 # Documentation
 
-[Knex.js - A SQL Query Builder for Javascript](http://knexjs.org/)
-[Nunjucks - Templating](https://mozilla.github.io/nunjucks/)
+* [Knex.js - A SQL Query Builder for Javascript](http://knexjs.org/)
+* [Nunjucks - Templating](https://mozilla.github.io/nunjucks/)
 
