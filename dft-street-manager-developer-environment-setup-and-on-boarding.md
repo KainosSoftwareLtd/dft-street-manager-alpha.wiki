@@ -6,6 +6,7 @@ Macs are highly recommended for developers, as the tooling for Gov Digital servi
 - [Installing Docker](#installing-dockerhttpswwwdockercomwhat-docker)
 - [(Optional) Installing OhMyZsh for Mac terminal](#optional-installing-ohmyzshhttpsgithubcomrobbyrusselloh-my-zsh-for-mac-terminal)
 - [(Optional) Installing VSCode for IDE](#optional-installing-vscode-for-ide)
+- [FAQs](#faqs)
 
 ## Installing [Git](https://git-scm.com/)
 
