@@ -12,12 +12,12 @@ This will create the `node_modules` directory in your current directory (if one 
 
 It will be added to the dependencies in the package.json. 
 
-`  "dependencies": {`
-    `"body-parser": "^1.18.2",`
-    `"express": "^4.15.2",`
-    `"node-fetch": "^2.0.0",`
-    `"pg": "^7.4.1"`
-  `}`
+`  "dependencies": {
+    "body-parser": "^1.18.2",
+    "express": "^4.15.2",
+    "node-fetch": "^2.0.0",
+    "pg": "^7.4.1"`
+  }`
 
 The preceding caret ^ range specifier indicates that automatic upgrades to minor version increments of a package is permitted in order to safely inherit un-backported bug-fixes introduced in minor versions.
 
