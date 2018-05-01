@@ -26,7 +26,7 @@ TODO - Steven, include plugins (standardJS)
 
 * **Common pitfalls and lessons learnt so far?**
 
-    * 
+    * What are callbacks and promises?
 
 * **Useful links for guides/tutorials**
 
