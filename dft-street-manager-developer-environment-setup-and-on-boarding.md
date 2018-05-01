@@ -79,7 +79,20 @@ Install it [here](https://code.visualstudio.com/)
 
 ### FAQs
 
-* **How do I run and test a Node application?** - TODO
+* **How do I run and test a Node application?**
+
+First install dependencies with `npm install`, then run the application using a command [script](https://docs.npmjs.com/misc/scripts) in the `package.json` file under `scripts` section, with `start` and `test` being the default ones needed.
+
+To run them:
+
+```
+npm install # installs dependencies under folder node_modules
+npm start # runs whatever commands are defined under "\"scripts\":{\"start\": \"...\"}"
+npm test # runs whatever commands are defined under "\"scripts\":{\"test\": \"...\"}"
+npm run my-custom-script # runs a custom command under "\"scripts\":{\"my-custom-script\": \"...\"}"
+```
+
+You can chain commands inside scripts (e.g. `"\"scripts\":{\"start\": \"npm run build && node start.js"}"`) and there are [special commands](https://docs.npmjs.com/misc/scripts) that hook before and after others like `preinstall`.
 
 * **How do I install packages?** - TODO - Heather
 
