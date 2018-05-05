@@ -54,6 +54,11 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 ## TypeScript
 * [TypeScript](https://www.google.com/search?client=safari&rls=en&q=Typescript&ie=UTF-8&oe=UTF-8)
 
+## Security
+* [CSURF - Cross-site Request Forgery (CSRF) Protection Middleware](https://github.com/expressjs/csurf)
+* [NSP - Node Security Platform](https://github.com/nodesecurity/nsp)
+* [Snyk - Check for known vulnerabilities, can be hooked into commits](https://snyk.io)
+
 ## Standards, Best Practice
 
 * [Air BnB Javascript Standards Guide](https://github.com/airbnb/javascript)
