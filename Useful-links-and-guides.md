@@ -51,6 +51,12 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 ## Front End
 * [Nunjucks - Templating](https://mozilla.github.io/nunjucks/)
 
+## IoC (Inversion of Control)
+* [Inversify](https://github.com/inversify/InversifyJS)
+
+## Logging
+* [Bunyan](https://github.com/trentm/node-bunyan)
+
 ## TypeScript
 * [TypeScript](https://www.google.com/search?client=safari&rls=en&q=Typescript&ie=UTF-8&oe=UTF-8)
 
