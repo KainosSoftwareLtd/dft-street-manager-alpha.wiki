@@ -14,6 +14,8 @@ Especially read chapter on values, variables and control flow
 - Nodejs Succinctly
 - Typescript Succinctly
 
+## Security in Node
+
 [Securing Node Applications](https://www.safaribooksonline.com/library/view/securing-node-applications/9781491982426/)
 
 # Online reading
@@ -22,14 +24,14 @@ Especially read chapter on values, variables and control flow
 A good, short intro to node.js
 
 [denysdovhan/wtfjs](https://github.com/denysdovhan/wtfjs)
+A list of funny and tricky JavaScript examples
 
 [JavaScript for Cats](http://jsforcats.com/)
-
+An introduction to JavaScript
 
 # Discussions
 
-[The Javascript Starter Kit Manifesto](https://youtu.be/QGCWal_JWek)
-
+[The Javascript Starter Kit Manifesto](https://youtu.be/QGCWal_JWek) and the associated [Medium post](https://medium.com/@housecor/the-javascript-checklist-manifesto-you-need-a-starter-kit-d463b8908131) explaining what it is
 
 # Tutorials
 
@@ -41,9 +43,19 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 
 [NodeSchool](https://nodeschool.io/index.html#workshoppers)
 
-
 # Documentation
 
+## Database
 * [Knex.js - A SQL Query Builder for Javascript](http://knexjs.org/)
+
+## Front End
 * [Nunjucks - Templating](https://mozilla.github.io/nunjucks/)
 
+## TypeScript
+* [TypeScript](https://www.google.com/search?client=safari&rls=en&q=Typescript&ie=UTF-8&oe=UTF-8)
+
+## Standards, Best Practice
+
+* [Air BnB Javascript Standards Guide](https://github.com/airbnb/javascript)
+* [StandardJS](https://standardjs.com)
+* [TSLint](https://palantir.github.io/tslint/)
