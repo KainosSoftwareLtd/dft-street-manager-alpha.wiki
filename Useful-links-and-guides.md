@@ -1,6 +1,6 @@
-# Books
 Please contribute any resources you have found useful
 
+# Books
 
 ## Short introduction to Node
 
@@ -56,6 +56,19 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 
 ## Logging
 * [Bunyan](https://github.com/trentm/node-bunyan)
+
+## Node
+* [Nodemon - monitor for changes in source code an automatically restart server](https://nodemon.io)
+* [NPM - Node Package Manager](https://www.npmjs.com)
+* [NVM - Node Version Manager](https://github.com/creationix/nvm)
+
+## Testing
+[Chai - BDD/TDD Assertion](http://www.chaijs.com)
+[Mocha - Unit Test Framework](https://mochajs.org)
+[Pa11y - Accessibility](http://pa11y.org)
+[SinonJS - Testspies, Stubs, Mocks](http://sinonjs.org)
+[SuperTest - Testing Http](https://github.com/visionmedia/supertest)
+[WebdriverIO - Browser](http://webdriver.io)
 
 ## TypeScript
 * [TypeScript](https://www.google.com/search?client=safari&rls=en&q=Typescript&ie=UTF-8&oe=UTF-8)
