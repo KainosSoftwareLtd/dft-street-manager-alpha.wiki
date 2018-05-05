@@ -56,8 +56,7 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 
 ## Security
 * [CSURF - Cross-site Request Forgery (CSRF) Protection Middleware](https://github.com/expressjs/csurf)
-* [Express Rate Limit - Basic Rate Limiting Middleware for Express](https://www.npmjs.com/package/express-rate-limit)
-** Alternatives - struct-rate-limiter, express-brute, rate-limiter
+* [Express Rate Limit - Basic Rate Limiting Middleware for Express](https://www.npmjs.com/package/express-rate-limit) Alternatives - struct-rate-limiter, express-brute, rate-limiter
 * [Helmet - Help secure application with HTTP Headers e.g. Content Security Policy (CSP)](https://github.com/helmetjs/helmet)
 * [NSP - Node Security Platform](https://github.com/nodesecurity/nsp)
 * [Snyk - Check for known vulnerabilities, can be hooked into commits](https://snyk.io)
