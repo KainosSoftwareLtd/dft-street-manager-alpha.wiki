@@ -62,17 +62,6 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 * [NPM - Node Package Manager](https://www.npmjs.com)
 * [NVM - Node Version Manager](https://github.com/creationix/nvm)
 
-## Testing
-* [Chai - BDD/TDD Assertion](http://www.chaijs.com)
-* [Mocha - Unit Test Framework](https://mochajs.org)
-* [Pa11y - Accessibility](http://pa11y.org)
-* [SinonJS - Testspies, Stubs, Mocks](http://sinonjs.org)
-* [SuperTest - Testing Http](https://github.com/visionmedia/supertest)
-* [WebdriverIO - Browser](http://webdriver.io)
-
-## TypeScript
-* [TypeScript](https://www.google.com/search?client=safari&rls=en&q=Typescript&ie=UTF-8&oe=UTF-8)
-
 ## Security
 * [CSURF - Cross-site Request Forgery (CSRF) Protection Middleware](https://github.com/expressjs/csurf)
 * [Express Rate Limit - Basic Rate Limiting Middleware for Express](https://www.npmjs.com/package/express-rate-limit) Alternatives - struct-rate-limiter, express-brute, rate-limiter
@@ -85,3 +74,14 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 * [Air BnB Javascript Standards Guide](https://github.com/airbnb/javascript)
 * [StandardJS](https://standardjs.com)
 * [TSLint](https://palantir.github.io/tslint/)
+
+## Testing
+* [Chai - BDD/TDD Assertion](http://www.chaijs.com)
+* [Mocha - Unit Test Framework](https://mochajs.org)
+* [Pa11y - Accessibility](http://pa11y.org)
+* [SinonJS - Testspies, Stubs, Mocks](http://sinonjs.org)
+* [SuperTest - Testing Http](https://github.com/visionmedia/supertest)
+* [WebdriverIO - Browser](http://webdriver.io)
+
+## TypeScript
+* [TypeScript](https://www.google.com/search?client=safari&rls=en&q=Typescript&ie=UTF-8&oe=UTF-8)
