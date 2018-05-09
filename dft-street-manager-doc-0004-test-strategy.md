@@ -66,6 +66,14 @@ A list of test activities that should occur during each sprint ceremony are list
 
 Before starting a story, the developer should consult with the BA and tester (three amigos) to agree the implementation and testing approach. This should define any additional testing requirements, such as what browser tests to update and performance tests to write.
 
+### Demo for QA
+After finishing development developer should consult with tester following points:
+
+- Manual tests carried by developer. Task canot be accepted if Acceptance Criteria haven't been verified by developer
+- Test automation coverage
+- Any non-functional tests done
+- Additional test ideas for further exploratory testing
+
 ### Issues
 
 - The person identifying a defect should raise it in the first instance with the developer of the feature (face-to-face communication)
