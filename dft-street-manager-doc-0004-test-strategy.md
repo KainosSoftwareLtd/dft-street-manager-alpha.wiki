@@ -72,6 +72,7 @@ After finishing development developer should consult with tester following point
 - Manual tests carried by developer. Task canot be accepted if Acceptance Criteria haven't been verified by developer
 - Test automation coverage
 - Any non-functional tests done
+- Changes are deployed and confirmed on development environment and ready to go onto test environment
 - Additional test ideas for further exploratory testing
 
 ### Issues
