@@ -55,7 +55,10 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 * [Inversify](https://github.com/inversify/InversifyJS)
 
 ## JavaScript
+
 * [Async Await (alternative to promises)](https://hackernoon.com/6-reasons-why-javascripts-async-await-blows-promises-away-tutorial-c7ec10518dd9)
+* [Callbacks vs Promises vs Async](https://medium.com/codebuddies/getting-to-know-asynchronous-javascript-callbacks-promises-and-async-await-17e0673281ee)
+* [Decorators](https://cabbageapps.com/fell-love-js-decorators/)
 
 ## Logging
 * [Bunyan](https://github.com/trentm/node-bunyan)
