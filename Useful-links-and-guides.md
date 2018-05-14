@@ -54,6 +54,9 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 ## IoC (Inversion of Control)
 * [Inversify](https://github.com/inversify/InversifyJS)
 
+## JavaScript
+[Async Await (alternative to promises)](https://hackernoon.com/6-reasons-why-javascripts-async-await-blows-promises-away-tutorial-c7ec10518dd9)
+
 ## Logging
 * [Bunyan](https://github.com/trentm/node-bunyan)
 
