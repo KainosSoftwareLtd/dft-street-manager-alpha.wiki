@@ -113,6 +113,7 @@ This information will be supplied by third parties as dumps (e.g. csv, or SQL) a
 
 ## Outstanding questions
 
-* TODO DRAFT: Phil to review
 * Should we put commercially sensitive works data in event data?
+  * [SA] - assuming event data will be stored as normal with commercially sensitive flag but served selectively from APIs to ensure no one other than LHA/Promoter can see private details
 * Do we need to create and maintain a semantic layer for reporting users or is the flattened event data enough?
+  * [SA] - for Beta, no
