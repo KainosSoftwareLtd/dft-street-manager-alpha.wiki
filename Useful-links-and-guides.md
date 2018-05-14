@@ -91,3 +91,4 @@ Source code is here: [https://github.com/w3cj/CRUD-stickers-server](https://gith
 
 ## TypeScript
 * [TypeScript](https://www.google.com/search?client=safari&rls=en&q=Typescript&ie=UTF-8&oe=UTF-8)
+* [TypeScript Roadmap](https://github.com/Microsoft/TypeScript/wiki/Roadmap)
