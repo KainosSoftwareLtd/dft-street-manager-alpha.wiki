@@ -178,6 +178,10 @@ Full details on the Data model and standards approach are documented [here](dft-
 * SM will preserve all successfully created messages between promoters and authorities immutably: requests, refusals, variations, and so on. Shared entities with mutable state will be summaries of these primitive messages. To that extent, the SM information model will be event-orientated.
 * SM will support occurence times that precede insertion (capture) times, allowing SM to "catch up" during DR without losing time information.
 
+### External data
+
+Street Manager will take data from a number of external sources, using it for business logic and to present to users. This is documented [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-spike-0004-data-model#event-data-model).
+
 ### Reporting and Analysis
 
 See the [Reporting and archive system containers diagram](#reporting-and-archive-system) for details and [here](dft-street-manager-spike-0004-data-model) for implementation details.
