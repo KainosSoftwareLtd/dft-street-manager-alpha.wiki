@@ -118,7 +118,9 @@ See [Code Quality](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha
 
 * **Common pitfalls and lessons learnt so far?**
 
-    * What are callbacks and promises? - TODO - Anne
+    * What are callbacks and promises?
+      [Getting to know asynchronous JavaScript: Callbacks, Promises and Async/Await](https://medium.com/codebuddies/getting-to-know-asynchronous-javascript-callbacks-promises-and-async-await-17e0673281ee)
+      [6 Reasons Why JavaScript’s Async/Await Blows Promises Away (Tutorial)](https://hackernoon.com/6-reasons-why-javascripts-async-await-blows-promises-away-tutorial-c7ec10518dd9)
 
 * **Useful links for guides/tutorials**
 
