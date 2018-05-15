@@ -180,7 +180,7 @@ Full details on the Data model and standards approach are documented [here](dft-
 
 ### External data
 
-Street Manager will take data from a number of external sources, using it for business logic and to present to users. This is documented [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-spike-0004-data-model#event-data-model).
+Street Manager will take data from a number of external sources, using it for business logic and to present to users. This is documented [here](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-spike-0004-data-model#external-data).
 
 ### Reporting and Analysis
 
