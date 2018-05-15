@@ -1,5 +1,7 @@
 # Department of Transport - Street Manager
 
+**NOTE: THIS WIKI HAS BEEN REPLACED WITH BETA WIKI HOSTED BY DFT [HERE](https://github.com/departmentfortransport/street-manager/wiki), DO NOT UPDATE**
+
 This is a DfT project with the vision:
 
 #### To transform the planning, management and communication of street works	through open data and intelligent services to minimise disruption and improve journeys for the public.
