@@ -103,6 +103,12 @@ Database access will be controlled by creating a series of users specific to eac
 
 The system will require access to external data, supplied by third parties as dumps (e.g. csv, or SQL) and will need to be included in our database for use in mapping and backend logic. Scripts and transformations will need to be created to manage the regular updates of this data.
 
+Each functional area needing external data should be have a number of stories created to manage them e.g.:
+* Dev spike on how to consume the raw data from the external source
+* OPs spike on how to get/receive the updated data from the external source (e.g. FTP) and release regular updates
+* Story to provide the functionality needing the external data (e.g. address search on a map), should include an automated way to test a release of the data is valid
+* OPs story to setup the infrastructure necessary for the using the external data (linked to story above)
+
 ### AddressBase
 
 Address data covering the UK, provided as CSV and GML. Updated every six weeks.
