@@ -101,15 +101,78 @@ Database access will be controlled by creating a series of users specific to eac
 
 ## External data
 
-The system will require access to external data such as:
+The system will require access to external data, supplied by third parties as dumps (e.g. csv, or SQL) and will need to be included in our database for use in mapping and backend logic. Scripts and transformations will need to be created to manage the regular updates of this data.
 
-* AddressBase - for postcode lookup
-* OS Mastermap data - tiling service data for maps
-* National Street Gadgeteer (NSG) - Official records on streets and assets
-* Local Highway Authorities (LHAs) - Local authority records on noticing officers, road restrictions etc.
-* Legislative Reference data - a lot of reference data in the system is controlled by the NSWRA act 1991
+### AddressBase
 
-This information will be supplied by third parties as dumps (e.g. csv, or SQL) and will need to be included in our database for use in mapping and backend logic. Scripts and transformations will need to be created to manage the regular updates of this data.
+Address data covering the UK, provided as CSV and GML. Updated every six weeks.
+
+https://www.ordnancesurvey.co.uk/business-and-government/products/addressbase-products.html
+
+Product offered by OS, available for free to all public sector orgs as part of [PSMA](https://www.ordnancesurvey.co.uk/business-and-government/public-sector/index.html).
+
+There are different tiers available:
+- AddressBase - basic version, has UPRN, PAF Royal Mail address data, Northings/Eastings and metadata (TODO what does Classification mean?)
+- AddressBase Plus - all from AddressBase, with Local Authority Current Address and available to cross ref with third party (TODO what does this mean?), includes Islands data
+- AddressBase Premium - all from Plus, with Alternative Addresses and Lifecyle data
+- AddressBase Islands - separate dataset for NI and Isle of Man
+
+Most likely we would need the AddressBase Plus dataset, provided to DfT for free under [PSMA](https://www.ordnancesurvey.co.uk/business-and-government/public-sector/index.html).
+
+Samples are available per tier [here](https://www.ordnancesurvey.co.uk/business-and-government/products/addressbase-products.html).
+
+### CodePoint
+
+Postcode location data, provided as CSV and map shapefiles (in polygons version). Gives location and bounds for Postcodes (not full address), but also extra data like NHS® health authority codes, administrative codes, PO box indicator. Marketed as a cut down AddressBase for more simple analytics.
+
+https://www.ordnancesurvey.co.uk/business-and-government/products/code-point.html
+
+Product offered by OS, available for free to all public sector orgs as part of [PSMA](https://www.ordnancesurvey.co.uk/business-and-government/public-sector/index.html).
+
+There are different tiers available:
+- Code-Point Open - free tier, just postcodes with Eastings and Northings
+- Code-Point - Includes Northern Ireland, Local Gov codes, NHS codes, PO box
+- Code-Point with Polygons - all plus map shapes of postcode areas
+
+Unless all we need to search on is Postcode, this is of limited use to us. If we need to search for addresses AddressBase already has the Postcode data.
+
+Samples are available per tier and Code-Point Open can be downloaded for free, [here](https://www.ordnancesurvey.co.uk/business-and-government/products/code-point.html).
+
+### OS Mastermap Highways
+
+OS product giving data on the entire UK road network, most complete data set of data on UK roads available. OS MasterMap Highways Network is published once a month, on the first working day of every month. It is in GML 3.2.1 format, PSMA users can download the data.
+
+https://www.ordnancesurvey.co.uk/business-and-government/products/os-mastermap-highways-network-products.html
+
+Product offered by OS, available for free to all public sector orgs as part of [PSMA](https://www.ordnancesurvey.co.uk/business-and-government/public-sector/index.html). *NOTE* While it is shared, OS do not allow the data to be shared out publicly, so we have to be careful how we expose the data and be sure no one can crawl the service to get the MasterMap details. Most of the LHAs and Utilities already have agreements with OS to access this for their own GIS solutions.
+
+Versions:
+- Roads
+- Routing and Asset Management
+- Paths
+
+We will need the MasterMap data, both Roads/Path, to get the road geometry, USRNs and Highway Authority data for the selected location of the work (TODO how do we relate this?). Some of the data from the MasterMap should be included in the base map provided by the tiling service (i.e. ViaEuropa includes OS MM data in layers).
+
+Samples are available [here](), there is a GitHub repo [here](https://github.com/OrdnanceSurvey/OS-MasterMap-Highways-Network-ALL-Schemas) detailing the schema and the technical spec is [here](https://www.ordnancesurvey.co.uk/docs/technical-specifications/os-mastermap-highways-network-roads-technical-specification.pdf).
+
+### NSG - National Street Gazetteer
+
+[GeoPlace](https://www.geoplace.co.uk/) maintained dataset on English/Welsh streets (street names/locations), LHAs feed data into the NSG from their own LSG (Local Street Gazetteer). This data is given to OS and used to make AddressBase and update the MasterMap. Comes in DTF (see [spec](https://www.geoplace.co.uk/documents/10181/38204/NSG+DTF8.1+Compliance+Check+Specification+V5/b9b3777e-a2b0-4d88-9157-581f6e8bdec9)) and map SHP format. It is published each month on the second day of the month.
+
+The NSG has three parts:
+- Street information including street geometry
+- Additional Street Data (ASD)
+- Operational District File compliant with the most current EToN Technical Specification
+
+There is also a related dataset [SWA codes](https://services.geoplace.co.uk/street/swa-codes), Street Works Authorities.
+
+### Local Highway Authorities (LHAs) - Local authority records on noticing officers, road restrictions etc.
+
+Data to be used in Street Manager for admin, user registration and configuration of the service for LHAs. It's likely this will need to be manually entered by LHA admins for any custom configuration required.
+
+### Legislative Reference data
+
+Much of the reference data in the application needs to be taken from legislation, such as the [NRSWA 1991](http://www.legislation.gov.uk/ukpga/1991/22/contents). This data will need to be identified in the Work fields and used to validate data entry.
 
 ## Outstanding questions
 
