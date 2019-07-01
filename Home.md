@@ -1,5 +1,7 @@
 # Department of Transport - Street Manager
 
+**NOTE: This repo is no longer in use, Street Manager code is now under DfT control, this content shows thinking and approach at time of the alpha project only.**
+
 **NOTE: THIS WIKI HAS BEEN REPLACED WITH BETA WIKI HOSTED BY DFT [HERE](https://github.com/departmentfortransport/street-manager/wiki), DO NOT UPDATE**
 
 This is a DfT project with the vision:
