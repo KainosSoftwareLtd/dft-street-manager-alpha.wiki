@@ -1,5 +1,7 @@
 # Spikes and ODPs
 
+NOTE: This repo is no longer in use, Street Manager code is now under DfT control, this content shows thinking and approach at time of the alpha project only.
+
 Design decisions are informed by _spikes_ and _open design proposals_.
 
 ## Spikes
