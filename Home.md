@@ -15,10 +15,6 @@ See [Alpha technical overview](https://github.com/KainosSoftwareLtd/dft-street-m
 [Developer environment setup and on-boarding](https://github.com/KainosSoftwareLtd/dft-street-manager-alpha/wiki/dft-street-manager-developer-environment-setup-and-on-boarding).
 
 Project Links:
-* [JIRA](https://kainosstreetworks.atlassian.net/secure/Dashboard.jspa)
-* [Trello](https://trello.com/streetmanageralpha)
-* [Contacts](https://drive.google.com/open?id=1VjElL6yLZihNG5EVqmgEc4m0X4_kiZ_u)
-* [Documents](https://drive.google.com/drive/folders/0BzxS_YrSgbvMSTZwYTNjU1l2X1E)
 * UX Prototype - [Source](https://github.com/KainosSoftwareLtd/dft-street-manager-ux) - [Site](https://dft-street-manager-ux.herokuapp.com/)
 
 Useful links:
